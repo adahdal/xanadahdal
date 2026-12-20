@@ -71,11 +71,11 @@
     .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 80px 60px 80px 48px; }
     .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: block; }
     .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 24px; }
-    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero h1 em { font-style: normal; color: var(--gold); }
     .hero-desc { font-size: 15px; line-height: 1.85; color: var(--muted); max-width: 420px; margin-bottom: 36px; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-right: 90px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 36px; padding-right: 90px; }
     @media (min-width: 700px) { .hero-pills { padding-right: 0; } }
-    .pill { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(184,148,90,0.4); color: var(--gold); padding: 5px 12px; border-radius: 2px; }
+    .pill { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* FRANJA URGENCIA */
@@ -88,7 +88,7 @@
     .inner-sm { max-width: 700px; margin: 0 auto; }
     .s-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 14px; }
     .s-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 400; line-height: 1.15; color: var(--dark); margin-bottom: 32px; }
-    .s-title em { font-style: italic; color: var(--gold); }
+    .s-title em { font-style: normal; color: inherit; }
     .s-title.light { color: var(--white); }
     .divider { width: 48px; height: 1px; background: var(--gold); margin: 0 0 36px; }
     .divider.center { margin: 0 auto 36px; }
@@ -112,7 +112,7 @@
     .modulos { background: var(--sand); }
     .modulos-intro { font-size: 15px; line-height: 1.85; color: var(--muted); max-width: 600px; margin-bottom: 56px; }
     .modulos-bloque { margin-bottom: 48px; }
-    .bloque-label { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); border-left: 2px solid var(--gold); padding-left: 12px; margin-bottom: 20px; display: block; }
+    .bloque-label { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: block; }
     .modulos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .mod-card { background: var(--white); border: 1px solid rgba(184,148,90,0.15); padding: 24px 20px; position: relative; }
     .mod-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); }
@@ -134,7 +134,7 @@
     /* QUÉ TE LLEVAS */
     .llevas { background: var(--white); }
     .llevas-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; margin-top: 48px; }
-    .lleva-item { border-left: 2px solid var(--gold); padding: 24px 24px; background: var(--sand); }
+    .lleva-item { border-top: 1px solid rgba(184,148,90,0.5); padding: 20px 0 0; }
     .lleva-num { font-family: 'Playfair Display', serif; font-size: 11px; font-style: italic; color: var(--gold2); margin-bottom: 8px; display: block; }
     .lleva-title { font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--dark); margin-bottom: 8px; }
     .lleva-desc { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
@@ -151,7 +151,7 @@
 
     /* PRECIO */
     .precio-section { background: var(--dark); }
-    .precio-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; max-width: 880px; margin: 48px 0 32px; }
+    .precio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 600px; margin: 48px 0 32px; }
     .precio-caja { padding: 32px 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(184,148,90,0.2); position: relative; }
     .precio-caja.destacada { border-color: var(--gold); background: rgba(184,148,90,0.08); }
     .precio-tag { position: absolute; top: 0; left: 50%; transform: translate(-50%,-50%); background: var(--gold); color: var(--dark); font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; white-space: nowrap; }
@@ -164,7 +164,7 @@
 
     /* DETALLES */
     .detalles { background: var(--sand); }
-    .reco-bloque { margin-top: 48px; padding: 28px 28px; background: var(--white); border-left: 3px solid var(--gold); display: flex; align-items: center; gap: 28px; }
+    .reco-bloque { margin-top: 48px; padding: 28px 28px; border-top: 1px solid rgba(184,148,90,0.5); display: flex; align-items: center; gap: 28px; }
     .reco-bloque img { width: 96px; height: 96px; flex-shrink: 0; }
     .reco-bloque .reco-tit { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
     .reco-bloque .reco-l { font-size: 15px; color: var(--dark); line-height: 1.6; margin-bottom: 4px; }
@@ -201,15 +201,16 @@
     /* CTA FINAL */
     .cta-final { background: var(--dark); padding: 96px 48px; text-align: center; }
     .cta-final h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 400; color: var(--white); margin-bottom: 16px; }
-    .cta-final h2 em { font-style: italic; color: var(--gold); }
+    .cta-final h2 em { font-style: normal; color: inherit; }
     .cta-final p { font-size: 15px; color: rgba(255,255,255,0.45); max-width: 420px; margin: 0 auto 40px; line-height: 1.7; }
 
     /* FOOTER */
     footer { background: #111; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .f-logo { font-family: 'Playfair Display', serif; font-style: italic; color: rgba(255,255,255,0.3); font-size: 1rem; }
     .f-copy { font-size: 11px; color: rgba(255,255,255,0.18); letter-spacing: 1px; }
+    footer > a { font-size: 12px; color: rgba(255,255,255,0.6); text-decoration: none; }
     .f-links { display: flex; gap: 20px; }
-    .f-links a { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); text-decoration: none; }
+    .f-links a { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; }
     .f-links a:hover { color: var(--gold); }
 
     /* FLOTANTE */
@@ -326,7 +327,7 @@
   </div>
   <div class="hero-text">
     <span class="eyebrow">Yoga Teacher Training, Barcelona, 2027</span>
-    <h1>The training that<br>transforms your<br><em>practice.</em></h1>
+    <h1>The training that<br>changes your<br><em>practice.</em></h1>
     <p class="hero-desc">Not just learning to teach yoga. A process for understanding the body, the practice and how to support others from real experience.</p>
     <div class="hero-pills">
       <span class="pill">200 hours</span>
@@ -345,34 +346,29 @@
 
 <!-- FRANJA -->
 <div class="franja">
-  Early bird: <strong>€1,500</strong> (one-off payment) until 30 November 2026 or the first 6 places, whichever comes first. After that, €1,850.
+  Price: <strong>€1,850</strong> one-off payment, or €2,100 in total paying in instalments.
 </div>
 
 <!-- PARA QUIEN -->
 <section class="para-quien">
   <div class="inner">
-    <span class="s-label">Who is it for</span>
     <h2 class="s-title">This training<br>is for you <em>if…</em></h2>
     <div class="divider"></div>
     <p style="font-size:15px;color:var(--muted);max-width:560px;margin-bottom:32px;line-height:1.8;">You do not need to want to become a teacher to do this training. But it is a professional and deep training, not a generic course.</p>
     <div class="pq-grid">
       <div class="pq-item">
-        <span class="pq-num">01</span>
         <p class="pq-title">You want to deepen your practice</p>
         <p class="pq-desc">You have been practising for a while and feel there is a deeper dimension you have not yet fully integrated.</p>
       </div>
       <div class="pq-item">
-        <span class="pq-num">02</span>
         <p class="pq-title">You feel yoga is more than just postures</p>
         <p class="pq-desc">You sense that practice goes far beyond the physical body and want to explore that dimension with guidance and structure.</p>
       </div>
       <div class="pq-item">
-        <span class="pq-num">03</span>
         <p class="pq-title">You already teach and want more confidence</p>
         <p class="pq-desc">You teach classes but do not always feel fully confident holding a group. You want to teach with more knowledge and presence.</p>
       </div>
       <div class="pq-item">
-        <span class="pq-num">04</span>
         <p class="pq-title">You want to become a yoga teacher</p>
         <p class="pq-desc">Your goal is clear: you want the tools, the knowledge and the confidence to teach yoga professionally.</p>
       </div>
@@ -392,8 +388,7 @@
 <!-- MÓDULOS -->
 <section class="modulos" id="modulos">
   <div class="inner">
-    <span class="s-label">The programme</span>
-    <h2 class="s-title">Eleven modules.<br><em>A year of transformation.</em></h2>
+    <h2 class="s-title">Eleven modules.<br><em>A year of change.</em></h2>
     <div class="divider"></div>
     <p class="modulos-intro">Each module is an immersion weekend, Saturday and Sunday from 9:00 to 18:00. One weekend a month to practise, integrate and return to the mat with more than you had.</p>
 
@@ -478,16 +473,15 @@
 
 <!-- CTA 1.5 -->
 <div class="cta-mid">
-  <p class="cta-frase">Eleven weekends. <em>One year to transform the way you teach.</em></p>
+  <p class="cta-frase">Eleven weekends. <em>One year to change the way you teach.</em></p>
   <div class="cta-btns">
-    <a href="#inscripcion" class="btn white">Request information: early bird €1,500</a>
+    <a href="#inscripcion" class="btn white">Request information</a>
   </div>
 </div>
 
 <!-- TEMARIO -->
 <section class="temario">
   <div class="inner">
-    <span class="s-label" style="color:var(--gold)">What you will learn</span>
     <h2 class="s-title light">The content of the <em>training</em></h2>
     <div class="divider"></div>
     <div class="temario-grid">
@@ -562,14 +556,13 @@
 <div class="cta-mid">
   <p class="cta-frase">200 hours to change the way you <em>move, teach and support.</em></p>
   <div class="cta-btns">
-    <a href="#inscripcion" class="btn white">Request information: early bird €1,500</a>
+    <a href="#inscripcion" class="btn white">Request information</a>
   </div>
 </div>
 
 <!-- QUÉ TE LLEVAS -->
 <section class="llevas">
   <div class="inner">
-    <span class="s-label">At the end</span>
     <h2 class="s-title">What you <em>take away</em></h2>
     <div class="divider"></div>
     <div class="llevas-grid">
@@ -608,7 +601,6 @@
 <!-- FORMADORA -->
 <section class="formadora">
   <div class="inner">
-    <span class="s-label" style="display:block; margin-bottom:32px;">The trainers</span>
     <div class="formadora-grid">
       <div class="formadora-img">
         <img src="IMG_1295.jpeg" alt="Xana Dahdal" width="1500" height="2000" loading="lazy" decoding="async"/>
@@ -651,17 +643,10 @@
 <!-- PRECIO -->
 <section class="precio-section">
   <div class="inner">
-    <span class="s-label" style="color:var(--gold)">Investment</span>
     <h2 class="s-title light">Choose your <em>moment</em></h2>
     <div class="divider"></div>
     <div class="precio-grid">
       <div class="precio-caja destacada">
-        <div class="precio-tag">Early Bird</div>
-        <span class="precio-tipo">One-off payment: until 30 November 2026 or the first 6 places, whichever comes first</span>
-        <div class="precio-num"><sup>€</sup>1,500</div>
-        <p class="precio-detalle">200h, 11 modules, Training recognised by Yoga Alliance International. Training hours that count towards ROPEC</p>
-      </div>
-      <div class="precio-caja">
         <span class="precio-tipo">Standard price, one-off payment</span>
         <div class="precio-num"><sup>€</sup>1,850</div>
         <p class="precio-detalle">200h, 11 modules, Training recognised by Yoga Alliance International. Training hours that count towards ROPEC</p>
@@ -675,7 +660,7 @@
     </div>
     <p class="precio-extra">Want to pay in instalments? Write to me and I'll give you the details.</p>
     <p class="precio-extra" style="margin-top:-20px;">Small group, maximum 12-13 participants, for real, close support.</p>
-    <a href="#inscripcion" class="btn">Request information: early bird</a>
+    <a href="#inscripcion" class="btn">Request information</a>
     <p style="margin-top:28px;font-size:14px;color:var(--muted);font-style:italic;">Not sure yet if this training is for you? Let's talk before you decide.</p>
     <a href="https://wa.me/34697774602?text=Hi%20Xana%2C%20I%20am%20interested%20in%20the%20200-hour%20yoga%20teacher%20training.%20I%20would%20like%20more%20information." target="_blank" style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);text-decoration:underline;">I want to talk to you</a>
   </div>
@@ -684,7 +669,6 @@
 <!-- DETALLES -->
 <section class="detalles">
   <div class="inner">
-    <span class="s-label">Everything you need to know</span>
     <h2 class="s-title">Format and <em>practical information</em></h2>
     <div class="divider"></div>
     <div class="detalles-grid">
@@ -718,7 +702,6 @@
 <!-- FORMULARIO -->
 <section class="formulario" id="inscripcion">
   <div class="inner">
-    <span class="s-label">Request information</span>
     <h2 class="s-title">Start <em>here</em></h2>
     <div class="divider"></div>
     <p style="font-size:15px;color:var(--muted);max-width:500px;line-height:1.8;">Fill in the form and I will write to you within 48 hours with payment details and confirmation of your place.</p>
@@ -772,11 +755,10 @@
 
 <!-- CTA FINAL -->
 <div class="cta-final">
-  <span class="s-label" style="color:var(--gold);display:block;text-align:center;margin-bottom:20px;">Limited places</span>
-  <h2>A process of <em>real transformation.</em></h2>
+  <h2>A process of <em>real change.</em></h2>
   <p>This training is an invitation to understand and inhabit the body from a different place. Where you not only learn to teach yoga, but to deepen your own practice.</p>
   <div class="cta-btns">
-    <a href="#inscripcion" class="btn white">Request information: early bird €1,500</a>
+    <a href="#inscripcion" class="btn white">Request information</a>
     <a href="https://wa.me/34697774602?text=Hi%20Xana%2C%20I%20am%20interested%20in%20the%20200-hour%20yoga%20teacher%20training.%20I%20would%20like%20more%20information." target="_blank" class="btn ghost">I want to talk to you</a>
   </div>
 </div>
