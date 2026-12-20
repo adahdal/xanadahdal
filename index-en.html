@@ -63,7 +63,7 @@
     .inner { max-width: 960px; margin: 0 auto; }
     .s-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 14px; }
     .s-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 400; line-height: 1.15; color: var(--dark); margin-bottom: 40px; }
-    .s-title em { font-style: italic; color: var(--gold); }
+    .s-title em { font-style: normal; color: inherit; }
     .s-title.light { color: var(--white); }
     .divider { width: 48px; height: 1px; background: var(--gold); margin: 0 0 40px; }
     .divider.center { margin: 0 auto 40px; }
@@ -84,7 +84,7 @@
     .results-intro { font-size: 1.1rem; line-height: 1.9; color: rgba(255,255,255,0.6); max-width: 620px; margin-bottom: 56px; font-family: 'Playfair Display', serif; font-style: italic; }
     .results-intro em { color: var(--gold); font-style: italic; }
     .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px; }
-    .result-item { border-left: 2px solid var(--gold); padding: 20px 24px; background: rgba(255,255,255,0.03); border-radius: 0 2px 2px 0; }
+    .result-item { border-top: 1px solid rgba(184,148,90,0.35); padding: 18px 0 0; }
     .result-title { font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--white); margin-bottom: 8px; }
     .result-desc { font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.5); }
     .results-closing { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: rgba(255,255,255,0.4); max-width: 560px; line-height: 1.8; }
@@ -97,9 +97,9 @@
     .f-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); }
     .f-urgent { position: absolute; top: 18px; right: 18px; background: #c0392b; color: white; font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
-    .f-badge { display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(184,148,90,0.35); padding: 3px 10px; border-radius: 2px; margin-bottom: 16px; }
+    .f-badge { display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); padding: 0; border-radius: 2px; margin-bottom: 16px; }
     .f-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 400; color: var(--white); margin-bottom: 6px; line-height: 1.2; }
-    .f-title em { font-style: italic; color: var(--gold); }
+    .f-title em { font-style: normal; color: inherit; }
     .f-sub { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 20px; }
     .f-desc { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.5); margin-bottom: 24px; flex-grow: 1; }
     .f-detail { font-size: 13px; color: rgba(255,255,255,0.5); display: flex; gap: 8px; margin-bottom: 7px; }
@@ -107,7 +107,7 @@
     .f-details { margin-bottom: 24px; }
     .f-dates { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
     .f-dates li { font-size: 13px; color: rgba(255,255,255,0.5); padding-left: 18px; position: relative; }
-    .f-dates li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 11px; top: 1px; }
+    .f-dates li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 8px; height: 1px; background: var(--gold); }
     .f-dates li strong { color: rgba(255,255,255,0.8); font-weight: 600; }
     .f-price-box { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: rgba(184,148,90,0.1); border-radius: 2px; margin-bottom: 10px; }
     .f-eb-tag { background: var(--gold); color: white; font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; white-space: nowrap; }
@@ -139,23 +139,23 @@
     .mamas-split { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
     .mamas-content { padding: 64px 48px; display: flex; flex-direction: column; justify-content: center; min-width: 0; overflow: hidden; }
     .mamas-content .s-title { color: var(--white); margin-bottom: 24px; font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
-    .mamas-content .s-title em { color: var(--gold); }
+    .mamas-content .s-title em { font-style: normal; color: inherit; }
     .mamas-content p { font-size: 13.5px; line-height: 1.85; color: rgba(255,255,255,0.55); margin-bottom: 12px; word-wrap: break-word; overflow-wrap: break-word; }
     .mamas-content p:last-of-type { margin-bottom: 0; }
     .mamas-photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; min-width: 0; gap: 4px; }
     .mamas-photos img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; filter: grayscale(100%) brightness(0.7); }
 
-    .class-item { padding: 44px 0; border-bottom: 1px solid rgba(184,148,90,0.2); display: grid; grid-template-columns: 44px 1fr; gap: 28px; }
+    .class-item { padding: 44px 0; border-bottom: 1px solid rgba(184,148,90,0.2); display: grid; grid-template-columns: 1fr; gap: 28px; }
     .class-item:first-child { border-top: 1px solid rgba(184,148,90,0.2); }
-    .class-num { font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--gold); padding-top: 6px; }
+    .class-num { display:none; font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--gold); padding-top: 6px; }
     .class-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
     .class-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; color: var(--dark); }
-    .class-title em { font-style: italic; color: var(--gold); }
-    .c-mode { font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sage); border: 1px solid var(--sage); padding: 3px 10px; border-radius: 2px; white-space: nowrap; }
+    .class-title em { font-style: normal; color: inherit; }
+    .c-mode { font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sage); padding: 0; border-radius: 2px; white-space: nowrap; }
     .c-mode.online { color: var(--gold); border-color: var(--gold); }
     .class-p { font-size: 14.5px; line-height: 1.85; color: var(--muted); max-width: 680px; margin-bottom: 12px; }
     .class-p:last-child { margin-bottom: 0; }
-    .c-detail { margin-top: 22px; border-left: 2px solid var(--gold); padding-left: 20px; }
+    .c-detail { margin-top: 22px; border-top: 1px solid rgba(184,148,90,0.35); padding-top: 18px; }
     .c-detail-lbl { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
     .c-detail ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
     .c-detail li { font-size: 13.5px; line-height: 1.7; color: var(--muted); padding-left: 16px; position: relative; }
@@ -220,7 +220,7 @@
       .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
       .g-tall { grid-row: span 1; }
       section, .formations { padding: 64px 24px; }
-      .class-item { grid-template-columns: 32px 1fr; gap: 16px; }
+      .class-item { grid-template-columns: 1fr; gap: 16px; }
       footer { flex-direction: column; gap: 8px; text-align: center; }
     }
     @media (max-width: 600px) {
@@ -736,34 +736,33 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- RESULTADOS -->
 <section style="background:var(--dark);padding:96px 48px;" id="results">
   <div class="inner">
-    <span class="s-label" style="color:var(--gold)">Why practise yoga</span>
     <h2 class="s-title light">When your practice changes,<br><em>everything else follows</em></h2>
     <div class="divider"></div>
     <p style="font-size:16px;line-height:1.9;color:rgba(255,255,255,0.5);max-width:680px;margin-bottom:64px;font-style:italic;">Yoga is not just about moving the body. It changes your relationship with yourself.</p>
 
     <div class="results-inline-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;">
-      <div style="border-left:2px solid var(--gold);padding-left:24px;">
-        <p style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Your body changes</p>
+      <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+        <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:12px;">Your body changes</p>
         <p style="font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.5);">Many people sleep better and have more energy, and their relationship with food can change as their relationship with their body does.</p>
       </div>
-      <div style="border-left:2px solid var(--gold);padding-left:24px;">
-        <p style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Your mind changes</p>
+      <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+        <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:12px;">Your mind changes</p>
         <p style="font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.5);">Less mental noise and more tools to manage everyday stress. More clarity to make decisions and more presence in everything you do. A calm mind performs better.</p>
       </div>
-      <div style="border-left:2px solid var(--gold);padding-left:24px;">
-        <p style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Your inner voice changes</p>
+      <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+        <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:12px;">Your inner voice changes</p>
         <p style="font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.5);">That voice that sabotages, postpones, says you cannot. The practice teaches you not to believe it. Imposter syndrome loses its grip.</p>
       </div>
-      <div style="border-left:2px solid var(--gold);padding-left:24px;">
-        <p style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Your relationships change</p>
+      <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+        <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:12px;">Your relationships change</p>
         <p style="font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.5);">With your partner, your children, your colleagues. Because when you relate better to yourself, you relate better to everyone.</p>
       </div>
-      <div style="border-left:2px solid var(--gold);padding-left:24px;">
-        <p style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">You become more effective</p>
+      <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+        <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:12px;">You become more effective</p>
         <p style="font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.5);">At work, at home, in life. You get in your own way less, and move with more clarity towards what you want.</p>
       </div>
-      <div style="border-left:2px solid var(--gold);padding-left:24px;">
-        <p style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">You achieve your goals</p>
+      <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+        <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:12px;">You achieve your goals</p>
         <p style="font-size:14.5px;line-height:1.8;color:rgba(255,255,255,0.5);">If you want more clarity, you find it. If you want better relationships, you start with the most important one: the one you have with yourself.</p>
       </div>
     </div>
@@ -776,28 +775,27 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     </div>
 
     <div style="margin-top:64px;border-top:1px solid rgba(184,148,90,0.15);padding-top:48px;">
-      <p style="font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">A myth worth breaking</p>
-      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;">Yoga is not <em style="font-style:italic;color:var(--gold)">for flexible people.</em><br>It is exactly the opposite.</h3>
+      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;">Yoga is not <em style="font-style:normal">for flexible people.</em><br>It is exactly the opposite.</h3>
       <p style="font-size:15px;line-height:1.9;color:rgba(255,255,255,0.5);max-width:680px;margin-bottom:32px;">Nobody starts flexible. Flexibility, mobility and strength are the result of practice, not a requirement to begin. If you wait until you are flexible to do yoga, you will never start.</p>
       <div class="results-inline-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:680px;">
-        <div style="border-left:2px solid var(--gold);padding-left:20px;">
-          <p style="font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px;">Flexibility and mobility</p>
+        <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+          <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:8px;">Flexibility and mobility</p>
           <p style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,0.45);">The kind you need in daily life, not the Instagram kind. Your body learns to move better in every direction.</p>
         </div>
-        <div style="border-left:2px solid var(--gold);padding-left:20px;">
-          <p style="font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px;">Strength and muscle tone</p>
+        <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+          <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:8px;">Strength and muscle tone</p>
           <p style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,0.45);">In a functional way, without machines or weights. A strength you feel in the body and in your posture.</p>
         </div>
-        <div style="border-left:2px solid var(--gold);padding-left:20px;">
-          <p style="font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px;">Circulation and oxygenation</p>
+        <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+          <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:8px;">Circulation and oxygenation</p>
           <p style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,0.45);">Improves circulation throughout the whole body. More energy, less heaviness, better recovery.</p>
         </div>
-        <div style="border-left:2px solid var(--gold);padding-left:20px;">
-          <p style="font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px;">A more regulated nervous system</p>
+        <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+          <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:8px;">A more regulated nervous system</p>
           <p style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,0.45);">Chronic stress takes a toll on the whole body. A regular practice helps calm the nervous system, and from there, everything else tends to improve.</p>
         </div>
-        <div style="border-left:2px solid var(--gold);padding-left:20px;">
-          <p style="font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px;">You care for your body long term</p>
+        <div style="border-top:1px solid rgba(184,148,90,0.35);padding-top:18px;">
+          <p style="font-family:'Playfair Display',serif;font-size:19px;font-weight:400;color:var(--white);margin-bottom:8px;">You care for your body long term</p>
           <p style="font-size:13.5px;line-height:1.7;color:rgba(255,255,255,0.45);">A consistent practice helps keep joints mobile, muscles active and the mind sharp. It does not stop time, but it changes how you live it.</p>
         </div>
       </div>
@@ -817,14 +815,13 @@ a[href*="wa.me"][style*="border-radius:50%"] {
         <img src="IMG_1295.jpeg" alt="Xana Dahdal" loading="lazy" decoding="async" width="1500" height="2000"/>
       </div>
       <div class="about-text">
-        <span class="s-label">About me</span>
         <h2 class="s-title">A path that<br>started <em>early</em></h2>
         <div class="divider"></div>
         <p>I was born in France and grew up in Portugal. My connection with yoga started early, through a family member who practised Ashtanga. That sparked a curiosity that over time became a central part of my life.</p>
         <p>When I moved to Barcelona, my practice deepened. I completed my first teacher training in 2010 and shortly after began teaching at the same school where I had trained, staying there for over 12 years working with students of all levels and backgrounds.</p>
         <p>Over the years I have practised and taught traditional Hatha Yoga, Ashtanga, Iyengar and Dharma Yoga. My teaching is based on listening, adapting and respecting the body.</p>
         <p>I hold the professional accreditation in Yoga Instruction granted by the Generalitat de Catalunya and the Spanish Ministry of Education. Since 2015 I have been registered as a sports professional in the official register of professionals in Catalonia (ROPEC). I am a Senior Experienced Yoga Teacher (SEYT) with Yoga Alliance International.</p>
-        <p>For me, yoga is not just a practice. It is a long-term process of transformation, awareness and connection, with yourself and with others.</p>
+        <p>For me, yoga is not just a practice. It is a long-term process of change, awareness and connection, with yourself and with others.</p>
         <div class="lang-row">
           <span class="lang-tag">Spanish</span>
           <span class="lang-tag">English</span>
@@ -843,7 +840,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- FORMACIONES -->
 <div class="formations" id="training">
   <div class="inner">
-    <span class="s-label" style="color:var(--gold)">Trainings 2026-2027</span>
     <h2 class="s-title light">Two paths, <em>one root</em></h2>
     <div class="divider"></div>
 
@@ -853,7 +849,7 @@ a[href*="wa.me"][style*="border-radius:50%"] {
         <span class="f-badge">Professional Training, 200h</span>
         <h3 class="f-title">YTT <em>200h</em></h3>
         <p class="f-sub">Learn to teach and deepen your practice</p>
-        <p class="f-desc">The training that transforms your practice and the way you hold space for others. Eleven weekend modules across the year to understand real bodies, adapt, support and teach with genuine knowledge.</p>
+        <p class="f-desc">The training that changes your practice and the way you hold space for others. Eleven weekend modules across the year to understand real bodies, adapt, support and teach with genuine knowledge.</p>
         <div class="f-details">
           <div class="f-detail"><strong>Format</strong>11 weekends, Sat &amp; Sun 9:00-18:00</div>
           <div class="f-detail"><strong>Mode</strong>In-person, Barcelona</div>
@@ -876,11 +872,9 @@ a[href*="wa.me"][style*="border-radius:50%"] {
           <li><strong>Module 11</strong> - 18 &amp; 19 December 2027</li>
         </ul>
         <div class="f-price-box">
-          <span class="f-eb-tag">Early Bird</span>
-          <span class="f-price">€1,500</span>
-          <span class="f-price-old">€1,850</span>
+          <span class="f-price">€1,850</span>
         </div>
-        <p class="f-note">One-off payment: until 30 November or the first 6 places. Small group, maximum 12-13 participants.</p>
+        <p class="f-note">One-off payment. Small group, maximum 12-13 participants.</p>
         <a href="ytt-en.html" class="btn full">See full training</a>
       </div>
 
@@ -914,12 +908,10 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- CLASES -->
 <section class="classes" id="classes">
   <div class="inner">
-    <span class="s-label">My classes</span>
     <h2 class="s-title">Find your <em>practice</em></h2>
     <div class="divider"></div>
 
     <div class="class-item">
-      <span class="class-num">01</span>
       <div>
         <div class="class-head"><h3 class="class-title"><em>Hatha</em> Yoga</h3><span class="c-mode">In-person and online</span></div>
         <p class="class-p">Hatha yoga is the foundation of everything. <em>Ha</em> is the sun, <em>tha</em> is the moon, and in the practice we look for that balance between what activates us and what calms us, between effort and ease.</p>
@@ -929,7 +921,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     </div>
 
     <div class="class-item">
-      <span class="class-num">02</span>
       <div>
         <div class="class-head"><h3 class="class-title">Hatha <em>Vinyasa</em></h3><span class="c-mode">In-person and online</span></div>
         <p class="class-p">For those who want to move a little more. Each movement is born from the breath and leads into the next, creating a sequence that flows continuously and consciously. The classes have more rhythm, build heat and work strength and coordination.</p>
@@ -939,7 +930,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     </div>
 
     <div class="class-item">
-      <span class="class-num">03</span>
       <div>
         <div class="class-head"><h3 class="class-title"><em>Ashtanga</em>lab</h3><span class="c-mode">In-person and online</span></div>
         <p class="class-p">My favourite space. A study and practice class of the Ashtanga Vinyasa method where the goal is for you to understand what you're doing and why. Not just executing the sequence, but understanding it from within.</p>
@@ -959,7 +949,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     </div>
 
     <div class="class-item">
-      <span class="class-num">04</span>
       <div>
         <div class="class-head"><h3 class="class-title">Ashtanga <em>Led</em></h3><span class="c-mode">In-person and online</span></div>
         <p class="class-p">I guide the whole group together through the Primary Series, counting each posture and each vinyasa in Sanskrit and setting the breathing rhythm for everyone. We move together, we breathe together, we arrive at the same time.</p>
@@ -969,7 +958,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     </div>
 
     <div class="class-item">
-      <span class="class-num">07</span>
       <div>
         <div class="class-head"><h3 class="class-title">Yoga <em>Online</em>, 7am</h3><span class="c-mode online">Online only</span></div>
         <p class="class-p">The 7am classes are online only and have something special: you never quite know what's going to happen. One day Hatha, another Vinyasa, another Ashtanga. It depends on the moment, the energy, what the day calls for.</p>
@@ -991,7 +979,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
       <img src="IMG_1375.jpeg" alt="Yoga prenatal postura extensión" loading="lazy" decoding="async" width="2000" height="1333"/>
     </div>
     <div class="prenatal-content">
-      <span class="s-label">Specialist class</span>
       <h2 class="s-title" style="margin-bottom:24px;">Yoga <em>Prenatal</em></h2>
       <div class="divider"></div>
       <p>Pregnancy changes everything. Prenatal yoga accompanies that process with safe and respectful movements, designed for each stage of pregnancy.</p>
@@ -1010,7 +997,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <div class="mamas-visual" id="mamas">
   <div class="mamas-split">
     <div class="mamas-content">
-      <span class="s-label" style="color:var(--gold)">Specialist class</span>
       <h2 class="s-title">Yoga <em>Mums &amp; Babies</em></h2>
       <div class="divider"></div>
       <p>The postpartum period is new territory. The body has just done something enormous and needs time, care and conscious movement to recover. The first focus in these classes is recovery of the pelvic floor, the abdominal muscles and the tension in the neck, shoulders and lower back.</p>
@@ -1033,7 +1019,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- HORARIO -->
 <section class="schedule" id="schedule">
   <div class="inner" style="text-align:center">
-    <span class="s-label" style="color:var(--gold)">Week by week</span>
     <h2 class="s-title light">Class <em>schedule</em></h2>
     <div class="divider center"></div>
     <img src="class-schedule-xana-en.png" alt="Xana Dahdal yoga class schedule in Barcelona and online" class="schedule-img" loading="lazy" decoding="async" width="945" height="828"/>
@@ -1069,7 +1054,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- TESTIMONIOS -->
 <section class="testimonials" id="testimonials">
   <div class="inner">
-    <span class="s-label">What they say</span>
     <h2 class="s-title">What my <em>students say</em></h2>
     <div class="divider"></div>
     <div class="t-header">
@@ -1133,7 +1117,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- CONTACTO -->
 <section class="contact" id="contact">
   <div class="inner">
-    <span class="s-label">Let's talk</span>
     <h2 class="s-title light">Ready to <em>start?</em></h2>
     <div class="divider center"></div>
     <p class="contact-sub">For information about classes, trainings or bookings, write to me directly. I reply to all enquiries.</p>
