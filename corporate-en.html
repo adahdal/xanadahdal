@@ -133,7 +133,7 @@
     .tag { font-size: 11px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold-text); margin-bottom: 18px; display: block; }
     h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; line-height: 1.18; }
     h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin-bottom: 22px; }
-    h2 em, h1 em { font-style: italic; color: var(--gold-text); }
+    h2 em, h1 em { font-style: normal; }
     .lead { font-size: 17px; color: var(--muted); max-width: 640px; }
     .lead + .lead { margin-top: 14px; }
 
@@ -246,6 +246,10 @@
     .benefits { background: var(--ivory); color: var(--dark); padding: 96px 0; }
     .benefits h2 { margin-bottom: 18px; }
     .ben-lead { margin-bottom: 48px; }
+    .facts-row { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; border-top: 1px solid var(--line); }
+    .facts-row li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; line-height: 1.55; color: var(--muted-strong); }
+    .facts-row li b { display: block; font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.05rem; color: var(--dark); margin-bottom: 2px; }
+    @media (max-width: 700px) { .facts-row { grid-template-columns: 1fr; } }
     .ben-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
     .ben-grid li { padding: 34px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .bn { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.7rem; color: var(--gold-text); margin-bottom: 10px; }

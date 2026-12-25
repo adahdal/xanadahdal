@@ -40,7 +40,7 @@
     .cabecera { background: var(--arena); padding: 7rem 1.5rem 3rem; border-bottom: 1px solid var(--arena-osc); }
     .eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dorado); margin-bottom: 0.8rem; }
     h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--tierra); margin-bottom: 0.8rem; }
-    h1 em { font-style: italic; color: var(--dorado); }
+    h1 em { font-style: normal; }
     .cabecera p { color: var(--tierra-med); max-width: 520px; margin-top: 0.5rem; font-size: 0.95rem; }
     .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
     .pill { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tierra-med); border: 1px solid var(--arena-osc); padding: 0.28rem 0.65rem; background: var(--blanco); }
@@ -57,7 +57,7 @@
     .modulo-cabecera {
       display: flex; align-items: flex-start; gap: 1.2rem;
       padding: 1.5rem 1.2rem;
-      border-left: 3px solid var(--dorado);
+      border-top: 1px solid rgba(184,148,90,0.5);
     }
 
     .modulo-fecha { flex-shrink: 0; }
@@ -65,7 +65,7 @@
     .modulo-dia { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--tierra); line-height: 1; }
 
     .modulo-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--tierra); margin-bottom: 0.3rem; }
-    .modulo-info h2 em { font-style: italic; color: var(--dorado); }
+    .modulo-info h2 em { font-style: normal; color: inherit; }
     .modulo-info p { font-size: 0.88rem; color: var(--tierra-med); }
 
     .modulo-temas {
@@ -94,7 +94,7 @@
     .btn-arena { display: inline-block; color: var(--arena); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.9rem 1.6rem; border: 1px solid rgba(158,126,82,0.4); margin-left: 0.8rem; transition: border-color 0.2s; }
     .btn-arena:hover { border-color: var(--dorado-cl); }
 
-    .cert-bloque { background: var(--blanco); border: 1px solid var(--arena-osc); border-left: 3px solid var(--dorado); padding: 1.8rem 1.5rem; margin-top: 2rem; }
+    .cert-bloque { background: var(--blanco); border: 1px solid var(--arena-osc); border-top: 1px solid rgba(184,148,90,0.5); padding: 1.8rem 1.5rem; margin-top: 2rem; }
     .cert-fila { display: flex; align-items: center; gap: 1.2rem; }
     .cert-fila img { width: 88px; height: 88px; flex-shrink: 0; }
     @media (max-width: 480px) { .cert-fila { flex-direction: column-reverse; align-items: flex-start; } .cert-fila img { width: 84px; height: 84px; } }
