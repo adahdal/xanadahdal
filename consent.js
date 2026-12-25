@@ -163,12 +163,12 @@
     cssInjected = true;
     var css = '' +
       '#xd-cc-banner{position:fixed;left:0;right:0;bottom:0;z-index:100000;background:#111;color:rgba(255,255,255,.88);padding:20px 48px;display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;border-top:2px solid #b8945a;font-family:inherit;box-shadow:0 -6px 24px rgba(0,0,0,.25)}' +
-      '#xd-cc-banner p{margin:0;font-size:13px;line-height:1.7;max-width:760px;flex:1 1 360px}' +
+      '#xd-cc-banner p{color:rgba(255,255,255,.88)!important;margin:0;font-size:13px;line-height:1.7;max-width:760px;flex:1 1 360px}' +
       '#xd-cc-banner a,#xd-cc-modal a{color:#d4aa72;text-decoration:underline}' +
       '.xd-cc-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
       '.xd-cc-btn{font:inherit;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 22px;cursor:pointer;border:1px solid #b8945a;background:transparent;color:#fff;border-radius:0;line-height:1.2}' +
-      '.xd-cc-btn.xd-fill{background:#b8945a;color:#fff}' +
-      '.xd-cc-btn:hover{background:#b8945a;color:#fff}' +
+      '.xd-cc-btn.xd-fill{background:#8a6a38;color:#fff}' +
+      '.xd-cc-btn:hover{background:#8a6a38;color:#fff}' +
       '.xd-cc-btn.xd-link{border-color:transparent;text-decoration:underline;padding-left:8px;padding-right:8px}' +
       '.xd-cc-btn:focus-visible,#xd-cc-modal input:focus-visible,.xd-cc-x:focus-visible{outline:2px solid #d4aa72;outline-offset:2px}' +
       '#xd-cc-overlay{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}' +
@@ -393,10 +393,40 @@
     });
   }
 
+  /* Clics en botones de inscripcion o de reserva (los de WhatsApp y email ya se miden arriba, sin duplicar). */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) { return; }
+    var href = a.getAttribute('href') || '';
+    if (WA_NUMBER_RE.test(href) || /^mailto:/i.test(href)) { return; }
+    var isCta = /#(inscripcion|apuntarse|signup|enrol)/i.test(href) || a.classList.contains('nav-cta');
+    if (!isCta) { return; }
+    track('cta_click', {
+      link_location: locationFor(a),
+      training: trainingFor(location.pathname, href),
+      language: lang,
+      transport_type: 'beacon'
+    });
+  }, true);
+
+  /* Visitas que llegan desde un asistente de IA, cuando el navegador envia el referrer. */
+  var AI_HOSTS = /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai|copilot\.microsoft\.com)$/i;
+  function handleAiReferral() {
+    if (!(state && state.analytics && gaLoaded)) { return; }
+    var host = '';
+    try { host = new URL(document.referrer).hostname; } catch (err) { return; }
+    if (!AI_HOSTS.test(host)) { return; }
+    try {
+      if (window.sessionStorage.getItem('xd_ai_ref')) { return; }
+      window.sessionStorage.setItem('xd_ai_ref', '1');
+    } catch (err) { /* nada */ }
+    track('ai_referral', { ai_source: host.replace(/^www\./, ''), language: lang });
+  }
+
   /* ---------- arranque ---------- */
   function init() {
     addFooterLink();
-    if (state) { apply(null); handleThanks(); }
+    if (state) { apply(null); handleThanks(); handleAiReferral(); }
     else { showBanner(); }
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
