@@ -457,7 +457,25 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     .adapta p { font-size: 15px; line-height: 1.9; color: var(--muted); margin-bottom: 16px; }
     .adapta .invitada-list { margin-top: 20px; }
     @media(max-width:900px) { .modos-grid { grid-template-columns: 1fr; gap: 28px; } .adapta { padding: 56px 24px 8px; } }
-</style>
+
+    /* Preguntas frecuentes */
+    .faq-sec { background: #f2e9d8; color: #30291f; padding: 88px 24px; }
+    .faq-sec .faq-in { max-width: 860px; margin: 0 auto; }
+    .faq-sec h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; color: #30291f; }
+    .faq-sec .faq-lead { font-size: 15px; line-height: 1.7; color: #6a5e50; margin: 0 0 36px; }
+    .faq-sec details { border-top: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec details:last-of-type { border-bottom: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.4; color: #30291f; }
+    .faq-sec summary::-webkit-details-marker { display: none; }
+    .faq-sec summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: Arial, sans-serif; font-size: 22px; font-weight: 300; color: #8a6a38; }
+    .faq-sec details[open] summary::after { content: "\2212"; }
+    .faq-sec summary:focus-visible { outline: 2px solid #8a6a38; outline-offset: 2px; }
+    .faq-sec details p { margin: 0; padding: 0 44px 22px 0; font-size: 15.5px; line-height: 1.75; color: #4a4036; }
+    .faq-sec details a { color: #7a5a28; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-sec .faq-more { margin-top: 28px; font-size: 15px; color: #4a4036; }
+    .faq-sec .faq-more a { color: #7a5a28; }
+    @media (max-width: 600px) { .faq-sec { padding: 64px 20px; } .faq-sec summary { font-size: 1.05rem; } .faq-sec details p { padding-right: 8px; } }
+  </style>
   <link rel="alternate" hreflang="es" href="https://xanadahdal.com/clases-particulares-yoga-barcelona.html" />
   <link rel="alternate" hreflang="en" href="https://xanadahdal.com/private-yoga-classes-barcelona.html" />
   <link rel="alternate" hreflang="x-default" href="https://xanadahdal.com/clases-particulares-yoga-barcelona.html" />
@@ -476,6 +494,7 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   },
   "provider": {
     "@type": "Person",
+    "@id": "https://xanadahdal.com/#xana",
     "name": "Xana Dahdal",
     "url": "https://xanadahdal.com/"
   }
@@ -487,6 +506,110 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://xanadahdal.com/clases-particulares-yoga-barcelona.html#faq",
+  "url": "https://xanadahdal.com/clases-particulares-yoga-barcelona.html",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qué es una clase particular de yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una clase individual, solo para ti. Parto de cómo estás hoy, de tu cuerpo, tu nivel y tus objetivos, y construyo la práctica desde ahí. Sin grupo, hay más tiempo para escuchar y para corregir con calma."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dónde se dan las clases particulares de yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hay tres modalidades: a domicilio en Barcelona, en estudio o en línea, por videollamada en directo. Si vives fuera de Barcelona o prefieres no desplazarte, la clase online funciona igual de bien."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puedo hacer clases particulares si nunca he practicado yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Si empiezas, aprendemos las bases con calma y con claridad. El estilo y la intensidad se ajustan a tu nivel y a tu momento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puedo trabajar algo concreto, como posturas o respiración?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Si ya practicas, podemos profundizar en posturas, respiración o secuencias concretas. Cuéntame qué quieres trabajar y lo organizamos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "En qué idiomas das las clases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En castellano, inglés, francés o portugués, como prefieras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quién da las clases y qué experiencia tiene?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las doy yo, Xana Dahdal. Llevo más de 14 años enseñando yoga en Barcelona, tengo la acreditación profesional de la Generalitat de Catalunya y estoy inscrita en el ROPEC desde 2015. Mi enseñanza incluye Hatha, Vinyasa, Ashtanga y otras prácticas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cómo pido una clase particular?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escríbeme por WhatsApp o por email, cuéntame qué modalidad te interesa y tu experiencia con el yoga, y concretamos la clase juntas."
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://xanadahdal.com/clases-particulares-yoga-barcelona.html#webpage",
+  "url": "https://xanadahdal.com/clases-particulares-yoga-barcelona.html",
+  "name": "Clases particulares de yoga en Barcelona y online | Xana Dahdal",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@id": "https://xanadahdal.com/#website"
+  },
+  "about": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "author": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "description": "Clases particulares de yoga en Barcelona con Xana Dahdal: a domicilio, en estudio y online. Más de 14 años de experiencia. Pide tu clase por WhatsApp o email.",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://xanadahdal.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Clases particulares de yoga",
+        "item": "https://xanadahdal.com/clases-particulares-yoga-barcelona.html"
+      }
+    ]
+  }
+}
+  </script>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;top:-40px;left:0;background:var(--gold);color:#fff;padding:8px 16px;z-index:9999;font-size:13px;text-decoration:none;transition:top 0.2s;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Ir al contenido principal</a>
@@ -594,6 +717,21 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   <div class="cta-btns">
     <a href="https://wa.me/34697774602?text=Hola%20Xana%2C%20me%20interesa%20una%20clase%20particular%20de%20yoga." class="btn-dark">WhatsApp</a>
     <a href="mailto:alexandradahdal@gmail.com?subject=Clase%20particular%20de%20yoga&body=Hola%20Xana%2C%20me%20interesa%20una%20clase%20particular%20de%20yoga." class="btn-outline">Escribir por email</a>
+  </div>
+</section>
+
+<section class="faq-sec" id="preguntas" aria-labelledby="faq-titulo">
+  <div class="faq-in">
+    <h2 id="faq-titulo">Preguntas frecuentes</h2>
+    <p class="faq-lead">Lo que suelen preguntarme sobre las clases particulares.</p>
+    <details><summary>Qué es una clase particular de yoga?</summary><p>Es una clase individual, solo para ti. Parto de cómo estás hoy, de tu cuerpo, tu nivel y tus objetivos, y construyo la práctica desde ahí. Sin grupo, hay más tiempo para escuchar y para corregir con calma.</p></details>
+      <details><summary>Dónde se dan las clases particulares de yoga?</summary><p>Hay tres modalidades: a domicilio en Barcelona, en estudio o en línea, por videollamada en directo. Si vives fuera de Barcelona o prefieres no desplazarte, la clase online funciona igual de bien.</p></details>
+      <details><summary>Puedo hacer clases particulares si nunca he practicado yoga?</summary><p>Sí. Si empiezas, aprendemos las bases con calma y con claridad. El estilo y la intensidad se ajustan a tu nivel y a tu momento.</p></details>
+      <details><summary>Puedo trabajar algo concreto, como posturas o respiración?</summary><p>Sí. Si ya practicas, podemos profundizar en posturas, respiración o secuencias concretas. Cuéntame qué quieres trabajar y lo organizamos.</p></details>
+      <details><summary>En qué idiomas das las clases?</summary><p>En castellano, inglés, francés o portugués, como prefieras.</p></details>
+      <details><summary>Quién da las clases y qué experiencia tiene?</summary><p>Las doy yo, Xana Dahdal. Llevo más de 14 años enseñando yoga en Barcelona, tengo la acreditación profesional de la Generalitat de Catalunya y estoy inscrita en el ROPEC desde 2015. Mi enseñanza incluye Hatha, Vinyasa, Ashtanga y otras prácticas.</p></details>
+      <details><summary>Cómo pido una clase particular?</summary><p>Escríbeme por <a href="https://wa.me/34697774602" target="_blank" rel="noopener">WhatsApp</a> o por email, cuéntame qué modalidad te interesa y tu experiencia con el yoga, y concretamos la clase juntas.</p></details>
+    <p class="faq-more">Tienes otra duda? Escríbeme por <a href="https://wa.me/34697774602" target="_blank" rel="noopener">WhatsApp</a> o por email.</p>
   </div>
 </section>
 

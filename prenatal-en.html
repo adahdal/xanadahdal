@@ -849,6 +849,24 @@
         padding: 4rem 3rem;
       }
     }
+  
+    /* Preguntas frecuentes */
+    .faq-sec { background: #f2e9d8; color: #30291f; padding: 88px 24px; }
+    .faq-sec .faq-in { max-width: 860px; margin: 0 auto; }
+    .faq-sec h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; color: #30291f; }
+    .faq-sec .faq-lead { font-size: 15px; line-height: 1.7; color: #6a5e50; margin: 0 0 36px; }
+    .faq-sec details { border-top: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec details:last-of-type { border-bottom: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.4; color: #30291f; }
+    .faq-sec summary::-webkit-details-marker { display: none; }
+    .faq-sec summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: Arial, sans-serif; font-size: 22px; font-weight: 300; color: #8a6a38; }
+    .faq-sec details[open] summary::after { content: "\2212"; }
+    .faq-sec summary:focus-visible { outline: 2px solid #8a6a38; outline-offset: 2px; }
+    .faq-sec details p { margin: 0; padding: 0 44px 22px 0; font-size: 15.5px; line-height: 1.75; color: #4a4036; }
+    .faq-sec details a { color: #7a5a28; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-sec .faq-more { margin-top: 28px; font-size: 15px; color: #4a4036; }
+    .faq-sec .faq-more a { color: #7a5a28; }
+    @media (max-width: 600px) { .faq-sec { padding: 64px 20px; } .faq-sec summary { font-size: 1.05rem; } .faq-sec details p { padding-right: 8px; } }
   </style>
   <link rel="alternate" hreflang="es" href="https://xanadahdal.com/prenatal.html" />
   <link rel="alternate" hreflang="en" href="https://xanadahdal.com/prenatal-en.html" />
@@ -864,6 +882,7 @@
   "timeRequired": "PT72H",
   "provider": {
     "@type": "Person",
+    "@id": "https://xanadahdal.com/#xana",
     "name": "Xana Dahdal",
     "url": "https://xanadahdal.com/"
   },
@@ -954,6 +973,118 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://xanadahdal.com/prenatal-en.html#faq",
+  "url": "https://xanadahdal.com/prenatal-en.html",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to be a yoga teacher to join?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The training is open to anyone who wants to support women through pregnancy and postpartum. If you are unsure, write to me before enrolling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What recognition does the training have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a 72-hour training recognised by Yoga Alliance International, with training hours that count towards ROPEC, the Official Register of Sports Professionals of Catalonia. Separately, Xana is a Senior Experienced Yoga Teacher (SEYT) with Yoga Alliance International: that is her personal teaching accreditation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What training and experience does Xana Dahdal have in prenatal yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I have been teaching yoga in Barcelona for more than 14 years, I have been registered with ROPEC since 2015, and for years I have supported women through pregnancy and postpartum. After my first teacher training I kept studying, among other things prenatal yoga, postpartum yoga and yoga for mums and babies. This training is created and taught by me."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is diastasis recti covered in the training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is part of the content. Abdominal diastasis is studied within the anatomy and physiology of pregnancy, and module 4 covers postpartum recovery: pelvic floor, abdominal support and hypopressives. It is a training to support women through yoga and to know when a situation needs referral to a health professional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is it and how is it organised?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is 72 hours in 4 modules. Each module is a weekend, Saturday and Sunday from 9:00 to 18:00, and in every one theory and practice go hand in hand. You can see what each module covers in the full programme."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pay in instalments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The price is €750 as a single payment or in 3 instalments of €250, by bank transfer, cash or PayPal. The training is booked as a whole: paying in instalments is only a payment method, it does not allow you to book modules separately. If you need a different arrangement, write to me."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I miss a module?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The training is designed to be completed in full. If you have a special situation, tell me before enrolling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the training take place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's hybrid: you can attend in person in Barcelona or follow each module online, live or recorded. Recordings are included with the online option. The exact location for in-person attendance is confirmed at the time of enrolment."
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://xanadahdal.com/prenatal-en.html#webpage",
+  "url": "https://xanadahdal.com/prenatal-en.html",
+  "name": "Prenatal Yoga & Mums and Babies Teacher Training | Xana Dahdal | Barcelona",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://xanadahdal.com/#website-en"
+  },
+  "about": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "author": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "description": "Prenatal, postpartum and mums and babies yoga training in Barcelona. 72 hours, in person or online, live or recorded. 7 November 2026 to 28 February 2027.",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://xanadahdal.com/index-en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Prenatal and postpartum yoga training",
+        "item": "https://xanadahdal.com/prenatal-en.html"
+      }
+    ]
+  }
+}
+  </script>
 </head>
 <body>
 
@@ -1339,27 +1470,15 @@
     <p class="eyebrow">Frequently asked questions</p>
     <h2><em>Common</em> questions</h2>
     <div class="linea"></div>
-    <div class="faq-lista">
-      <div class="faq-item">
-        <p class="faq-p">Do I need to be a yoga teacher to join?</p>
-        <p class="faq-r">No. The training is open to anyone who wants to support women through pregnancy and postpartum. If you are unsure, write to me before enrolling.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-p">What recognition does the training have?</p>
-        <p class="faq-r">It is a 72-hour training recognised by Yoga Alliance International, with training hours that count towards ROPEC, the Official Register of Sports Professionals of Catalonia. Separately, Xana is a Senior Experienced Yoga Teacher (SEYT) with Yoga Alliance International: that is her personal teaching accreditation.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-p">Can I pay in instalments?</p>
-        <p class="faq-r">Yes. Write to me directly and we will sort it out. There is flexibility.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-p">Can I miss a module?</p>
-        <p class="faq-r">The training is designed to be completed in full. If you have a special situation, tell me before enrolling.</p>
-      </div>
-      <div class="faq-item">
-        <p class="faq-p">Where does the training take place?</p>
-        <p class="faq-r">It's hybrid: you can attend in person in Barcelona or follow each module online, live or recorded. Recordings are included with the online option. The exact location for in-person attendance is confirmed at the time of enrolment.</p>
-      </div>
+    <div class="faq-lista faq-sec" style="background:transparent;padding:0;margin-top:2rem">
+      <details><summary>Do I need to be a yoga teacher to join?</summary><p>No. The training is open to anyone who wants to support women through pregnancy and postpartum. If you are unsure, write to me before enrolling.</p></details>
+      <details><summary>What recognition does the training have?</summary><p>It is a 72-hour training recognised by Yoga Alliance International, with training hours that count towards ROPEC, the Official Register of Sports Professionals of Catalonia. Separately, Xana is a Senior Experienced Yoga Teacher (SEYT) with Yoga Alliance International: that is her personal teaching accreditation.</p></details>
+      <details><summary>What training and experience does Xana Dahdal have in prenatal yoga?</summary><p>I have been teaching yoga in Barcelona for more than 14 years, I have been registered with ROPEC since 2015, and for years I have supported women through pregnancy and postpartum. After my first teacher training I kept studying, among other things prenatal yoga, postpartum yoga and yoga for mums and babies. This training is created and taught by me.</p></details>
+      <details><summary>Is diastasis recti covered in the training?</summary><p>Yes, it is part of the content. Abdominal diastasis is studied within the anatomy and physiology of pregnancy, and module 4 covers postpartum recovery: pelvic floor, abdominal support and hypopressives. It is a training to support women through yoga and to know when a situation needs referral to a health professional.</p></details>
+      <details><summary>How long is it and how is it organised?</summary><p>It is 72 hours in 4 modules. Each module is a weekend, Saturday and Sunday from 9:00 to 18:00, and in every one theory and practice go hand in hand. You can see what each module covers in the <a href="programa-prenatal-en.html">full programme</a>.</p></details>
+      <details><summary>Can I pay in instalments?</summary><p>Yes. The price is €750 as a single payment or in 3 instalments of €250, by bank transfer, cash or PayPal. The training is booked as a whole: paying in instalments is only a payment method, it does not allow you to book modules separately. If you need a different arrangement, write to me.</p></details>
+      <details><summary>Can I miss a module?</summary><p>The training is designed to be completed in full. If you have a special situation, tell me before enrolling.</p></details>
+      <details><summary>Where does the training take place?</summary><p>It's hybrid: you can attend in person in Barcelona or follow each module online, live or recorded. Recordings are included with the online option. The exact location for in-person attendance is confirmed at the time of enrolment.</p></details>
     </div>
   </div>
 </section>

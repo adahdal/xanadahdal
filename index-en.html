@@ -159,7 +159,7 @@
     .c-detail-lbl { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
     .c-detail ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
     .c-detail li { font-size: 13.5px; line-height: 1.7; color: var(--muted); padding-left: 16px; position: relative; }
-    .c-detail li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+    .c-detail li::before { content: ''; position: absolute; left: 0; top: 0.85em; width: 8px; height: 1px; background: var(--gold); }
     .c-detail li strong { color: var(--dark); font-weight: 600; }
 
     /* HORARIO */
@@ -601,17 +601,36 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   color: var(--dark);
   margin-bottom: 20px;
 }
-</style>
+
+    /* Preguntas frecuentes */
+    .faq-sec { background: #f2e9d8; color: #30291f; padding: 88px 24px; }
+    .faq-sec .faq-in { max-width: 860px; margin: 0 auto; }
+    .faq-sec h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; color: #30291f; }
+    .faq-sec .faq-lead { font-size: 15px; line-height: 1.7; color: #6a5e50; margin: 0 0 36px; }
+    .faq-sec details { border-top: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec details:last-of-type { border-bottom: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.4; color: #30291f; }
+    .faq-sec summary::-webkit-details-marker { display: none; }
+    .faq-sec summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: Arial, sans-serif; font-size: 22px; font-weight: 300; color: #8a6a38; }
+    .faq-sec details[open] summary::after { content: "\2212"; }
+    .faq-sec summary:focus-visible { outline: 2px solid #8a6a38; outline-offset: 2px; }
+    .faq-sec details p { margin: 0; padding: 0 44px 22px 0; font-size: 15.5px; line-height: 1.75; color: #4a4036; }
+    .faq-sec details a { color: #7a5a28; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-sec .faq-more { margin-top: 28px; font-size: 15px; color: #4a4036; }
+    .faq-sec .faq-more a { color: #7a5a28; }
+    @media (max-width: 600px) { .faq-sec { padding: 64px 20px; } .faq-sec summary { font-size: 1.05rem; } .faq-sec details p { padding-right: 8px; } }
+  </style>
   <link rel="alternate" hreflang="es" href="https://xanadahdal.com/" />
   <link rel="alternate" hreflang="en" href="https://xanadahdal.com/index-en.html" />
   <link rel="alternate" hreflang="x-default" href="https://xanadahdal.com/" />
   <script src="consent.js?v=2" defer></script>
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://xanadahdal.com/#xana",
+  "@context": "https://schema.org",
   "name": "Xana Dahdal",
-  "url": "https://xanadahdal.com/index-en.html",
+  "url": "https://xanadahdal.com/",
   "jobTitle": "Yoga teacher",
   "description": "Yoga teacher in Barcelona. Classes, yoga teacher training, prenatal yoga, mums and babies and corporate yoga.",
   "homeLocation": {
@@ -626,49 +645,84 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   ],
   "sameAs": [
     "https://instagram.com/xanadahdal"
-  ]
+  ],
+  "knowsAbout": [
+    "Hatha Yoga",
+    "Ashtanga Yoga",
+    "Iyengar Yoga",
+    "Dharma Yoga",
+    "Vinyasa Yoga",
+    "Prenatal yoga",
+    "Postpartum yoga",
+    "Yoga for mothers and babies",
+    "Yoga teacher training",
+    "Meditation",
+    "Pranayama"
+  ],
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Senior Experienced Yoga Teacher (SEYT)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Yoga Alliance International"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Professional accreditation of the Generalitat de Catalunya"
+    }
+  ],
+  "memberOf": {
+    "@type": "Organization",
+    "name": "ROPEC, Official Register of Sports Professionals of Catalonia"
+  },
+  "worksFor": {
+    "@id": "https://xanadahdal.com/#negocio"
+  }
 }
   </script>
   <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@type": "LocalBusiness",
- "@id": "https://xanadahdal.com/#negocio",
- "name": "Yoga Xana Dahdal",
- "url": "https://xanadahdal.com/",
- "description": "Yoga instructor in Barcelona. In-person and online yoga classes, yoga teacher training, prenatal yoga and corporate yoga.",
- "telephone": "+34697774602",
- "address": {
-  "@type": "PostalAddress",
-  "addressLocality": "Barcelona",
-  "addressCountry": "ES"
- },
- "areaServed": {
-  "@type": "City",
-  "name": "Barcelona"
- },
- "openingHoursSpecification": [
-  {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday"
-   ],
-   "opens": "09:00",
-   "closes": "20:00"
-  }
- ],
- "founder": {
-  "@type": "Person",
-  "name": "Xana Dahdal",
-  "url": "https://xanadahdal.com/"
- },
- "sameAs": [
-  "https://instagram.com/xanadahdal"
- ]
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://xanadahdal.com/#negocio",
+  "name": "Yoga Xana Dahdal",
+  "url": "https://xanadahdal.com/",
+  "description": "Yoga instructor in Barcelona. In-person and online yoga classes, yoga teacher training, prenatal yoga and corporate yoga.",
+  "telephone": "+34697774602",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Barcelona",
+    "addressCountry": "ES"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Barcelona"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "20:00"
+    }
+  ],
+  "founder": {
+    "@type": "Person",
+    "@id": "https://xanadahdal.com/#xana",
+    "name": "Xana Dahdal",
+    "url": "https://xanadahdal.com/"
+  },
+  "sameAs": [
+    "https://instagram.com/xanadahdal"
+  ]
 }
   </script>
 <link rel="stylesheet" href="nav.css?v=2">
@@ -676,6 +730,114 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://xanadahdal.com/index-en.html#faq",
+  "url": "https://xanadahdal.com/index-en.html",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who is Xana Dahdal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I'm a yoga teacher in Barcelona and I have been teaching for more than 14 years. I teach in-person and online classes, private classes, corporate yoga, retreats and teacher trainings. I have been registered with ROPEC since 2015, I hold the professional accreditation of the Generalitat de Catalunya, and I am a Senior Experienced Yoga Teacher (SEYT) with Yoga Alliance International."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the in-person yoga classes in Barcelona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the Gràcia neighbourhood. The room can change, so write to me and I'll confirm where it is. Schedules and prices are on the yoga classes page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there live online yoga classes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. They are live on Google Meet, in the morning and at midday, Monday to Thursday. They work for Spain and for Latin America too. The details are on the classes page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is the first class?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The trial class is 10€, in person or online. After that you can choose a single class at 15€, or a monthly plan. Full prices are on the classes page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I start if I have never done yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The in-person classes are for all levels and I adapt the practice to your body and where you are right now. If you have any doubt about your situation, write to me first and we'll talk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages do you teach in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I teach in Spanish, English, French and Portuguese. The 200-hour teacher training is taught in Spanish and English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you teach yoga for companies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. I run one-off sessions and regular programmes for teams, at the company and online. Everything is on the corporate yoga page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer yoga trainings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is a 200-hour yoga teacher training over 11 weekends in 2027, and a 72-hour prenatal, postpartum and mums and babies yoga training, open to yoga teachers, doulas, midwives and other people who support pregnancy."
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://xanadahdal.com/#website-en",
+  "url": "https://xanadahdal.com/index-en.html",
+  "name": "Xana Dahdal",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://xanadahdal.com/#xana"
+  }
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://xanadahdal.com/index-en.html#webpage",
+  "url": "https://xanadahdal.com/index-en.html",
+  "name": "Xana Dahdal | Yoga Teacher in Barcelona",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://xanadahdal.com/#website-en"
+  },
+  "about": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "author": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "description": "Xana Dahdal, yoga teacher in Barcelona. In-person and online classes, 200-hour yoga teacher training, prenatal yoga training, retreats, events and corporate yoga."
+}
+  </script>
 </head>
 <body>
 
@@ -1127,6 +1289,22 @@ a[href*="wa.me"][style*="border-radius:50%"] {
       <a href="https://youtube.com/@xanadahdal6324?si=0xUxZ1v3pgp98xXa" target="_blank" class="btn ghost">YouTube</a>
     </div>
     <p class="contact-sub" style="margin:28px auto 0;max-width:none;font-size:14px;color:rgba(255,255,255,0.72);">Phone: <a href="tel:+34697774602" style="color:inherit;text-underline-offset:3px;">+34 697 77 46 02</a> Open Monday to Friday, 9:00 to 20:00</p>
+  </div>
+</section>
+
+<section class="faq-sec" id="preguntas" aria-labelledby="faq-titulo">
+  <div class="faq-in">
+    <h2 id="faq-titulo">Frequently asked questions</h2>
+    <p class="faq-lead">What people usually ask me before they start.</p>
+    <details><summary>Who is Xana Dahdal?</summary><p>I'm a yoga teacher in Barcelona and I have been teaching for more than 14 years. I teach in-person and online classes, private classes, corporate yoga, retreats and teacher trainings. I have been registered with ROPEC since 2015, I hold the professional accreditation of the Generalitat de Catalunya, and I am a Senior Experienced Yoga Teacher (SEYT) with Yoga Alliance International.</p></details>
+      <details><summary>Where are the in-person yoga classes in Barcelona?</summary><p>In the Gràcia neighbourhood. The room can change, so write to me and I'll confirm where it is. Schedules and prices are on the <a href="classes-en.html">yoga classes</a> page.</p></details>
+      <details><summary>Are there live online yoga classes?</summary><p>Yes. They are live on Google Meet, in the morning and at midday, Monday to Thursday. They work for Spain and for Latin America too. The details are on the <a href="classes-en.html">classes</a> page.</p></details>
+      <details><summary>How much is the first class?</summary><p>The trial class is 10€, in person or online. After that you can choose a single class at 15€, or a monthly plan. Full prices are on the classes page.</p></details>
+      <details><summary>Can I start if I have never done yoga?</summary><p>Yes. The in-person classes are for all levels and I adapt the practice to your body and where you are right now. If you have any doubt about your situation, write to me first and we'll talk.</p></details>
+      <details><summary>Which languages do you teach in?</summary><p>I teach in Spanish, English, French and Portuguese. The 200-hour teacher training is taught in Spanish and English.</p></details>
+      <details><summary>Do you teach yoga for companies?</summary><p>Yes. I run one-off sessions and regular programmes for teams, at the company and online. Everything is on the <a href="corporate-en.html">corporate yoga</a> page.</p></details>
+      <details><summary>Do you offer yoga trainings?</summary><p>Yes. There is a <a href="ytt-en.html">200-hour yoga teacher training</a> over 11 weekends in 2027, and a 72-hour <a href="prenatal-en.html">prenatal, postpartum and mums and babies yoga training</a>, open to yoga teachers, doulas, midwives and other people who support pregnancy.</p></details>
+    <p class="faq-more">Have another question? Write to me on <a href="https://wa.me/34697774602" target="_blank" rel="noopener">WhatsApp</a> or by email.</p>
   </div>
 </section>
 

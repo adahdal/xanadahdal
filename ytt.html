@@ -129,7 +129,7 @@
     .tema-title { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
     .tema-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
     .tema-list li { font-size: 13px; color: rgba(255,255,255,0.5); padding-left: 16px; position: relative; line-height: 1.6; }
-    .tema-list li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 2px; }
+    .tema-list li::before { content: ''; position: absolute; left: 0; top: 0.85em; width: 8px; height: 1px; background: var(--gold); }
 
     /* QUÉ TE LLEVAS */
     .llevas { background: var(--white); }
@@ -249,6 +249,24 @@
       .hero-btns { flex-direction: column; align-items: flex-start; }
       .precio-section .inner, .formulario .inner { padding-right: 66px; }
     }
+  
+    /* Preguntas frecuentes */
+    .faq-sec { background: #f2e9d8; color: #30291f; padding: 88px 24px; }
+    .faq-sec .faq-in { max-width: 860px; margin: 0 auto; }
+    .faq-sec h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; color: #30291f; }
+    .faq-sec .faq-lead { font-size: 15px; line-height: 1.7; color: #6a5e50; margin: 0 0 36px; }
+    .faq-sec details { border-top: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec details:last-of-type { border-bottom: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.4; color: #30291f; }
+    .faq-sec summary::-webkit-details-marker { display: none; }
+    .faq-sec summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: Arial, sans-serif; font-size: 22px; font-weight: 300; color: #8a6a38; }
+    .faq-sec details[open] summary::after { content: "\2212"; }
+    .faq-sec summary:focus-visible { outline: 2px solid #8a6a38; outline-offset: 2px; }
+    .faq-sec details p { margin: 0; padding: 0 44px 22px 0; font-size: 15.5px; line-height: 1.75; color: #4a4036; }
+    .faq-sec details a { color: #7a5a28; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-sec .faq-more { margin-top: 28px; font-size: 15px; color: #4a4036; }
+    .faq-sec .faq-more a { color: #7a5a28; }
+    @media (max-width: 600px) { .faq-sec { padding: 64px 20px; } .faq-sec summary { font-size: 1.05rem; } .faq-sec details p { padding-right: 8px; } }
   </style>
   <link rel="alternate" hreflang="es" href="https://xanadahdal.com/ytt.html" />
   <link rel="alternate" hreflang="en" href="https://xanadahdal.com/ytt-en.html" />
@@ -265,6 +283,7 @@
   "timeRequired": "PT200H",
   "provider": {
     "@type": "Person",
+    "@id": "https://xanadahdal.com/#xana",
     "name": "Xana Dahdal",
     "url": "https://xanadahdal.com/"
   },
@@ -287,6 +306,23 @@
         }
       }
     }
+  ],
+  "@id": "https://xanadahdal.com/ytt.html#curso",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Pago único",
+      "price": "1850",
+      "priceCurrency": "EUR",
+      "url": "https://xanadahdal.com/ytt.html#inscripcion"
+    },
+    {
+      "@type": "Offer",
+      "name": "Pago fraccionado (coste total)",
+      "price": "2100",
+      "priceCurrency": "EUR",
+      "url": "https://xanadahdal.com/ytt.html#inscripcion"
+    }
   ]
 }
   </script>
@@ -294,6 +330,110 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://xanadahdal.com/ytt.html#faq",
+  "url": "https://xanadahdal.com/ytt.html",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qué requisitos necesito para hacer la formación de profesores de yoga de 200 horas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No necesitas querer dar clases para hacerla. Está pensada para quien quiere profundizar en su práctica, para quien ya enseña y busca más seguridad y para quien quiere empezar a enseñar. Si no sabes si encajas, cuéntame cuánto llevas practicando en el formulario y te digo con sinceridad si es para ti."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qué reconocimiento tiene la formación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una formación de 200 horas con reconocimiento de Yoga Alliance International y con horas de formación computables para ROPEC. Mi acreditación personal como Senior Experienced Yoga Teacher (SEYT) de Yoga Alliance International es aparte: no es el reconocimiento de la formación."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puedo hacer la formación si no quiero dedicarme a enseñar yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Muchas personas la hacen para profundizar en su práctica y entender el yoga más allá de las posturas. Es una formación profesional y profunda, pero no hace falta que tu objetivo sea dar clases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qué se estudia durante la formación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seis áreas: práctica y cuerpo (asana, sadhana, kriyas, pranayama y meditación), enseñanza y pedagogía, filosofía del yoga (Yoga Sutras de Patanjali, Hatha Yoga Pradipika, Upanishads), energía y sistema sutil, Ayurveda y estilo de vida, e integración y práctica real, con clases en entorno acompañado y feedback personalizado. Puedes ver el detalle en el programa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cómo es el calendario y la modalidad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Son 11 módulos de fin de semana, sábado y domingo de 9:00 a 18:00h, desde el 23 y 24 de enero hasta el 18 y 19 de diciembre de 2027, con pausa en julio y agosto. Se puede seguir de forma presencial y online. La ubicación en Barcelona se confirma al inscribirse y la formación se imparte en castellano e inglés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cuánto cuesta y se puede pagar a plazos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El precio es de 1.850€ en pago único. Con pago fraccionado, el coste total es de 2.100€. Si quieres pagar a plazos, escríbeme y te doy los detalles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qué diferencia esta formación de otras formaciones de yoga en Barcelona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El grupo es reducido, de un máximo de 12 o 13 personas, para poder acompañar de cerca. La imparto junto a Benji Frayce y se enseña desde la experiencia, no desde la repetición de lo que me dijeron. El último bloque es práctica real: das clases en un entorno acompañado y recibes feedback personal."
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://xanadahdal.com/ytt.html#webpage",
+  "url": "https://xanadahdal.com/ytt.html",
+  "name": "Formación de Profesores de Yoga 200h en Barcelona 2027 | Xana Dahdal",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@id": "https://xanadahdal.com/#website"
+  },
+  "about": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "author": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "description": "Formación de profesores de yoga de 200 horas en Barcelona, de enero a diciembre 2027. Formación con reconocimiento de Yoga Alliance International. Horas de formación computables para ROPEC.",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://xanadahdal.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Formación de profesores de yoga 200h",
+        "item": "https://xanadahdal.com/ytt.html"
+      }
+    ]
+  }
+}
+  </script>
 </head>
 <body>
 
@@ -599,7 +739,7 @@
 </div>
 
 <!-- FORMADORA -->
-<section class="formadora">
+<section class="formadora" id="formadores">
   <div class="inner">
     <div class="formadora-grid">
       <div class="formadora-img">
@@ -762,6 +902,21 @@
     <a href="https://wa.me/34697774602?text=Hola%20Xana%2C%20me%20interesa%20la%20formaci%C3%B3n%20de%20profesores%20de%20yoga%20de%20200%20horas.%20Quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="btn ghost">Quiero hablar con vosotros</a>
   </div>
 </div>
+
+<section class="faq-sec" id="preguntas" aria-labelledby="faq-titulo">
+  <div class="faq-in">
+    <h2 id="faq-titulo">Preguntas frecuentes</h2>
+    <p class="faq-lead">Lo que suelen preguntarme sobre la formación de 200 horas.</p>
+    <details><summary>Qué requisitos necesito para hacer la formación de profesores de yoga de 200 horas?</summary><p>No necesitas querer dar clases para hacerla. Está pensada para quien quiere profundizar en su práctica, para quien ya enseña y busca más seguridad y para quien quiere empezar a enseñar. Si no sabes si encajas, cuéntame cuánto llevas practicando en el <a href="#inscripcion">formulario</a> y te digo con sinceridad si es para ti.</p></details>
+      <details><summary>Qué reconocimiento tiene la formación?</summary><p>Es una formación de 200 horas con reconocimiento de Yoga Alliance International y con horas de formación computables para ROPEC. Mi acreditación personal como Senior Experienced Yoga Teacher (SEYT) de Yoga Alliance International es aparte: no es el reconocimiento de la formación.</p></details>
+      <details><summary>Puedo hacer la formación si no quiero dedicarme a enseñar yoga?</summary><p>Sí. Muchas personas la hacen para profundizar en su práctica y entender el yoga más allá de las posturas. Es una formación profesional y profunda, pero no hace falta que tu objetivo sea dar clases.</p></details>
+      <details><summary>Qué se estudia durante la formación?</summary><p>Seis áreas: práctica y cuerpo (asana, sadhana, kriyas, pranayama y meditación), enseñanza y pedagogía, filosofía del yoga (Yoga Sutras de Patanjali, Hatha Yoga Pradipika, Upanishads), energía y sistema sutil, Ayurveda y estilo de vida, e integración y práctica real, con clases en entorno acompañado y feedback personalizado. Puedes ver el detalle en el <a href="#modulos">programa</a>.</p></details>
+      <details><summary>Cómo es el calendario y la modalidad?</summary><p>Son 11 módulos de fin de semana, sábado y domingo de 9:00 a 18:00h, desde el 23 y 24 de enero hasta el 18 y 19 de diciembre de 2027, con pausa en julio y agosto. Se puede seguir de forma presencial y online. La ubicación en Barcelona se confirma al inscribirse y la formación se imparte en castellano e inglés.</p></details>
+      <details><summary>Cuánto cuesta y se puede pagar a plazos?</summary><p>El precio es de 1.850€ en pago único. Con pago fraccionado, el coste total es de 2.100€. Si quieres pagar a plazos, escríbeme y te doy los detalles.</p></details>
+      <details><summary>Qué diferencia esta formación de otras formaciones de yoga en Barcelona?</summary><p>El grupo es reducido, de un máximo de 12 o 13 personas, para poder acompañar de cerca. La imparto junto a <a href="#formadores">Benji Frayce</a> y se enseña desde la experiencia, no desde la repetición de lo que me dijeron. El último bloque es práctica real: das clases en un entorno acompañado y recibes feedback personal.</p></details>
+    <p class="faq-more">Tienes otra duda? Escríbeme por <a href="https://wa.me/34697774602" target="_blank" rel="noopener">WhatsApp</a> o por email.</p>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>

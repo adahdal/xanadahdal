@@ -457,7 +457,25 @@ a[href*="wa.me"][style*="border-radius:50%"] {
     .adapta p { font-size: 15px; line-height: 1.9; color: var(--muted); margin-bottom: 16px; }
     .adapta .invitada-list { margin-top: 20px; }
     @media(max-width:900px) { .modos-grid { grid-template-columns: 1fr; gap: 28px; } .adapta { padding: 56px 24px 8px; } }
-</style>
+
+    /* Preguntas frecuentes */
+    .faq-sec { background: #f2e9d8; color: #30291f; padding: 88px 24px; }
+    .faq-sec .faq-in { max-width: 860px; margin: 0 auto; }
+    .faq-sec h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; color: #30291f; }
+    .faq-sec .faq-lead { font-size: 15px; line-height: 1.7; color: #6a5e50; margin: 0 0 36px; }
+    .faq-sec details { border-top: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec details:last-of-type { border-bottom: 1px solid rgba(48,41,31,0.18); }
+    .faq-sec summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.4; color: #30291f; }
+    .faq-sec summary::-webkit-details-marker { display: none; }
+    .faq-sec summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: Arial, sans-serif; font-size: 22px; font-weight: 300; color: #8a6a38; }
+    .faq-sec details[open] summary::after { content: "\2212"; }
+    .faq-sec summary:focus-visible { outline: 2px solid #8a6a38; outline-offset: 2px; }
+    .faq-sec details p { margin: 0; padding: 0 44px 22px 0; font-size: 15.5px; line-height: 1.75; color: #4a4036; }
+    .faq-sec details a { color: #7a5a28; text-decoration: underline; text-underline-offset: 3px; }
+    .faq-sec .faq-more { margin-top: 28px; font-size: 15px; color: #4a4036; }
+    .faq-sec .faq-more a { color: #7a5a28; }
+    @media (max-width: 600px) { .faq-sec { padding: 64px 20px; } .faq-sec summary { font-size: 1.05rem; } .faq-sec details p { padding-right: 8px; } }
+  </style>
   <link rel="alternate" hreflang="es" href="https://xanadahdal.com/clases-particulares-yoga-barcelona.html" />
   <link rel="alternate" hreflang="en" href="https://xanadahdal.com/private-yoga-classes-barcelona.html" />
   <link rel="alternate" hreflang="x-default" href="https://xanadahdal.com/clases-particulares-yoga-barcelona.html" />
@@ -476,6 +494,7 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   },
   "provider": {
     "@type": "Person",
+    "@id": "https://xanadahdal.com/#xana",
     "name": "Xana Dahdal",
     "url": "https://xanadahdal.com/"
   }
@@ -487,6 +506,110 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://xanadahdal.com/private-yoga-classes-barcelona.html#faq",
+  "url": "https://xanadahdal.com/private-yoga-classes-barcelona.html",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a private yoga class?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a one-to-one class, just for you. I start from how you are today, your body, your level and your goals, and build the practice from there. Without a group there is more time to listen and to correct calmly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the private yoga classes take place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are three options: at your home in Barcelona, in a studio, or online by live video call. If you live outside Barcelona or prefer not to travel, the online class works just as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take private classes if I have never done yoga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you are starting out, we learn the basics calmly and clearly. The style and intensity are adjusted to your level and to where you are right now."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I work on something specific, like postures or breathing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you already practise, we can go deeper into postures, breathing or specific sequences. Tell me what you want to work on and we'll organise it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which languages do you teach in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Spanish, English, French or Portuguese, whichever you prefer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who teaches the classes and what experience does she have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I teach them myself, Xana Dahdal. I have been teaching yoga in Barcelona for more than 14 years, I hold the professional accreditation of the Generalitat de Catalunya, and I have been registered with ROPEC since 2015. My teaching includes Hatha, Vinyasa, Ashtanga and other practices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book a private class?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write to me on WhatsApp or by email, tell me which option interests you and your experience with yoga, and we'll set up the class together."
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://xanadahdal.com/private-yoga-classes-barcelona.html#webpage",
+  "url": "https://xanadahdal.com/private-yoga-classes-barcelona.html",
+  "name": "Private yoga classes in Barcelona and online | Xana Dahdal",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://xanadahdal.com/#website-en"
+  },
+  "about": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "author": {
+    "@id": "https://xanadahdal.com/#xana"
+  },
+  "description": "Private yoga classes in Barcelona with Xana Dahdal: at home, in a studio and online. More than 14 years of experience. Request your class by WhatsApp or email.",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://xanadahdal.com/index-en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Private yoga classes",
+        "item": "https://xanadahdal.com/private-yoga-classes-barcelona.html"
+      }
+    ]
+  }
+}
+  </script>
 </head>
 <body>
 <a href="#main-content" class="skip-link" style="position:absolute;top:-40px;left:0;background:var(--gold);color:#fff;padding:8px 16px;z-index:9999;font-size:13px;text-decoration:none;transition:top 0.2s;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Skip to main content</a>
@@ -594,6 +717,21 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   <div class="cta-btns">
     <a href="https://wa.me/34697774602?text=Hello%20Xana%2C%20I%20am%20interested%20in%20a%20private%20yoga%20class." class="btn-dark">WhatsApp</a>
     <a href="mailto:alexandradahdal@gmail.com?subject=Private%20yoga%20class&body=Hello%20Xana%2C%20I%20am%20interested%20in%20a%20private%20yoga%20class." class="btn-outline">Write by email</a>
+  </div>
+</section>
+
+<section class="faq-sec" id="preguntas" aria-labelledby="faq-titulo">
+  <div class="faq-in">
+    <h2 id="faq-titulo">Frequently asked questions</h2>
+    <p class="faq-lead">What people usually ask about private classes.</p>
+    <details><summary>What is a private yoga class?</summary><p>It is a one-to-one class, just for you. I start from how you are today, your body, your level and your goals, and build the practice from there. Without a group there is more time to listen and to correct calmly.</p></details>
+      <details><summary>Where do the private yoga classes take place?</summary><p>There are three options: at your home in Barcelona, in a studio, or online by live video call. If you live outside Barcelona or prefer not to travel, the online class works just as well.</p></details>
+      <details><summary>Can I take private classes if I have never done yoga?</summary><p>Yes. If you are starting out, we learn the basics calmly and clearly. The style and intensity are adjusted to your level and to where you are right now.</p></details>
+      <details><summary>Can I work on something specific, like postures or breathing?</summary><p>Yes. If you already practise, we can go deeper into postures, breathing or specific sequences. Tell me what you want to work on and we'll organise it.</p></details>
+      <details><summary>Which languages do you teach in?</summary><p>In Spanish, English, French or Portuguese, whichever you prefer.</p></details>
+      <details><summary>Who teaches the classes and what experience does she have?</summary><p>I teach them myself, Xana Dahdal. I have been teaching yoga in Barcelona for more than 14 years, I hold the professional accreditation of the Generalitat de Catalunya, and I have been registered with ROPEC since 2015. My teaching includes Hatha, Vinyasa, Ashtanga and other practices.</p></details>
+      <details><summary>How do I book a private class?</summary><p>Write to me on <a href="https://wa.me/34697774602" target="_blank" rel="noopener">WhatsApp</a> or by email, tell me which option interests you and your experience with yoga, and we'll set up the class together.</p></details>
+    <p class="faq-more">Have another question? Write to me on <a href="https://wa.me/34697774602" target="_blank" rel="noopener">WhatsApp</a> or by email.</p>
   </div>
 </section>
 
