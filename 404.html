@@ -9,18 +9,23 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
   <script>(function(){try{var l=navigator.language||'es';if(String(l).slice(0,2)==='en')document.documentElement.lang='en';}catch(e){}})();</script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:#f2ebe0;color:#1e1c18;font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column}
+    body{background:#f2ebe0;color:#1e1c18;font-family:'Playfair Display',Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column}
     main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
     .box{max-width:520px;text-align:center}
     img{width:84px;height:84px;margin-bottom:28px}
     h1{font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.2;margin-bottom:16px}
-    p{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.8;color:#5e5851;margin-bottom:28px}
+    p{font-family:'Nunito Sans',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.8;color:#5e5851;margin-bottom:28px}
     .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-    .btn{display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid #8a6a38;color:#6f5428}
+    .btn{display:inline-block;padding:14px 26px;font-family:'Nunito Sans',Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid #8a6a38;color:#6f5428}
     .btn.fill{background:#8a6a38;color:#fff}
+    .links{margin-top:36px;padding-top:24px;border-top:1px solid rgba(138,106,56,.35);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+    .links a{font-family:'Nunito Sans',Arial,Helvetica,sans-serif;font-size:14px;color:#5f5953;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+    .links a:hover,.links a:focus-visible{color:#7a5c30}
     html[lang="en"] .l-es{display:none} html:not([lang="en"]) .l-en{display:none}
   </style>
 </head>
@@ -29,9 +34,9 @@
   <div class="box">
     <img src="/favicon-96.png" alt="Xana Dahdal" width="96" height="96">
     <div class="l-es"><h1>Esta página no existe</h1><p>Puede que el enlace esté mal escrito o que la página se haya movido. Desde el inicio encuentras las clases, las formaciones y cómo contactar conmigo.</p>
-      <div class="btns"><a class="btn fill" href="/">Ir al inicio</a><a class="btn" href="/clases.html">Ver las clases</a></div></div>
+      <div class="btns"><a class="btn fill" href="/">Ir al inicio</a><a class="btn" href="/clases.html">Ver las clases</a></div><nav class="links" aria-label="Servicios"><a href="/clases.html">Clases</a><a href="/clases-particulares-yoga-barcelona.html">Clases particulares</a><a href="/ytt.html">Formación de profesores 200h</a><a href="/prenatal.html">Formación prenatal</a><a href="/corporativo.html">Yoga para empresas</a><a href="/retiros.html">Retiros</a><a href="/eventos.html">Eventos</a><a href="/omjoy.html">OMJOY</a></nav></div>
     <div class="l-en"><h1>This page does not exist</h1><p>The link may be mistyped or the page may have moved. From the home page you can find the classes, the trainings and how to get in touch.</p>
-      <div class="btns"><a class="btn fill" href="/index-en.html">Go to the home page</a><a class="btn" href="/classes-en.html">See the classes</a></div></div>
+      <div class="btns"><a class="btn fill" href="/index-en.html">Go to the home page</a><a class="btn" href="/classes-en.html">See the classes</a></div><nav class="links" aria-label="Services"><a href="/classes-en.html">Classes</a><a href="/private-yoga-classes-barcelona.html">Private classes</a><a href="/ytt-en.html">200h teacher training</a><a href="/prenatal-en.html">Prenatal training</a><a href="/corporate-en.html">Corporate yoga</a><a href="/retreats-en.html">Retreats</a><a href="/events-en.html">Events</a><a href="/omjoy-en.html">OMJOY</a></nav></div>
   </div>
 </main>
 </body>
