@@ -351,3 +351,5 @@ html body[data-page="ytt-en"] div.f-links > button { color: var(--xd-grey-on-dar
 
 /* Nota bajo el precio en las tarjetas de formación (fondo oscuro) */
 html body .f-price-box > .f-note { color: var(--xd-grey-on-dark) !important; }
+
+html body .f-card > a.btn.full:not(.outline) { background-color: var(--xd-gold-button) !important; }

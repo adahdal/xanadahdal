@@ -218,7 +218,10 @@
     state = writeState(analytics, marketing);
     removeBanner();
     closeModal();
-    if (apply(prev)) { window.location.reload(); }
+    if (apply(prev)) { window.location.reload(); return; }
+    /* Primera visita desde un asistente de IA: el referrer solo existe en esta carga, asi que se registra al aceptar.
+       Si se rechaza, state.analytics es falso y handleAiReferral no registra nada. */
+    handleAiReferral();
   }
 
   function showBanner() {
@@ -361,8 +364,11 @@
     });
   }, true);
 
-  /* El formulario no se modifica: solo se anota que se ha enviado, para que la pagina de gracias
-     cuente la solicitud una unica vez (visitas directas y recargas no cuentan). */
+  /* El formulario no se modifica. Al enviarlo solo se anota un intento (form_submit_attempt) y una marca temporal.
+     generate_lead se registra unicamente cuando se llega a la pagina de gracias, que es la URL de exito configurada en Brevo,
+     una sola vez por marca (visitas directas y recargas no cuentan).
+     LIMITACION: el formulario de Brevo es un envio normal a sibforms.com y esta pagina no puede consultar su respuesta.
+     No hay forma de verificar desde la web que Brevo guardo el contacto; la fuente de verdad es la lista de contactos de Brevo. */
   var LEAD_KEY = 'xd_lead_pending';
   document.addEventListener('submit', function (e) {
     var f = e.target;
@@ -371,6 +377,8 @@
     try { window.sessionStorage.setItem('xd_last_lang', lang); } catch (err) { /* nada */ }
     if (state && state.analytics) {
       try { window.sessionStorage.setItem(LEAD_KEY, JSON.stringify({ form: form, lang: lang, ts: Date.now() })); } catch (err) { /* nada */ }
+      /* Esto es un INTENTO de envio, no una solicitud confirmada: Brevo puede rechazarlo (telefono no valido, etc.). */
+      track('form_submit_attempt', { form_name: form, language: lang });
     }
   }, true);
 
@@ -384,7 +392,12 @@
     var p = null;
     try { p = JSON.parse(raw); } catch (err) { p = null; }
     try { window.sessionStorage.removeItem(LEAD_KEY); } catch (err) { /* nada */ }
-    if (!p || p.form !== form || typeof p.ts !== 'number' || Date.now() - p.ts > 30 * 60 * 1000) { return; }
+    if (!p || p.form !== form || typeof p.ts !== 'number' || Date.now() - p.ts > 10 * 60 * 1000) { return; }
+    /* Solo una navegacion real a la pagina de gracias; recargas y botones atras/adelante no cuentan. */
+    try {
+      var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type && nav.type !== 'navigate') { return; }
+    } catch (err) { /* nada */ }
     track('generate_lead', {
       form_name: form,
       training: form === 'ytt_200h' ? 'ytt_200h' : 'prenatal',
