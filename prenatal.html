@@ -964,67 +964,7 @@
   }
 }
   </script>
-
-  <style id="contraste-aa">
-    /* Contraste WCAG AA: variante oscura del dorado solo para texto y botones. El dorado de marca #b8945a se mantiene en elementos decorativos. */
-    html body .nav-cta { background-color: #8a6a38 !important; }
-    html body .form-nota { color: #5f5953 !important; }
-    html body .autoridad-cred,
-    html body .container > .eyebrow,
-    html body .cta-final > h2 > em,
-    html body .form-nota > a,
-    html body .hero-texto > .eyebrow,
-    html body .modulo:nth-child(1) > .modulo-fecha > .modulo-mes,
-    html body .modulo:nth-child(2) > .modulo-fecha > .modulo-mes,
-    html body .modulo:nth-child(3) > .modulo-fecha > .modulo-mes,
-    html body .modulo:nth-child(4) > .modulo-fecha > .modulo-mes,
-    html body .tema-grupo:nth-child(1),
-    html body .tema-grupo:nth-child(10),
-    html body .tema-grupo:nth-child(5),
-    html body .tema:nth-child(11) > .tema-titulo,
-    html body .tema:nth-child(12) > .tema-titulo,
-    html body .tema:nth-child(13) > .tema-titulo,
-    html body .tema:nth-child(2) > .tema-titulo,
-    html body .tema:nth-child(3) > .tema-titulo,
-    html body .tema:nth-child(4) > .tema-titulo,
-    html body .tema:nth-child(6) > .tema-titulo,
-    html body .tema:nth-child(7) > .tema-titulo,
-    html body .tema:nth-child(8) > .tema-titulo,
-    html body .tema:nth-child(9) > .tema-titulo,
-    html body .test-caja:nth-child(1) > .estrellas,
-    html body .test-caja:nth-child(1) > .test-autor,
-    html body .test-caja:nth-child(2) > .estrellas,
-    html body .test-caja:nth-child(2) > .test-autor,
-    html body .test-caja:nth-child(3) > .estrellas,
-    html body .test-caja:nth-child(3) > .test-autor,
-    html body a[rel="noopener"],
-    html body label[for="EMAIL"],
-    html body label[for="FIRSTNAME"],
-    html body label[for="LASTNAME"],
-    html body label[for="MENSAJE"],
-    html body label[for="PERFIL"],
-    html body label[for="SMS"] { color: #7a5c30 !important; }
-    html body .footer-links > a:nth-child(1),
-    html body .footer-links > a:nth-child(2),
-    html body .xd-cc-foot,
-    html body footer > a[href$="xanadahdal.com"],
-    html body footer > span { color: #a5a29d !important; }
-    html body .duda-inline > a[target="_blank"] { color: #aa885b !important; }
-    html body .btn-dorado[target="_blank"],
-    html body .container > div:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(10) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(18) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .precio-tag { color: #ffffff !important; }
-    html body .btn-dorado[target="_blank"],
-    html body .container > div:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(10) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(18) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .precio-tag { background-color: #86683a !important; }
-    html body a[rel="noopener"] { color: #7a5c30 !important; }
-    html body .form-privacidad { opacity: 1 !important; }
-  </style>
+<link rel="stylesheet" href="a11y-colors.css?v=1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1075,10 +1015,10 @@
     },
     {
       "@type": "Question",
-      "name": "Se puede pagar a plazos?",
+      "name": "Cuánto cuesta la formación prenatal y cuándo es la próxima edición?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. El precio de la edición 2026-2027, que está en curso, es de 750€ en pago único o en 3 cuotas de 250€, por transferencia bancaria, efectivo o PayPal. El precio de la próxima edición todavía no está confirmado y se anunciará con sus fechas. La formación se contrata completa: el pago fraccionado es solo una forma de pago, no permite contratar módulos por separado. Si necesitas otra organización, escríbeme."
+        "text": "La edición 2026-2027 ya está en marcha, del 7 de noviembre de 2026 al 28 de febrero de 2027, y su precio es de 750€ en pago único o en 3 cuotas de 250€. Ese precio es solo el de esa edición. De la próxima edición todavía no hay fechas ni precio confirmados: se anunciarán juntos, y puedes dejar tus datos para recibir la información. La formación se contrata completa: el pago fraccionado es solo una forma de pago, no permite contratar módulos por separado."
       }
     },
     {
@@ -1101,7 +1041,7 @@
 }
   </script>
 </head>
-<body>
+<body data-page="prenatal">
 
 <nav>
   <a href="https://xanadahdal.com" class="nav-logo">Xana Dahdal</a>
@@ -1125,8 +1065,8 @@
       <span class="pill">Horas de formación computables para ROPEC</span>
     </div>
     <div class="hero-precio">
-      <span class="hero-precio-num">750€</span>
-      <span class="hero-precio-nota">Precio de la edición 2026-2027, pago único o en 3 cuotas de 250€. El de la próxima edición se confirmará con sus fechas.</span>
+      <span class="hero-precio-num">Próxima edición</span>
+      <span class="hero-precio-nota">Fechas y precio por confirmar. La edición 2026-2027, que ya está en marcha, tiene un precio de 750€ en pago único o 3 cuotas de 250€; no es el de la próxima.</span>
     </div>
     <div class="botones">
       <a href="#inscripcion" class="btn-pri">Recibe información sobre la próxima edición</a>
@@ -1337,7 +1277,7 @@
     <div class="precio-cajas">
       <div class="precio-caja destacada">
         <div class="precio-tag">Pago único</div>
-        <p class="precio-tipo">Edición 2026-2027</p>
+        <p class="precio-tipo">Edición 2026-2027, ya en marcha</p>
         <div class="precio-num"><sup>€</sup>750</div>
         <p class="precio-detalle">72 horas, 4 módulos, Formación con reconocimiento de Yoga Alliance International. Horas de formación computables para ROPEC</p>
       </div>
@@ -1347,7 +1287,8 @@
         <p class="precio-detalle">3 cuotas, 72 horas, 4 módulos, Formación con reconocimiento de Yoga Alliance International. Horas de formación computables para ROPEC</p>
       </div>
     </div>
-    <p class="precio-extra">Transferencia bancaria, efectivo, PayPal</p>
+    <p class="precio-extra">Estos importes son los de la edición 2026-2027, que ya está en marcha. La próxima edición tendrá sus propias fechas y su propio precio, todavía por confirmar.</p>
+    <p class="precio-extra" style="margin-top:0.5rem;">Formas de pago de la edición en curso: transferencia bancaria, efectivo, PayPal</p>
     <p class="precio-extra" style="margin-top:0.5rem;">La formación se contrata completa. El pago fraccionado es solo una forma de pago, no permite contratar módulos por separado.</p>
     <div style="margin-top: 2rem;">
       <a href="#inscripcion" class="btn-dorado">Recibe información sobre la próxima edición</a>
@@ -1489,7 +1430,7 @@
       <details><summary>Qué formación y experiencia tiene Xana Dahdal en yoga prenatal?</summary><p>Soy profesora de yoga desde 2011, estoy inscrita en el ROPEC desde 2015 y llevo años acompañando a mujeres durante el embarazo y el posparto. Mi experiencia incluye yoga prenatal, posparto y yoga para mamás y bebés. Esta formación está creada e impartida por mí.</p></details>
       <details><summary>Se trabaja la diástasis abdominal en la formación?</summary><p>Sí, forma parte del contenido. La diástasis abdominal se estudia dentro de la anatomía y fisiología del embarazo, y en el módulo 4 se trabaja la recuperación posparto: suelo pélvico, faja abdominal e hipopresivos. Es una formación para acompañar desde el yoga y saber cuándo una situación requiere derivar a un profesional sanitario.</p></details>
       <details><summary>Cuánto dura y cómo se organiza?</summary><p>Son 72 horas en 4 módulos. Cada módulo es un fin de semana, sábado y domingo de 9:00 a 18:00h, y en todos la teoría y la práctica van de la mano. Puedes ver el contenido de cada módulo en el <a href="programa-prenatal.html">programa completo</a>.</p></details>
-      <details><summary>Se puede pagar a plazos?</summary><p>Sí. El precio de la edición 2026-2027, que está en curso, es de 750€ en pago único o en 3 cuotas de 250€, por transferencia bancaria, efectivo o PayPal. El precio de la próxima edición todavía no está confirmado y se anunciará con sus fechas. La formación se contrata completa: el pago fraccionado es solo una forma de pago, no permite contratar módulos por separado. Si necesitas otra organización, escríbeme.</p></details>
+      <details><summary>Cuánto cuesta la formación prenatal y cuándo es la próxima edición?</summary><p>La edición 2026-2027 ya está en marcha, del 7 de noviembre de 2026 al 28 de febrero de 2027, y su precio es de 750€ en pago único o en 3 cuotas de 250€. Ese precio es solo el de esa edición. De la próxima edición todavía no hay fechas ni precio confirmados: se anunciarán juntos, y puedes dejar tus datos para recibir la información. La formación se contrata completa: el pago fraccionado es solo una forma de pago, no permite contratar módulos por separado.</p></details>
       <details><summary>Puedo perderme algún módulo?</summary><p>La formación está diseñada para hacerse completa. Si tienes alguna situación especial, cuéntamela antes de inscribirte.</p></details>
       <details><summary>Dónde es la formación?</summary><p>Es híbrida: puedes asistir de forma presencial en Barcelona o seguir cada módulo online, en directo o en diferido. Las grabaciones están incluidas en la modalidad online. La ubicación exacta para quien asista presencialmente se confirma al momento de la inscripción.</p></details>
     </div>

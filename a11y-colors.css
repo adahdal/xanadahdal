@@ -1,0 +1,353 @@
+/* Colores accesibles compartidos (WCAG 2.2 AA). Sustituye a la capa de correcciones que se generaba dentro de cada página.
+   Criterio: el dorado de marca (--xd-gold-brand) se conserva en lo decorativo (líneas, iconos, fondos).
+   Para texto y botones se usan las variantes más oscuras, que superan 4,5:1 en texto normal.
+   Las reglas globales usan clases; las que dependen del contexto de cada página van acotadas con body[data-page]. */
+:root {
+  --xd-gold-brand: #b8945a;       /* decorativo, no usar como color de texto sobre fondos claros */
+  --xd-gold-text: #7a5c30;        /* texto dorado sobre fondos claros (4,67:1 sobre #e8dfd0) */
+  --xd-gold-button: #8a6a38;      /* fondo de botón con texto blanco (5,0:1) */
+  --xd-gold-button-alt: #86683a;
+  --xd-gold-text-on-dark: #aa885b;
+  --xd-grey-on-light: #5f5953;    /* gris de texto secundario sobre fondos claros */
+  --xd-grey-on-dark: #a5a29d;     /* gris de texto secundario sobre fondos oscuros */
+  --xd-white: #ffffff;
+  --xd-ink: #1e1c18;
+}
+/* ---------- Reglas globales (por clase) ---------- */
+
+/* Pestañas de clases (estado activo e inactivo, no dependen de la posición) */
+html body .tab.active { background-color: var(--xd-gold-button) !important; }
+html body .tab:not(.active) { color: var(--xd-grey-on-dark) !important; }
+html body .autoridad-cred,
+html body .bloque-label,
+html body .c-detail-lbl,
+html body .c-mode.online,
+html body .cred,
+html body .esp-precio,
+html body .estrellas,
+html body .festival-num,
+html body .lang-tag,
+html body .mod-num,
+html body .modulo-mes,
+html body .reco-tit,
+html body .subtitle,
+html body .tema-grupo,
+html body .tema-titulo,
+html body .test-autor,
+html body .xd-lang-switcher > a:not(.active),
+html body div#main-content.hero > div.hero-text > h1 > em,
+html body div.about-text > div > a.btn.outline,
+html body div.cert-bloque > p.eyebrow,
+html body div.class-item > div > a.class-cta,
+html body div.container > p.eyebrow,
+html body div.cta-testimonios > div > a.btn.outline,
+html body div.form-grupo > label,
+html body div.hero-btns > a.btn.outline,
+html body div.hero-pills > span.pill,
+html body div.hero-texto > p.eyebrow,
+html body div.l-en > span.tag,
+html body div.precio-bloque > p.eyebrow,
+html body div.prenatal-content > div > a.class-cta,
+html body h1.hero-name > em,
+html body main > p > a,
+html body main > ul > li > a,
+html body p.form-nota > a,
+html body p.form-privacidad > a,
+html body section#apuntarse.cta > p > a,
+html body section#testimonials.testimonials > div.inner > div > a.btn.outline,
+html body section#testimonios.testimonials > div.inner > div > a.btn.outline,
+html body section.clases > p.section-tag,
+html body section.especiales > p.section-tag,
+html body section.festivales > p.section-tag,
+html body section.ofrezco > p.section-tag,
+html body section.schedule-clases > p.section-tag,
+html body span.eyebrow,
+html body span.hero-tag,
+html body span.section-tag { color: var(--xd-gold-text) !important; }
+html body .hero-role,
+html body .mod-pausa,
+html body div.container > div.form-wrap > form > p.form-nota,
+html body div.esp-card > p,
+html body div.esp-card > p.clase-tipo,
+html body div.festival-card > p,
+html body div.formadora-text > p,
+html body div.prenatal-content > div > span.c-mode,
+html body div.prenatal-content > p { color: var(--xd-grey-on-light) !important; }
+html body .schedule-note,
+html body .stat-label,
+html body div#ilimitado.ilimitado-bar > div > p,
+html body div#presencial.precio-grid > div.precio-box > p.precio-info,
+html body div#presencial.precio-grid > div.precio-box > p.precio-label,
+html body div#presencial.precio-grid > div.precio-box > p.precio-per,
+html body div#presencial.precio-grid > div.precio-box.gold > p.precio-info,
+html body div#presencial.precio-grid > div.precio-box.gold > p.precio-label,
+html body div#presencial.precio-grid > div.precio-box.gold > p.precio-per,
+html body div.clase-card.dark > p.clase-desc,
+html body div.footer-links > a,
+html body div.footer-links > button,
+html body div.ilimitado-precio > span,
+html body div.inner > p.precio-extra,
+html body div.precio-grid > div.precio-caja > p.precio-detalle,
+html body div.precio-grid > div.precio-caja.destacada > p.precio-detalle,
+html body div.proximos > p,
+html body p.f-note,
+html body section.precio-section > div.inner > p,
+html body span.precio-tipo,
+html body ul.organizo-features > li { color: var(--xd-grey-on-dark) !important; }
+html body .btn-gold,
+html body .btn.btn-gold,
+html body div.inner > a.btn,
+html body div.inner > div.form-wrap > form > button.btn-form,
+html body div.l-en > div.btns > a.btn.fill,
+html body div.nav-actions > a.nav-cta,
+html body div.wrap > a.btn,
+html body nav > a.nav-cta,
+html body section#horario.schedule > div.inner > div > a.btn,
+html body section#modulos.modulos > div.inner > div > a.btn,
+html body section#results > div.inner > div > div > a.btn,
+html body section#schedule.schedule > div.inner > div > a.btn { background-color: var(--xd-gold-button) !important; }
+html body div.duda-inline > a { color: var(--xd-gold-text-on-dark) !important; }
+html body .btn-dorado,
+html body .precio-tag { color: var(--xd-white) !important; }
+html body .btn-dorado,
+html body .precio-tag { background-color: var(--xd-gold-button-alt) !important; }
+html body div.container > div.form-wrap > form > p.form-privacidad { opacity: 1 !important; }
+
+/* ---------- aviso-legal ---------- */
+html body[data-page="aviso-legal"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="aviso-legal"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+
+/* ---------- aviso-legal-en ---------- */
+html body[data-page="aviso-legal-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="aviso-legal-en"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- clases ---------- */
+html body[data-page="clases"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="clases"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1),
+html body[data-page="clases"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(1) > p.clase-tipo:nth-child(1),
+html body[data-page="clases"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(1) > span.badge:nth-child(4),
+html body[data-page="clases"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(3) > p.clase-tipo:nth-child(1),
+html body[data-page="clases"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(3) > span.badge:nth-child(4) { color: var(--xd-gold-text) !important; }
+html body[data-page="clases"] .f-copy,
+html body[data-page="clases"] .f-logo,
+html body[data-page="clases"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- clases-particulares-yoga-barcelona ---------- */
+html body[data-page="clases-particulares-yoga-barcelona"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="clases-particulares-yoga-barcelona"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="clases-particulares-yoga-barcelona"] .f-copy,
+html body[data-page="clases-particulares-yoga-barcelona"] .f-logo,
+html body[data-page="clases-particulares-yoga-barcelona"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- classes-en ---------- */
+html body[data-page="classes-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="classes-en"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3),
+html body[data-page="classes-en"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(1) > p.clase-tipo:nth-child(1),
+html body[data-page="classes-en"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(1) > span.badge:nth-child(4),
+html body[data-page="classes-en"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(3) > p.clase-tipo:nth-child(1),
+html body[data-page="classes-en"] section.clases:nth-child(7) > div.clases-grid:nth-child(3) > div.clase-card:nth-child(3) > span.badge:nth-child(4) { color: var(--xd-gold-text) !important; }
+html body[data-page="classes-en"] .f-copy,
+html body[data-page="classes-en"] .f-logo,
+html body[data-page="classes-en"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- cookie-policy-en ---------- */
+html body[data-page="cookie-policy-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="cookie-policy-en"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- cookies-en ---------- */
+html body[data-page="cookies-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="cookies-en"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- corporate-en ---------- */
+html body[data-page="corporate-en"] .nav-cta.xd-cta,
+html body[data-page="corporate-en"] main#main-content > section.hero:nth-child(1) > div.hero-text:nth-child(1) > p.hero-cta:nth-child(4) > a.btn:nth-child(1),
+html body[data-page="corporate-en"] section#contacto > div.wrap:nth-child(1) > div:nth-child(2) > div.direct:nth-child(2) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="corporate-en"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(5) { color: var(--xd-gold-text) !important; }
+html body[data-page="corporate-en"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- corporativo ---------- */
+html body[data-page="corporativo"] .nav-cta.xd-cta,
+html body[data-page="corporativo"] main#main-content > section.hero:nth-child(1) > div.hero-text:nth-child(1) > p.hero-cta:nth-child(4) > a.btn:nth-child(1),
+html body[data-page="corporativo"] section#contacto > div.wrap:nth-child(1) > div:nth-child(2) > div.direct:nth-child(2) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="corporativo"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="corporativo"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- eventos ---------- */
+html body[data-page="eventos"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="eventos"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="eventos"] .f-copy,
+html body[data-page="eventos"] .f-logo,
+html body[data-page="eventos"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- events-en ---------- */
+html body[data-page="events-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="events-en"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+html body[data-page="events-en"] .f-copy,
+html body[data-page="events-en"] .f-logo,
+html body[data-page="events-en"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- gracias-prenatal ---------- */
+html body[data-page="gracias-prenatal"] footer > div > button { color: var(--xd-grey-on-light) !important; }
+html body[data-page="gracias-prenatal"] footer > div > button { opacity: 1 !important; }
+html body[data-page="gracias-prenatal"] main:nth-child(1) > div.box:nth-child(1) > div.l-en:nth-child(2) > div.btns:nth-child(4) > a.btn:nth-child(2),
+html body[data-page="gracias-prenatal"] main:nth-child(1) > div.box:nth-child(1) > div.l-en:nth-child(2) > div.btns:nth-child(4) > a.btn:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- gracias-ytt ---------- */
+html body[data-page="gracias-ytt"] footer > div > button { color: var(--xd-grey-on-light) !important; }
+html body[data-page="gracias-ytt"] footer > div > button { opacity: 1 !important; }
+html body[data-page="gracias-ytt"] main:nth-child(1) > div.box:nth-child(1) > div.l-en:nth-child(2) > div.btns:nth-child(4) > a.btn:nth-child(2),
+html body[data-page="gracias-ytt"] main:nth-child(1) > div.box:nth-child(1) > div.l-en:nth-child(2) > div.btns:nth-child(4) > a.btn:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- index ---------- */
+html body[data-page="index"] .nav-cta.xd-cta,
+html body[data-page="index"] div#formaciones > div.inner:nth-child(1) > div.f-grid:nth-child(3) > div.f-card:nth-child(1) > a.btn.full:nth-child(9),
+html body[data-page="index"] div#formaciones > div.inner:nth-child(1) > div.f-grid:nth-child(3) > div.f-card:nth-child(2) > a.btn.full:nth-child(10),
+html body[data-page="index"] section#main-content > div.hero-text:nth-child(2) > div.hero-btns:nth-child(5) > a.btn:nth-child(1),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(6) > a.btn:nth-child(1),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > div:nth-child(5) > a.btn:nth-child(1),
+html body[data-page="index"] section#sobre-mi > div.inner:nth-child(1) > div.about-grid:nth-child(1) > div.about-text:nth-child(2) > div:nth-child(10) > a.btn:nth-child(1),
+html body[data-page="index"] section#testimonios > div.inner:nth-child(1) > div.cta-testimonios:nth-child(8) > div:nth-child(2) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="index"] section#clases > div.inner:nth-child(1) > div.class-item:nth-child(3) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2),
+html body[data-page="index"] section#clases > div.inner:nth-child(1) > div.class-item:nth-child(4) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2),
+html body[data-page="index"] section#clases > div.inner:nth-child(1) > div.class-item:nth-child(5) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2),
+html body[data-page="index"] section#clases > div.inner:nth-child(1) > div.class-item:nth-child(6) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2) { color: var(--xd-grey-on-light) !important; }
+html body[data-page="index"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1),
+html body[data-page="index"] section#testimonios > div.inner:nth-child(1) > div.t-grid:nth-child(4) > div.t-card:nth-child(1) > div.t-author:nth-child(2) > div:nth-child(2) > p.t-s:nth-child(2),
+html body[data-page="index"] section#testimonios > div.inner:nth-child(1) > div.t-grid:nth-child(4) > div.t-card:nth-child(2) > div.t-author:nth-child(2) > div:nth-child(2) > p.t-s:nth-child(2) { color: var(--xd-gold-text) !important; }
+html body[data-page="index"] .f-copy,
+html body[data-page="index"] .f-logo,
+html body[data-page="index"] div.f-links > button,
+html body[data-page="index"] section#contacto > div.inner:nth-child(1) > p.contact-sub:nth-child(3),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(1) > p:nth-child(2),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(2) > p:nth-child(2),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(3) > p:nth-child(2),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(4) > p:nth-child(2),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(5) > p:nth-child(2),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > div:nth-child(7) > p:nth-child(4),
+html body[data-page="index"] section#resultados > div.inner:nth-child(1) > p:nth-child(5) { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- index-en ---------- */
+html body[data-page="index-en"] .nav-cta.xd-cta,
+html body[data-page="index-en"] div#training > div.inner:nth-child(1) > div.f-grid:nth-child(3) > div.f-card:nth-child(1) > a.btn.full:nth-child(9),
+html body[data-page="index-en"] div#training > div.inner:nth-child(1) > div.f-grid:nth-child(3) > div.f-card:nth-child(2) > a.btn.full:nth-child(10),
+html body[data-page="index-en"] section#about > div.inner:nth-child(1) > div.about-grid:nth-child(1) > div.about-text:nth-child(2) > div:nth-child(10) > a.btn:nth-child(1),
+html body[data-page="index-en"] section#main-content > div.hero-text:nth-child(2) > div.hero-btns:nth-child(5) > a.btn:nth-child(1),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(6) > a.btn:nth-child(1),
+html body[data-page="index-en"] section#testimonials > div.inner:nth-child(1) > div.cta-testimonios:nth-child(8) > div:nth-child(2) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="index-en"] section#classes > div.inner:nth-child(1) > div.class-item:nth-child(3) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2),
+html body[data-page="index-en"] section#classes > div.inner:nth-child(1) > div.class-item:nth-child(4) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2),
+html body[data-page="index-en"] section#classes > div.inner:nth-child(1) > div.class-item:nth-child(5) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2),
+html body[data-page="index-en"] section#classes > div.inner:nth-child(1) > div.class-item:nth-child(6) > div:nth-child(1) > div.class-head:nth-child(1) > span.c-mode:nth-child(2) { color: var(--xd-grey-on-light) !important; }
+html body[data-page="index-en"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3),
+html body[data-page="index-en"] section#testimonials > div.inner:nth-child(1) > div.t-grid:nth-child(4) > div.t-card:nth-child(1) > div.t-author:nth-child(2) > div:nth-child(2) > p.t-s:nth-child(2),
+html body[data-page="index-en"] section#testimonials > div.inner:nth-child(1) > div.t-grid:nth-child(4) > div.t-card:nth-child(2) > div.t-author:nth-child(2) > div:nth-child(2) > p.t-s:nth-child(2) { color: var(--xd-gold-text) !important; }
+html body[data-page="index-en"] .f-copy,
+html body[data-page="index-en"] .f-logo,
+html body[data-page="index-en"] div.f-links > button,
+html body[data-page="index-en"] section#contact > div.inner:nth-child(1) > p.contact-sub:nth-child(3),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(1) > p:nth-child(2),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(2) > p:nth-child(2),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(3) > p:nth-child(2),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(4) > p:nth-child(2),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(7) > div.results-inline-grid:nth-child(3) > div:nth-child(5) > p:nth-child(2),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > div:nth-child(7) > p:nth-child(4),
+html body[data-page="index-en"] section#results > div.inner:nth-child(1) > p:nth-child(5) { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- ioga-empreses ---------- */
+html body[data-page="ioga-empreses"] .nav-cta.xd-cta,
+html body[data-page="ioga-empreses"] main#main-content > section.hero:nth-child(1) > div.hero-text:nth-child(1) > p.hero-cta:nth-child(4) > a.btn:nth-child(1),
+html body[data-page="ioga-empreses"] section#contacto > div.wrap:nth-child(1) > div:nth-child(2) > div.direct:nth-child(1) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="ioga-empreses"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="ioga-empreses"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- legal-notice-en ---------- */
+html body[data-page="legal-notice-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="legal-notice-en"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- omjoy ---------- */
+html body[data-page="omjoy"] .xd-fill { background-color: var(--xd-gold-brand) !important; }
+html body[data-page="omjoy"] .xd-fill { color: var(--xd-ink) !important; }
+
+/* ---------- omjoy-en ---------- */
+html body[data-page="omjoy-en"] .xd-fill { background-color: var(--xd-gold-brand) !important; }
+html body[data-page="omjoy-en"] .xd-fill { color: var(--xd-ink) !important; }
+
+/* ---------- politica-cookies ---------- */
+html body[data-page="politica-cookies"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="politica-cookies"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+
+/* ---------- politica-privacidad ---------- */
+html body[data-page="politica-privacidad"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="politica-privacidad"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+
+/* ---------- prenatal ---------- */
+html body[data-page="prenatal"] div.cta-final > h2 > em { color: var(--xd-gold-text) !important; }
+html body[data-page="prenatal"] footer > a,
+html body[data-page="prenatal"] footer > span { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- prenatal-en ---------- */
+html body[data-page="prenatal-en"] div.cta-final > h2 > em { color: var(--xd-gold-text) !important; }
+html body[data-page="prenatal-en"] footer > a,
+html body[data-page="prenatal-en"] footer > span { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- privacy-en ---------- */
+html body[data-page="privacy-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="privacy-en"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- privacy-policy-en ---------- */
+html body[data-page="privacy-policy-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="privacy-policy-en"] nav.xd-nav:nth-child(1) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+
+/* ---------- private-yoga-classes-barcelona ---------- */
+html body[data-page="private-yoga-classes-barcelona"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="private-yoga-classes-barcelona"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+html body[data-page="private-yoga-classes-barcelona"] .f-copy,
+html body[data-page="private-yoga-classes-barcelona"] .f-logo,
+html body[data-page="private-yoga-classes-barcelona"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- programa-prenatal ---------- */
+html body[data-page="programa-prenatal"] footer > a,
+html body[data-page="programa-prenatal"] footer > div > button,
+html body[data-page="programa-prenatal"] footer > span { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- programa-prenatal-en ---------- */
+html body[data-page="programa-prenatal-en"] footer > a,
+html body[data-page="programa-prenatal-en"] footer > div > button,
+html body[data-page="programa-prenatal-en"] footer > span { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- retiros ---------- */
+html body[data-page="retiros"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="retiros"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="retiros"] .f-copy,
+html body[data-page="retiros"] .f-logo,
+html body[data-page="retiros"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- retreats-en ---------- */
+html body[data-page="retreats-en"] .nav-cta.xd-cta { background-color: var(--xd-gold-button) !important; }
+html body[data-page="retreats-en"] nav.xd-nav:nth-child(2) > div.xd-nav-actions:nth-child(3) > div.xd-lang-switcher:nth-child(1) > a:nth-child(3) { color: var(--xd-gold-text) !important; }
+html body[data-page="retreats-en"] .f-copy,
+html body[data-page="retreats-en"] .f-logo,
+html body[data-page="retreats-en"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- ytt ---------- */
+html body[data-page="ytt"] div#main-content > div.hero-text:nth-child(2) > div.hero-btns:nth-child(5) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="ytt"] section.llevas:nth-child(10) > div.inner:nth-child(1) > div.llevas-grid:nth-child(3) > div.lleva-item:nth-child(2) > span.lleva-num:nth-child(1),
+html body[data-page="ytt"] section.llevas:nth-child(10) > div.inner:nth-child(1) > div.llevas-grid:nth-child(3) > div.lleva-item:nth-child(3) > span.lleva-num:nth-child(1),
+html body[data-page="ytt"] section.llevas:nth-child(10) > div.inner:nth-child(1) > div.llevas-grid:nth-child(3) > div.lleva-item:nth-child(4) > span.lleva-num:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="ytt"] .f-copy,
+html body[data-page="ytt"] .f-logo,
+html body[data-page="ytt"] div.cta-final > p,
+html body[data-page="ytt"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* ---------- ytt-en ---------- */
+html body[data-page="ytt-en"] div#main-content > div.hero-text:nth-child(2) > div.hero-btns:nth-child(5) > a.btn:nth-child(1) { background-color: var(--xd-gold-button) !important; }
+html body[data-page="ytt-en"] section.llevas:nth-child(10) > div.inner:nth-child(1) > div.llevas-grid:nth-child(3) > div.lleva-item:nth-child(2) > span.lleva-num:nth-child(1),
+html body[data-page="ytt-en"] section.llevas:nth-child(10) > div.inner:nth-child(1) > div.llevas-grid:nth-child(3) > div.lleva-item:nth-child(3) > span.lleva-num:nth-child(1),
+html body[data-page="ytt-en"] section.llevas:nth-child(10) > div.inner:nth-child(1) > div.llevas-grid:nth-child(3) > div.lleva-item:nth-child(4) > span.lleva-num:nth-child(1) { color: var(--xd-gold-text) !important; }
+html body[data-page="ytt-en"] .f-copy,
+html body[data-page="ytt-en"] .f-logo,
+html body[data-page="ytt-en"] div.cta-final > p,
+html body[data-page="ytt-en"] div.f-links > button { color: var(--xd-grey-on-dark) !important; }
+
+/* Nota bajo el precio en las tarjetas de formación (fondo oscuro) */
+html body .f-price-box > .f-note { color: var(--xd-grey-on-dark) !important; }

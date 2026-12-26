@@ -948,66 +948,7 @@
   }
 }
   </script>
-
-  <style id="contraste-aa">
-    /* Contraste WCAG AA: variante oscura del dorado solo para texto y botones. El dorado de marca #b8945a se mantiene en elementos decorativos. */
-    html body .nav-cta { background-color: #8a6a38 !important; }
-    html body .form-nota { color: #5f5953 !important; }
-    html body .autoridad-cred,
-    html body .cta-final > h2 > em,
-    html body .eyebrow,
-    html body .form-nota > a,
-    html body .modulo:nth-child(1) > .modulo-fecha > .modulo-mes,
-    html body .modulo:nth-child(2) > .modulo-fecha > .modulo-mes,
-    html body .modulo:nth-child(3) > .modulo-fecha > .modulo-mes,
-    html body .modulo:nth-child(4) > .modulo-fecha > .modulo-mes,
-    html body .tema-grupo:nth-child(1),
-    html body .tema-grupo:nth-child(10),
-    html body .tema-grupo:nth-child(5),
-    html body .tema:nth-child(11) > .tema-titulo,
-    html body .tema:nth-child(12) > .tema-titulo,
-    html body .tema:nth-child(13) > .tema-titulo,
-    html body .tema:nth-child(2) > .tema-titulo,
-    html body .tema:nth-child(3) > .tema-titulo,
-    html body .tema:nth-child(4) > .tema-titulo,
-    html body .tema:nth-child(6) > .tema-titulo,
-    html body .tema:nth-child(7) > .tema-titulo,
-    html body .tema:nth-child(8) > .tema-titulo,
-    html body .tema:nth-child(9) > .tema-titulo,
-    html body .test-caja:nth-child(1) > .estrellas,
-    html body .test-caja:nth-child(1) > .test-autor,
-    html body .test-caja:nth-child(2) > .estrellas,
-    html body .test-caja:nth-child(2) > .test-autor,
-    html body .test-caja:nth-child(3) > .estrellas,
-    html body .test-caja:nth-child(3) > .test-autor,
-    html body a[rel="noopener"],
-    html body label[for="EMAIL"],
-    html body label[for="FIRSTNAME"],
-    html body label[for="LASTNAME"],
-    html body label[for="MENSAJE"],
-    html body label[for="PERFIL"],
-    html body label[for="SMS"] { color: #7a5c30 !important; }
-    html body .footer-links > a:nth-child(1),
-    html body .footer-links > a:nth-child(2),
-    html body .xd-cc-foot,
-    html body footer > a[href$="xanadahdal.com"],
-    html body footer > span { color: #a5a29d !important; }
-    html body .duda-inline > a[target="_blank"] { color: #aa885b !important; }
-    html body .btn-dorado[target="_blank"],
-    html body .container > div:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(10) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(18) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .precio-tag { color: #ffffff !important; }
-    html body .btn-dorado[target="_blank"],
-    html body .container > div:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(10) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(18) > .btn-dorado[href$="#inscripcion"],
-    html body .cta-bloque:nth-child(6) > .btn-dorado[href$="#inscripcion"],
-    html body .precio-tag { background-color: #86683a !important; }
-    html body a[rel="noopener"] { color: #7a5c30 !important; }
-    html body .form-privacidad { opacity: 1 !important; }
-  </style>
+<link rel="stylesheet" href="a11y-colors.css?v=1" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1058,10 +999,10 @@
     },
     {
       "@type": "Question",
-      "name": "Can I pay in instalments?",
+      "name": "How much does the prenatal training cost, and when is the next edition?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The price of the 2026-2027 edition, which is under way, is €750 as a single payment or in 3 instalments of €250, by bank transfer, cash or PayPal. The price of the next edition is not confirmed yet and will be announced with its dates. The training is booked as a whole: paying in instalments is only a payment method, it does not allow you to book modules separately. If you need a different arrangement, write to me."
+        "text": "The 2026-2027 edition is already under way, from 7 November 2026 to 28 February 2027, and its price is €750 as a single payment or in 3 instalments of €250. That price applies only to that edition. The next edition has no confirmed dates or price yet: they will be announced together, and you can leave your details to receive the information. The training is booked as a whole: paying in instalments is only a payment method, it does not allow you to book modules separately."
       }
     },
     {
@@ -1084,7 +1025,7 @@
 }
   </script>
 </head>
-<body>
+<body data-page="prenatal-en">
 
 <nav>
   <a href="https://xanadahdal.com" class="nav-logo">Xana Dahdal</a>
@@ -1108,8 +1049,8 @@
       <span class="pill">Training hours that count towards ROPEC</span>
     </div>
     <div class="hero-precio">
-      <span class="hero-precio-num">€750</span>
-      <span class="hero-precio-nota">Price of the 2026-2027 edition, single payment or 3 instalments of €250. The price of the next edition will be confirmed with its dates.</span>
+      <span class="hero-precio-num">Next edition</span>
+      <span class="hero-precio-nota">Dates and price to be confirmed. The 2026-2027 edition, which is already under way, costs €750 as a single payment or 3 instalments of €250; that is not the price of the next one.</span>
     </div>
     <div class="botones">
       <a href="#inscripcion" class="btn-pri">Get information about the next edition</a>
@@ -1123,7 +1064,7 @@
   <img src="https://xanadahdal.com/IMG_1295.jpeg" alt="Xana Dahdal, prenatal yoga teacher in Barcelona" />
   <div>
     <p class="autoridad-nombre">Training created and taught by Xana Dahdal</p>
-    <p class="autoridad-cred">14+ years teaching yoga, ROPEC since 2015, Specialised in pregnancy and postpartum</p>
+    <p class="autoridad-cred">Yoga teacher since 2011, ROPEC since 2015, Specialised in pregnancy and postpartum</p>
   </div>
 </div>
 
@@ -1319,7 +1260,7 @@
     <div class="precio-cajas">
       <div class="precio-caja destacada">
         <div class="precio-tag">Single payment</div>
-        <p class="precio-tipo">2026-2027 edition</p>
+        <p class="precio-tipo">2026-2027 edition, already under way</p>
         <div class="precio-num"><sup>€</sup>750</div>
         <p class="precio-detalle">72 hours, 4 modules, Training recognised by Yoga Alliance International. Training hours that count towards ROPEC</p>
       </div>
@@ -1329,7 +1270,8 @@
         <p class="precio-detalle">3 instalments, 72 hours, 4 modules, Training recognised by Yoga Alliance International. Training hours that count towards ROPEC</p>
       </div>
     </div>
-    <p class="precio-extra">Bank transfer, cash, PayPal</p>
+    <p class="precio-extra">These amounts are those of the 2026-2027 edition, which is already under way. The next edition will have its own dates and its own price, still to be confirmed.</p>
+    <p class="precio-extra" style="margin-top:0.5rem;">Payment methods for the current edition: bank transfer, cash, PayPal</p>
     <p class="precio-extra" style="margin-top:0.5rem;">The training is booked as a whole. Paying in instalments is only a payment method, it does not allow booking individual modules.</p>
     <div style="margin-top: 2rem;">
       <a href="#inscripcion" class="btn-dorado">Get information about the next edition</a>
@@ -1465,7 +1407,7 @@
       <details><summary>What training and experience does Xana Dahdal have in prenatal yoga?</summary><p>I have been a yoga teacher since 2011, I have been registered with ROPEC since 2015, and for years I have supported women through pregnancy and postpartum. My experience includes prenatal yoga, postpartum yoga and yoga for mums and babies. This training is created and taught by me.</p></details>
       <details><summary>Is diastasis recti covered in the training?</summary><p>Yes, it is part of the content. Abdominal diastasis is studied within the anatomy and physiology of pregnancy, and module 4 covers postpartum recovery: pelvic floor, abdominal support and hypopressives. It is a training to support women through yoga and to know when a situation needs referral to a health professional.</p></details>
       <details><summary>How long is it and how is it organised?</summary><p>It is 72 hours in 4 modules. Each module is a weekend, Saturday and Sunday from 9:00 to 18:00, and in every one theory and practice go hand in hand. You can see what each module covers in the <a href="programa-prenatal-en.html">full programme</a>.</p></details>
-      <details><summary>Can I pay in instalments?</summary><p>Yes. The price of the 2026-2027 edition, which is under way, is €750 as a single payment or in 3 instalments of €250, by bank transfer, cash or PayPal. The price of the next edition is not confirmed yet and will be announced with its dates. The training is booked as a whole: paying in instalments is only a payment method, it does not allow you to book modules separately. If you need a different arrangement, write to me.</p></details>
+      <details><summary>How much does the prenatal training cost, and when is the next edition?</summary><p>The 2026-2027 edition is already under way, from 7 November 2026 to 28 February 2027, and its price is €750 as a single payment or in 3 instalments of €250. That price applies only to that edition. The next edition has no confirmed dates or price yet: they will be announced together, and you can leave your details to receive the information. The training is booked as a whole: paying in instalments is only a payment method, it does not allow you to book modules separately.</p></details>
       <details><summary>Can I miss a module?</summary><p>The training is designed to be completed in full. If you have a special situation, tell me before enrolling.</p></details>
       <details><summary>Where does the training take place?</summary><p>It's hybrid: you can attend in person in Barcelona or follow each module online, live or recorded. Recordings are included with the online option. The exact location for in-person attendance is confirmed at the time of enrolment.</p></details>
     </div>
