@@ -353,3 +353,6 @@ html body[data-page="ytt-en"] div.f-links > button { color: var(--xd-grey-on-dar
 html body .f-price-box > .f-note { color: var(--xd-grey-on-dark) !important; }
 
 html body .f-card > a.btn.full:not(.outline) { background-color: var(--xd-gold-button) !important; }
+
+html body .contacto-btns > a.btn:not(.outline) { background-color: var(--xd-gold-button) !important; }
+html body .contacto-btns > a.btn.outline { color: var(--xd-gold-text) !important; border-color: var(--xd-gold-text) !important; }
