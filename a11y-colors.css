@@ -356,3 +356,41 @@ html body .f-card > a.btn.full:not(.outline) { background-color: var(--xd-gold-b
 
 html body .contacto-btns > a.btn:not(.outline) { background-color: var(--xd-gold-button) !important; }
 html body .contacto-btns > a.btn.outline { color: var(--xd-gold-text) !important; border-color: var(--xd-gold-text) !important; }
+
+/* Botones flotantes de contacto (compartidos) */
+.xd-fab { position: fixed; bottom: calc(32px + var(--xd-cc-h, 0px)); right: 24px; z-index: 9998; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+html body .xd-fab a { width: 56px; height: 56px; min-width: 44px; min-height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.25); color: #fff; border: 2px solid #fff; box-sizing: border-box; }
+html body .xd-fab a.xd-fab-wa { background: #1b9e4b !important; }
+html body .xd-fab a.xd-fab-mail { background: var(--xd-gold-button) !important; font-size: 24px; line-height: 1; }
+html body .xd-fab a:focus-visible { outline: 3px solid #111; outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+@media (max-width: 600px) {
+  .xd-fab { bottom: calc(16px + var(--xd-cc-h, 0px)); right: 12px; gap: 10px; }
+  html body .xd-fab a { width: 48px; height: 48px; }
+  html body .xd-fab a svg { width: 27px; height: 27px; }
+  html body footer { padding-bottom: 120px !important; }
+}
+html body a.xd-fab-wa { background: #1b9e4b !important; color: #fff !important; }
+html body a.xd-fab-wa svg path { fill: #fff !important; stroke: none !important; }
+html body a.xd-fab-wa:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+
+/* Bloque de especialidades (portada y clases) */
+.xd-esp { padding: 64px 24px; background: #f6efe3; text-align: center; }
+.xd-esp-in { max-width: 860px; margin: 0 auto; }
+.xd-esp h2 { font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; color: #1f1a14; margin: 0 0 18px; }
+.xd-esp h2 em { font-style: italic; color: var(--xd-gold-text, #7a5c30); }
+.xd-esp p { font-size: 15px; line-height: 1.8; color: #4a4035; margin: 0 auto; max-width: 720px; }
+.xd-esp ul { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.xd-esp li a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border: 1px solid var(--xd-gold-text, #7a5c30); color: var(--xd-gold-text, #7a5c30); text-decoration: none; font-size: 13px; letter-spacing: .4px; background: transparent; }
+.xd-esp li a:hover, .xd-esp li a:focus-visible { background: var(--xd-gold-text, #7a5c30); color: #fff; }
+.xd-esp li a:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+.xd-fab-note { }
+
+/* Pantallas de 320 px: sin desbordamiento horizontal */
+@media (max-width: 420px) {
+  html body .detalle-item { flex-direction: column; gap: 4px; }
+  html body .yt-video { aspect-ratio: auto; }
+}
+
+/* Clases particulares: dos modalidades con el mismo peso */
+html body .modos-grid.modos-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { html body .modos-grid.modos-2 { grid-template-columns: 1fr; } }

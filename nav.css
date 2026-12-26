@@ -193,7 +193,7 @@
   }
   .xd-mobile-langs a.active { border-bottom: 0 !important; background: linear-gradient(var(--gold, #b8945a), var(--gold, #b8945a)) no-repeat 50% calc(50% + 12px) / calc(100% - 8px) 1px; }
   /* Botones flotantes ocultos mientras el menú está abierto */
-  html.xd-menu-open .xd-float { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+  html.xd-menu-open .xd-float, html.xd-menu-open .xd-fab { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
   html.xd-menu-open, html.xd-menu-open body { overflow: hidden !important; }
 }
 @media (max-width: 768px) {

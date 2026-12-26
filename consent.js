@@ -199,9 +199,16 @@
     return n;
   }
 
+  function syncFab() {
+    var b = document.getElementById('xd-cc-banner');
+    var h = (b && b.style.display !== 'none') ? b.offsetHeight : 0;
+    document.documentElement.style.setProperty('--xd-cc-h', h + 'px');
+  }
+  window.addEventListener('resize', syncFab);
   function removeBanner() {
     var b = document.getElementById('xd-cc-banner');
     if (b && b.parentNode) { b.parentNode.removeChild(b); }
+    syncFab();
   }
   function closeModal() {
     var o = document.getElementById('xd-cc-overlay');
@@ -236,6 +243,7 @@
       '<button type="button" class="xd-cc-btn xd-link" data-xd="config">' + L.config + '</button>' +
       '</div>';
     document.body.appendChild(b);
+    syncFab();
   }
 
   function showModal() {
