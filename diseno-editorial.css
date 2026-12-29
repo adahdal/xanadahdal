@@ -217,3 +217,147 @@ html body .xd-fab a.xd-fab-mail svg { width: 26px; height: 26px; display: block;
 
 /* Elementos con el atributo hidden siempre ocultos, aunque una regla de display los afecte */
 [hidden] { display: none !important; }
+
+/* ---------- Línea de apoyo bajo el H1 de las formaciones (mensaje emocional) ---------- */
+html body .hero-kicker {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.1rem + .6vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--xd-gold-text);
+  margin: 0 0 22px;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+/* =====================================================================
+   Ronda 2: portada, trayectoria y caminos
+   ===================================================================== */
+:root { --xd-hero-h: min(86svh, 780px); }
+
+/* Portada: sin degradado, imagen que ocupa su mitad y secuencia de tres fotos reales */
+html body .hero { min-height: var(--xd-hero-h); padding: 64px 0 0; }
+html body .hero-img { position: relative; overflow: hidden; background: var(--sand2, #e8dfd0); }
+html body .hero-img::after { display: none; }
+html body .hero-slide { position: absolute; inset: 0; opacity: 0; }
+html body .hero-slide.is-active { opacity: 1; }
+html body .hero-slide:not(.is-active) { display: none; }
+html body .hero-slide picture { display: block; width: 100%; height: 100%; }
+html body .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+html body .hero-slide:nth-child(2) img { object-position: center 55%; }
+html body .hero-slide:nth-child(3) img { object-position: center 35%; }
+/* Sin JS solo se ve la primera imagen. Con JS y sin reducción de movimiento, fundido suave tras la carga */
+html body .hero-img.is-ready .hero-slide { display: block; transition: opacity 1.4s ease; }
+html body .hero-img.is-ready .hero-slide:not(.is-active) { pointer-events: none; }
+html body .hero-img.is-ready .hero-slide.is-active img { animation: xd-drift 9s ease-out both; }
+@keyframes xd-drift { from { transform: scale(1.04); } to { transform: scale(1); } }
+html body .hero-pause {
+  position: absolute; left: 14px; bottom: 14px; z-index: 3;
+  font-family: 'Nunito Sans', sans-serif; font-size: 12.5px; letter-spacing: .02em; text-transform: none; font-weight: 600;
+  padding: 10px 14px; min-height: 44px;
+  background: var(--xd-on-gold); color: var(--xd-ink, #1e1c18);
+  border: 1px solid var(--xd-gold-text); border-radius: 2px; cursor: pointer;
+}
+html body .hero-pause[hidden] { display: none !important; }
+
+html body .hero-text { padding: 56px 56px 56px 64px; justify-content: center; }
+html body .hero-name { margin-bottom: 18px; font-size: clamp(2.7rem, 4.6vw, 4.6rem); }
+html body .hero-name-main { display: block; }
+html body .hero-h1-role {
+  display: block; margin-top: 14px;
+  font-family: 'Nunito Sans', sans-serif; font-weight: 400; font-style: normal;
+  font-size: clamp(1.05rem, .9rem + .6vw, 1.35rem); line-height: 1.35; letter-spacing: .005em;
+  color: var(--xd-gold-text);
+}
+html body .hero-desc { margin-bottom: 30px; max-width: 46ch; font-size: 16px; line-height: 1.7; color: #4a443d; }
+html body .hero-btns { flex-wrap: wrap; }
+html body .hero-btns .btn:first-child { background: var(--xd-gold-button) !important; color: var(--xd-on-gold) !important; border-color: var(--xd-gold-button); }
+html body .hero-btns .btn:first-child:hover { background: var(--xd-ink) !important; }
+html body .hero-name em { color: var(--xd-gold-button) !important; }
+
+/* Trayectoria */
+html body .trust { background: var(--xd-ink, #1e1c18); color: #efe6d8; padding: 0 48px; }
+html body .trust ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(4, 1fr); }
+html body .trust li { padding: 26px 24px 26px 0; display: flex; flex-direction: column; gap: 3px; border-left: 1px solid rgba(212,170,114,.35); padding-left: 24px; }
+html body .trust li:first-child { border-left: 0; padding-left: 0; }
+html body .trust strong { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.05rem; line-height: 1.3; color: #faf6ee; }
+html body .trust span { font-size: 13.5px; color: #cdbfa9; letter-spacing: .01em; }
+
+/* Caminos: lista editorial, una acción por fila */
+html body .paths { background: var(--sand, #f2ebe0); padding: 88px 48px 72px; }
+html body .paths .inner { max-width: 1020px; margin: 0 auto; }
+html body .paths-sub { font-size: 16px; color: #4a443d; margin: 0 0 36px; max-width: 52ch; }
+html body .paths-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #cfc2ab; }
+html body .paths-list li { display: grid; grid-template-columns: 1fr auto; gap: 8px 40px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #cfc2ab; }
+html body .paths-list h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.45rem; line-height: 1.25; margin: 0 0 6px; color: var(--xd-ink, #1e1c18); }
+html body .paths-list p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #4a443d; max-width: 58ch; }
+html body .paths-list a { color: var(--xd-gold-text); font-weight: 600; font-size: 14.5px; text-decoration: underline; text-decoration-color: var(--xd-gold-brand); text-underline-offset: .3em; text-decoration-thickness: 1px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+html body .paths-list a:hover { color: var(--xd-ink, #1e1c18); text-decoration-color: currentColor; }
+
+/* Clases: el enlace de cada clase es una acción discreta, la principal es la del final de la sección */
+html body .class-cta { display: inline-block; border: 0; background: transparent; padding: 10px 0; color: var(--xd-gold-text); text-decoration: underline; text-decoration-color: var(--xd-gold-brand); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+html body .class-cta:hover { background: transparent; color: var(--xd-ink, #1e1c18); }
+
+/* Línea dorada bajo los títulos que se dibuja al entrar en pantalla (solo con JS y sin reducción de movimiento) */
+html.js body .s-title.rv + .divider, html.js body .section-title.rv + .divider { transform: scaleX(0); transform-origin: left; transition: transform .9s ease; }
+html.js body .s-title.rv.is-in + .divider, html.js body .section-title.rv.is-in + .divider { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  html body .hero-img.is-ready .hero-slide { transition: none; }
+  html body .hero-img.is-ready .hero-slide.is-active img { animation: none; }
+}
+
+@media (max-width: 900px) {
+  /* Portada móvil: la foto sube hasta el borde, el texto empieza enseguida y los botones caben en la primera pantalla */
+  html body .hero { min-height: 0; grid-template-columns: 1fr; padding: 58px 0 0; }
+  html body .hero-img { height: auto; aspect-ratio: 4 / 3; }
+  html body .hero-text { padding: 26px 24px 36px; }
+  html body .hero-name { font-size: clamp(2.3rem, 9.5vw, 3rem); margin-bottom: 12px; }
+  html body .hero-h1-role { margin-top: 8px; font-size: 1.08rem; }
+  html body .hero-desc { font-size: 15.5px; line-height: 1.6; margin-bottom: 20px; }
+  html body .hero-btns { flex-direction: row; align-items: center; gap: 10px 14px; }
+  html body .hero-btns { margin-right: 58px; }
+  html body .hero-btns .btn:first-child { flex: 1 1 auto; text-align: center; }
+  html body .trust { padding: 0 24px; }
+  html body .trust ul { grid-template-columns: 1fr 1fr; }
+  html body .trust li { padding: 18px 12px 18px 16px; }
+  html body .trust li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  html body .trust li:nth-child(n+3) { border-top: 1px solid rgba(212,170,114,.25); }
+  html body .paths { padding: 64px 24px 48px; }
+  html body .paths-list li { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
+  html body .paths-list h3 { font-size: 1.3rem; }
+}
+
+/* Horario en texto (antes solo imagen) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+html body .sched-text { max-width: 760px; margin: 28px auto 0; text-align: left; color: inherit; }
+html body .sched-note { margin: 0 0 14px; font-size: 15px; text-align: center; color: inherit; }
+html body .sched-table { width: 100%; border-collapse: collapse; font-size: 15.5px; color: inherit; }
+html body .sched-table th, html body .sched-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(160,140,110,.45); font-weight: 400; }
+html body .sched-table thead th { font-size: 13px; letter-spacing: .03em; font-weight: 600; opacity: .85; }
+html body .sched-table tbody th { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; white-space: nowrap; }
+html body .sched-table td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+html body .sched-table td:nth-child(3) { font-weight: 600; }
+html body .sched-table td:last-child { font-size: 13px; letter-spacing: .03em; font-weight: 600; }
+html body .sched-img-link { text-align: center; margin: 16px 0 0; font-size: 14px; }
+html body .sched-img-link a { color: inherit; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--xd-gold-brand); }
+@media (max-width: 560px) {
+  html body .sched-table th, html body .sched-table td { padding: 10px 8px; font-size: 14.5px; }
+  html body .sched-table tbody th { white-space: normal; font-size: 1rem; }
+}
+
+/* Idioma activo: contraste AA en todas las paginas */
+.xd-lang-switcher a.active, .xd-mobile-langs a.active { color: var(--xd-gold-text, #7a5c30) !important; }
+
+/* Tabla de horario: sin desbordamiento horizontal en movil */
+@media (max-width: 600px) {
+  html body .sched-text { padding-left: 4px; padding-right: 4px; }
+  html body .sched-table { table-layout: fixed; }
+  html body .sched-table th, html body .sched-table td { padding: 9px 5px; font-size: 13.5px; overflow-wrap: anywhere; }
+  html body .sched-table td:nth-child(2) { white-space: normal; }
+  html body .sched-table thead th:nth-child(1) { width: 19%; }
+  html body .sched-table thead th:nth-child(2) { width: 25%; }
+  html body .sched-table thead th:nth-child(4) { width: 20%; }
+  html body .sched-table td:last-child { font-size: 12px; letter-spacing: 0; }
+  html body .sched-table tbody th { font-size: .95rem; }
+}

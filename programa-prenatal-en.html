@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_US" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
   <style>
     img[width]{height:auto}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +24,7 @@
       --dorado: #9e7e52; --dorado-cl: #c4a47a; --blanco: #faf8f5;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--blanco); color: var(--tierra); font-family: 'Inter', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.75; }
+    body { background: var(--blanco); color: var(--tierra); font-family: 'Nunito Sans', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.75; }
 
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -33,13 +33,13 @@
       background: rgba(250,248,245,0.96); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--arena-osc);
     }
-    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--tierra); text-decoration: none; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--tierra); text-decoration: none; }
     .nav-cta { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blanco); background: var(--dorado); text-decoration: none; padding: 0.5rem 1rem; transition: background 0.2s; }
     .nav-cta:hover { background: var(--tierra); }
 
     .cabecera { background: var(--arena); padding: 7rem 1.5rem 3rem; border-bottom: 1px solid var(--arena-osc); }
     .eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dorado); margin-bottom: 0.8rem; }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--tierra); margin-bottom: 0.8rem; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 400; line-height: 1.15; color: var(--tierra); margin-bottom: 0.8rem; }
     h1 em { font-style: normal; }
     .cabecera p { color: var(--tierra-med); max-width: 520px; margin-top: 0.5rem; font-size: 0.95rem; }
     .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
@@ -50,7 +50,7 @@
     .cert-fila img { width: 88px; height: 88px; flex-shrink: 0; }
     @media (max-width: 480px) { .cert-fila { flex-direction: column-reverse; align-items: flex-start; } .cert-fila img { width: 84px; height: 84px; } }
     .cert-bloque .linea { margin: 0.2rem 0 1.2rem; }
-    .cert-destacado { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.35; color: var(--tierra); margin-bottom: 0.8rem; }
+    .cert-destacado { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; line-height: 1.35; color: var(--tierra); margin-bottom: 0.8rem; }
     .cert-bloque p:not(.eyebrow):not(.cert-destacado) { font-size: 0.88rem; color: var(--tierra-med); }
 
     main { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
@@ -69,9 +69,9 @@
 
     .modulo-fecha { flex-shrink: 0; }
     .modulo-mes { display: block; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dorado); }
-    .modulo-dia { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--tierra); line-height: 1; }
+    .modulo-dia { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 400; color: var(--tierra); line-height: 1; }
 
-    .modulo-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--tierra); margin-bottom: 0.3rem; }
+    .modulo-info h2 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 400; color: var(--tierra); margin-bottom: 0.3rem; }
     .modulo-info h2 em { font-style: normal; color: inherit; }
     .modulo-info p { font-size: 0.88rem; color: var(--tierra-med); }
 
@@ -94,7 +94,7 @@
     .linea { width: 30px; height: 1px; background: var(--dorado); margin: 1rem 0 1.5rem; }
 
     .cta-bloque { background: var(--tierra); padding: 2.5rem 1.5rem; text-align: center; margin-top: 3rem; }
-    .cta-bloque .titulo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; font-style: italic; color: var(--dorado-cl); margin-bottom: 0.7rem; }
+    .cta-bloque .titulo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; font-style: italic; color: var(--dorado-cl); margin-bottom: 0.7rem; }
     .cta-bloque p { color: rgba(224,216,205,0.7); font-size: 0.88rem; max-width: 400px; margin: 0 auto 1.5rem; }
     .btn-dorado { display: inline-block; background: var(--dorado); color: var(--tierra); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 0.9rem 1.6rem; transition: background 0.2s; }
     .btn-dorado:hover { background: var(--dorado-cl); }
@@ -106,7 +106,7 @@
     .precio-fila:last-of-type { border-bottom: none; }
     .precio-label { font-size: 0.8rem; color: var(--tierra-med); }
     .precio-tag { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; background: var(--dorado); color: var(--tierra); padding: 0.2rem 0.5rem; margin-left: 0.5rem; }
-    .precio-valor { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--tierra); }
+    .precio-valor { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; color: var(--tierra); }
     .precio-nota { font-size: 0.75rem; color: var(--dorado); margin-top: 0.2rem; }
 
     footer { background: var(--tierra); color: rgba(224,216,205,0.5); padding: 1.5rem; text-align: center; font-size: 0.75rem; }
@@ -162,7 +162,7 @@
 }
   </script>
 <link rel="stylesheet" href="a11y-colors.css?v=1" />
-<link rel="stylesheet" href="diseno-editorial.css?v=1" />
+<link rel="stylesheet" href="diseno-editorial.css?v=2" />
 </head>
 <body data-page="programa-prenatal-en">
 
