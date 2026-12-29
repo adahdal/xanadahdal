@@ -1,0 +1,219 @@
+/* Xana Dahdal: capa de revisión de diseño (rama revision-diseno-hallmark).
+   Se carga la última, después del CSS en línea de cada página, de nav.css y de a11y-colors.css.
+   No cambia contenido, estructura ni enlaces. Cambia solo el tratamiento tipográfico y de interacción:
+   - Etiquetas, menú y botones: sin mayúsculas forzadas ni espaciado extremo, tamaño mínimo legible.
+   - Jerarquía de botones en la portada: uno principal, uno secundario, uno como enlace.
+   - Anillo de foco de dos tonos con contraste suficiente sobre fondos claros y oscuros.
+   - Enlaces del texto con estilo propio (antes algunos salían en azul del navegador).
+   - Títulos equilibrados y párrafos sin viudas. */
+
+:root {
+  --xd-label-size: 12.5px;
+  --xd-label-track: .04em;
+  --xd-btn-size: 13px;
+  --xd-btn-track: .03em;
+  --xd-focus-ink: #1e1c18;
+  --xd-focus-halo: #f2ebe0;
+  --xd-on-gold: #fffdf8;
+  --xd-focus-on-dark: #d4aa72;
+}
+
+/* ---------- Foco visible: anillo oscuro con halo claro (funciona sobre claro y oscuro) ---------- */
+html body a:focus-visible,
+html body button:focus-visible,
+html body input:focus-visible,
+html body select:focus-visible,
+html body textarea:focus-visible,
+html body summary:focus-visible,
+html body [tabindex]:focus-visible,
+html body .xd-nav a:focus-visible,
+html body .xd-nav .xd-sub-toggle:focus-visible,
+html body .xd-mobile-menu a:focus-visible,
+html body .xd-mobile-menu .xd-sub-toggle:focus-visible,
+html body .xd-hamburger:focus-visible,
+html body .xd-fab a:focus-visible {
+  outline: 2px solid var(--xd-focus-ink) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px var(--xd-focus-halo) !important;
+}
+
+/* Aviso de cookies (fondo oscuro): anillo dorado claro, sin halo */
+html body #xd-cc-banner :focus-visible,
+html body #xd-cc-modal :focus-visible {
+  outline: 2px solid var(--xd-focus-on-dark) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Menú principal: minúsculas con mayúscula inicial, tamaño legible ---------- */
+html body .xd-nav .xd-menu > li > a,
+html body .xd-nav .xd-sub-toggle,
+html body .xd-nav .nav-links a,
+html body .nav-links a {
+  font-size: 13.5px !important;
+  letter-spacing: .015em !important;
+  text-transform: none !important;
+  font-weight: 400 !important;
+}
+html body .xd-mobile-menu .xd-sub-toggle,
+html body .xd-mobile-menu-inner > a,
+html body .xd-mobile-menu-inner .xd-mitem > a {
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+}
+html body .xd-mobile-menu-inner .xd-msub a { letter-spacing: .01em !important; text-transform: none !important; font-size: 15px !important; }
+html body .xd-sub a { letter-spacing: .01em !important; text-transform: none !important; font-size: 14px !important; }
+
+/* Página activa del menú: dorado de texto, no el dorado decorativo */
+html body .xd-nav .xd-menu > li > a.active { color: var(--xd-gold-text) !important; }
+
+/* Selector de idioma */
+html body .xd-lang-switcher > a,
+html body .xd-lang-switcher a { letter-spacing: .06em !important; font-size: 13px !important; }
+
+/* ---------- Botón de la cabecera ---------- */
+html body a.xd-book,
+html body a.nav-cta,
+html body a.xd-cta,
+html body .xd-nav .xd-cta {
+  font-size: var(--xd-btn-size) !important;
+  letter-spacing: var(--xd-btn-track) !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  background: var(--xd-gold-button) !important;
+  color: var(--xd-on-gold) !important;
+}
+html body a.xd-book:hover,
+html body a.nav-cta:hover,
+html body a.xd-cta:hover,
+html body .xd-nav .xd-cta:hover {
+  background: var(--xd-ink) !important;
+  color: var(--xd-on-gold) !important;
+}
+
+/* ---------- Botones del cuerpo ---------- */
+html body .btn,
+html body .btn-gold,
+html body .btn-dorado,
+html body .btn-dark,
+html body .btn-outline,
+html body a.class-cta,
+html body .om-btn,
+html body button.tab {
+  font-size: var(--xd-btn-size);
+  letter-spacing: var(--xd-btn-track);
+  text-transform: none;
+  font-weight: 600;
+}
+html body .btn:not(.outline):not(.ghost):not(.white):not(.btn-outline):hover { background: var(--xd-ink); color: var(--xd-on-gold); }
+html body .btn:active,
+html body .btn-gold:active,
+html body .btn-dorado:active,
+html body .btn-dark:active,
+html body .btn-outline:active,
+html body a.class-cta:active,
+html body .om-btn:active,
+html body button.tab:active { transform: translateY(1px); }
+
+/* Portada: un botón principal, uno secundario y el tercero como enlace */
+html body .hero-btns { align-items: center; gap: 12px 20px; }
+html body .hero-btns .btn.outline:last-child {
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .4em;
+  text-decoration-color: var(--xd-gold-brand);
+  color: var(--xd-gold-text);
+}
+html body .hero-btns .btn.outline:last-child:hover { background: transparent; color: var(--xd-ink); }
+
+/* Enlace de salto: dorado oscuro con texto blanco */
+html body .skip-link { background: var(--xd-gold-button) !important; color: var(--xd-on-gold) !important; }
+
+/* ---------- Etiquetas: sentido de lectura normal, no rótulos en mayúsculas ---------- */
+html body .eyebrow,
+html body .s-label,
+html body .section-tag,
+html body .hero-tag,
+html body .tag,
+html body .subtitle,
+html body .badge,
+html body .clase-tipo,
+html body .precio-label,
+html body .precio-tipo,
+html body .stat-label,
+html body .c-detail-lbl,
+html body .c-mode,
+html body .lang-tag,
+html body .f-badge,
+html body .f-sub,
+html body .f-copy,
+html body .credencial,
+html body .omjoy-k,
+html body .om-k,
+html body .om-tag,
+html body .om-sub,
+html body .hero-role,
+html body .t-meta {
+  text-transform: none;
+  letter-spacing: var(--xd-label-track);
+}
+html body .eyebrow,
+html body .s-label,
+html body .tag,
+html body .subtitle,
+html body .badge,
+html body .clase-tipo,
+html body .precio-label,
+html body .stat-label,
+html body .c-detail-lbl,
+html body .c-mode,
+html body .lang-tag,
+html body .f-badge,
+html body .f-sub,
+html body .f-copy,
+html body .credencial,
+html body .omjoy-k,
+html body .hero-role { font-size: var(--xd-label-size); }
+html body .eyebrow,
+html body .s-label,
+html body .section-tag,
+html body .hero-tag { font-weight: 600; }
+
+/* ---------- Números de precio: cifras tabulares ---------- */
+html body .precio-num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- Valoraciones: estrellas con contraste ---------- */
+html body .t-stars,
+html body .t-s { color: var(--xd-gold-text); }
+
+/* ---------- Enlaces dentro de texto corrido (sin clase): heredan el color y se subrayan en dorado ---------- */
+html body main p a:not([class]),
+html body #main-content p a:not([class]),
+html body .hero p a:not([class]) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--xd-gold-brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+html body main p a:not([class]):hover,
+html body #main-content p a:not([class]):hover,
+html body .hero p a:not([class]):hover { text-decoration-color: currentColor; }
+
+/* ---------- Texto: títulos equilibrados, párrafos sin líneas huérfanas ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* ---------- Aviso de cookies: los botones no se parten en dos líneas en 320 px ---------- */
+html body .xd-cc-btn { letter-spacing: .03em; text-transform: none; font-size: 13px; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
+html body .xd-cc-foot { letter-spacing: .02em; text-transform: none; font-size: 13px; }
+
+/* ---------- Icono de correo del botón flotante (SVG en lugar de emoji) ---------- */
+html body .xd-fab a.xd-fab-mail svg { width: 26px; height: 26px; display: block; }
+
+/* Elementos con el atributo hidden siempre ocultos, aunque una regla de display los afecte */
+[hidden] { display: none !important; }
