@@ -237,7 +237,7 @@ html body .hero-kicker {
 :root { --xd-hero-h: min(86svh, 780px); }
 
 /* Portada: sin degradado, imagen que ocupa su mitad y secuencia de tres fotos reales */
-html body .hero { min-height: var(--xd-hero-h); padding: 64px 0 0; }
+html body .hero { min-height: var(--xd-hero-h); padding: 0; }
 html body .hero-img { position: relative; overflow: hidden; background: var(--sand2, #e8dfd0); }
 html body .hero-img::after { display: none; }
 html body .hero-slide { position: absolute; inset: 0; opacity: 0; }
@@ -309,7 +309,7 @@ html.js body .s-title.rv.is-in + .divider, html.js body .section-title.rv.is-in 
 
 @media (max-width: 900px) {
   /* Portada móvil: la foto sube hasta el borde, el texto empieza enseguida y los botones caben en la primera pantalla */
-  html body .hero { min-height: 0; grid-template-columns: 1fr; padding: 58px 0 0; }
+  html body .hero { min-height: 0; grid-template-columns: 1fr; padding: 0; }
   html body .hero-img { height: auto; aspect-ratio: 4 / 3; }
   html body .hero-text { padding: 26px 24px 36px; }
   html body .hero-name { font-size: clamp(2.3rem, 9.5vw, 3rem); margin-bottom: 12px; }
