@@ -3,18 +3,19 @@
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
   .xd-inc {
     display: block; position: fixed; left: 0; top: 0; z-index: 50;
-    height: min(62vh, 640px); aspect-ratio: 526 / 736;
-    transform-origin: 69.7% 18.6%;
+    height: min(50vh, 500px); aspect-ratio: 191 / 371;
+    transform-origin: 75.1% 12.3%;
     opacity: 0; pointer-events: none; contain: layout style;
     will-change: transform, opacity;
   }
   .xd-inc img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
   .xd-inc-stick {
-    left: 0; top: 0; width: 100%; height: 100%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 34%, transparent 80%);
-            mask-image: linear-gradient(to bottom, #000 0, #000 34%, transparent 80%);
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    background: url(incienso-palo-santo-giro.webp) 0 0 / 100% 1200% no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 100%);
   }
-  .xd-inc-smoke-wrap { position: absolute; left: 34.39%; top: -81.66%; width: 70.72%; height: 101.9%; transform-origin: 50% 98%; animation: xd-inc-idle 15s ease-in-out infinite alternate; }
+  .xd-inc-smoke-wrap { position: absolute; left: 8.1%; bottom: 87.7%; width: 134%; aspect-ratio: 372 / 750; margin-bottom: -2%; transform-origin: 50% 98%; animation: xd-inc-idle 15s ease-in-out infinite alternate; }
   .xd-inc-smoke { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 98%; will-change: transform; }
   @keyframes xd-inc-idle { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
   .xd-inc-btn {
