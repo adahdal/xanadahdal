@@ -245,8 +245,9 @@ html body .hero-slide.is-active { opacity: 1; }
 html body .hero-slide:not(.is-active) { display: none; }
 html body .hero-slide picture { display: block; width: 100%; height: 100%; }
 html body .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-html body .hero-slide:nth-child(2) img { object-position: center 55%; }
-html body .hero-slide:nth-child(3) img { object-position: center 35%; }
+html body .hero-slide:nth-child(2) img { object-position: 50% 90%; }
+html body .hero-slide:nth-child(3) img { object-position: 50% 30%; }
+html body .hero-slide:nth-child(4) img { object-position: 50% 38%; }
 /* Sin JS solo se ve la primera imagen. Con JS y sin reducción de movimiento, fundido suave tras la carga */
 html body .hero-img.is-ready .hero-slide { display: block; transition: opacity 1.4s ease; }
 html body .hero-img.is-ready .hero-slide:not(.is-active) { pointer-events: none; }
@@ -381,8 +382,9 @@ html body .sched-consult .sched-mail { color: inherit; font-weight: 600; text-de
   /* Foto más baja, sin cortar a la persona: encuadre por imagen */
   html body .hero-img { aspect-ratio: 3 / 2; }
   html body .hero-slide:nth-child(1) img { object-position: 50% 28%; }
-  html body .hero-slide:nth-child(2) img { object-position: 50% 62%; }
-  html body .hero-slide:nth-child(3) img { object-position: 50% 58%; }
+  html body .hero-slide:nth-child(2) img { object-position: 50% 95%; }
+  html body .hero-slide:nth-child(3) img { object-position: 50% 14%; }
+  html body .hero-slide:nth-child(4) img { object-position: 50% 32%; }
   html body .hero-text { padding: 20px 22px 30px; }
   html body .hero-name { margin-bottom: 8px; }
   html body .hero-desc { margin-bottom: 16px; }
