@@ -382,11 +382,16 @@
     var f = e.target;
     if (!f || !f.action || String(f.action).indexOf('sibforms.com') === -1) { return; }
     var form = /^ytt(-en)?\.html$/.test((location.pathname.split('/').pop() || '')) ? 'ytt_200h' : 'prenatal';
+    /* Pagina de oferta digital: el formulario de Brevo es el mismo, asi que el tipo sigue siendo 'prenatal' para casar con la pagina de gracias;
+       el interes elegido viaja aparte como segmento. */
+    var segEl = f.querySelector ? f.querySelector('[data-xd-segment]') : null;
+    var segment = segEl && /^[a-z0-9_]{1,40}$/.test(segEl.value || '') ? segEl.value : '';
+    var source = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
     try { window.sessionStorage.setItem('xd_last_lang', lang); } catch (err) { /* nada */ }
     if (state && state.analytics) {
-      try { window.sessionStorage.setItem(LEAD_KEY, JSON.stringify({ form: form, lang: lang, ts: Date.now() })); } catch (err) { /* nada */ }
+      try { window.sessionStorage.setItem(LEAD_KEY, JSON.stringify({ form: form, lang: lang, ts: Date.now(), segment: segment, source: source })); } catch (err) { /* nada */ }
       /* Esto es un INTENTO de envio, no una solicitud confirmada: Brevo puede rechazarlo (telefono no valido, etc.). */
-      track('form_submit_attempt', { form_name: form, language: lang });
+      track('form_submit_attempt', segment ? { form_name: form, language: lang, segment: segment, source_page: source } : { form_name: form, language: lang });
     }
   }, true);
 
@@ -406,12 +411,14 @@
       var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       if (nav && nav.type && nav.type !== 'navigate') { return; }
     } catch (err) { /* nada */ }
-    track('generate_lead', {
+    var leadParams = {
       form_name: form,
       training: form === 'ytt_200h' ? 'ytt_200h' : 'prenatal',
       language: p.lang === 'en' ? 'en' : (p.lang === 'ca' ? 'ca' : 'es'),
       method: 'brevo_form'
-    });
+    };
+    if (p.segment && /^[a-z0-9_]{1,40}$/.test(p.segment)) { leadParams.segment = p.segment; leadParams.training = p.segment; leadParams.source_page = String(p.source || '').slice(0, 40); }
+    track('generate_lead', leadParams);
   }
 
   /* Clics en botones de inscripcion o de reserva (los de WhatsApp y email ya se miden arriba, sin duplicar). */
