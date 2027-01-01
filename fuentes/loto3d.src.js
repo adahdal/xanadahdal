@@ -228,7 +228,8 @@ export function start(sec, onFail) {
         var avg = acc / nacc; acc = 0; nacc = 0;
         if (avg > 28) {
           if (maxDpr > .75) { maxDpr = Math.max(.7, maxDpr * .75); resize(); }
-          else if (++bad >= 3) { teardown(); onFail(); return; }
+          else if (avg > 45 && ++bad >= 4) { teardown(); onFail(); return; } /* solo por debajo de ~22 fps sostenidos; entre 22 y 36 fps se sigue en 3D con la resolucion mas baja */
+          else if (avg <= 45) bad = 0;
         } else bad = 0;
       }
     }

@@ -68,26 +68,35 @@
     else if (r0.top < vh) jump(scrollY + r1.top - Math.round(vh * .2)); /* dentro de la escena: deja la imagen fija a la vista */
     if (hadFocus) focusTarget();
   }
-  function fail() {
-    if (failed) return; failed = true;
+  function why(r) { s.setAttribute('data-xd-why', r); try { console.info('[xd] escena: ' + r); } catch (e) {} debugBadge(r); }
+  /* ?xd-debug=1 muestra en la propia pagina por que se ve el 3D o el respaldo */
+  function debugBadge(r) {
+    if (!/[?&]xd-debug/.test(location.search)) return;
+    var b = document.getElementById('xd-why'); if (!b) { b = document.createElement('div'); b.id = 'xd-why'; b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;background:#1e1c18;color:#f2ebe0;font:12px/1.3 system-ui;padding:6px 10px;border-radius:6px;max-width:80vw'; document.body.appendChild(b); }
+    b.textContent = 'Escena: ' + r;
+  }
+  function fail(reason) {
+    if (failed) return; failed = true; why(typeof reason === 'string' ? reason : 'respaldo: rendimiento bajo en este dispositivo');
     if (handle && handle.teardown) { try { handle.teardown(); } catch (e) {} }
     fixed();
   }
-  var cn = navigator.connection, ok = true;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (cn && cn.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) ok = false;
+  var cn = navigator.connection, ok = true, r0 = '';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ok = false; r0 = 'respaldo: movimiento reducido'; }
+  else if (cn && cn.saveData) { ok = false; r0 = 'respaldo: ahorro de datos'; }
+  else if (navigator.deviceMemory && navigator.deviceMemory <= 2) { ok = false; r0 = 'respaldo: memoria del dispositivo baja'; }
   if (ok) {
     try {
       var t = document.createElement('canvas'), g = t.getContext('webgl2') || t.getContext('webgl');
-      if (!g) ok = false; else { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
-    } catch (e) { ok = false; }
+      if (!g) { ok = false; r0 = 'respaldo: WebGL no disponible'; } else { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    } catch (e) { ok = false; r0 = 'respaldo: error al crear WebGL'; }
   }
-  if (!ok) { failed = true; s.classList.add('xd-static'); return; }
-  s.classList.add('xd3');
+  if (!ok) { failed = true; s.classList.add('xd-static'); why(r0); return; }
+  s.classList.add('xd3'); why('3D activa');
   initPaths();
   var done = false;
   function load() {
     if (done) return; done = true;
-    import('./loto3d.js?v=11').then(function (m) { handle = m.start(s, fail); }).catch(fail);
+    import('./loto3d.js?v=12').then(function (m) { handle = m.start(s, fail); }).catch(function () { fail('respaldo: no se pudo cargar la escena 3D'); });
   }
   if (!('IntersectionObserver' in window)) { load(); return; }
   var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '50% 0px' });

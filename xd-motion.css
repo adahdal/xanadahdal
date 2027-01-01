@@ -13,7 +13,7 @@ nav.xd-nav { view-transition-name: xd-nav; }
 
 /* 1. Secciones: del cierre oscuro de la trayectoria a la arena de los caminos, sin corte seco */
 .xd-camino { position: relative; }
-.xd-camino::before { content: ''; display: block; height: 56px; background: linear-gradient(to bottom, var(--dark, #1e1c18), var(--sand, #f2ebe0)); }
+.xd-camino::before { content: ''; display: block; height: clamp(88px, 13vh, 140px); background: linear-gradient(to bottom, #1e1c18, #f2ebe0); background: linear-gradient(in oklab to bottom, #1e1c18 0%, #f2ebe0 100%); }
 .xd-camino:not(:has(.xd3))::after { content: ''; display: block; height: 56px; background: linear-gradient(to bottom, var(--sand, #f2ebe0), var(--dark, #1e1c18)); }
 .xd-camino-head { padding-top: 40px; }
 
@@ -43,13 +43,13 @@ input, select, textarea { transition: border-color var(--xd-d1) var(--xd-ease), 
 /* 4 y 6. Entradas al hacer scroll: solo lo que esta por debajo de la primera pantalla, con poco recorrido */
 html.xd-js .xd-rv:not(.xd-in) { opacity: 0; transform: translate3d(0, 14px, 0); }
 html.xd-js .xd-rv { transition: opacity .7s var(--xd-ease), transform .7s var(--xd-ease); }
-html.xd-js img.xd-rvimg:not(.xd-in) { opacity: .01; clip-path: inset(0 0 14% 0); transform: scale(1.035); }
-html.xd-js img.xd-rvimg { transition: opacity .8s var(--xd-ease), clip-path 1.1s var(--xd-ease), transform 1.1s var(--xd-ease); }
+html.xd-js img.xd-rvimg:not(.xd-in) { opacity: .01; clip-path: inset(6% 6% 6% 6%); transform: scale(1.07); }
+html.xd-js img.xd-rvimg { transition: opacity .8s var(--xd-ease), clip-path 1.3s var(--xd-ease), transform 1.3s var(--xd-ease); }
 html.xd-js img.xd-rvimg.xd-in { clip-path: inset(0 0 0 0); }
 
 /* 3. Parallax muy discreto en las fotos de cabecera: la foto se mueve unos pocos pixeles dentro de su marco, el texto no */
 html.xd-plx .hero-imagen, html.xd-plx .pn-hero-img { overflow: hidden; }
-html.xd-plx .hero-slide, html.xd-plx .hero-img:not([data-hero-seq]) img, html.xd-plx .hero-imagen img, html.xd-plx .pn-hero-img img { transform: translate3d(0, var(--xd-py, 0px), 0) scale(1.06); will-change: transform; }
+html.xd-plx .hero-slide, html.xd-plx .hero-img:not([data-hero-seq]) img, html.xd-plx .hero-imagen img, html.xd-plx .pn-hero-img img { transform: translate3d(0, var(--xd-py, 0px), 0) scale(1.12); will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
@@ -62,3 +62,17 @@ html.xd-plx .hero-slide, html.xd-plx .hero-img:not([data-hero-seq]) img, html.xd
 /* Enlaces dentro de parrafos en secciones oscuras: color legible (antes usaban el azul por defecto) */
 .pn-dark p a:not([class]),.pn-dark li a:not([class]),.organizo .modo p a:not([class]){color:#e9d3a0;text-decoration:underline;text-underline-offset:3px}
 .pn-dark p a:not([class]):hover,.pn-dark li a:not([class]):hover,.organizo .modo p a:not([class]):hover{color:#fff}
+
+/* fotos editoriales: marco que recorta y foto con profundidad (translate/scale individuales, no chocan con el revelado) */
+html.xd-plx .xd-plxhost, .xd-plxhost { overflow: hidden; }
+img.xd-plxi { translate: 0 var(--xd-pi, 0px); scale: 1.1; will-change: translate; }
+@media (prefers-reduced-motion: reduce) { img.xd-plxi { translate: none; scale: none; } }
+html, body { overflow-x: clip; }
+
+/* Contraste: avisos de axe que ya existian (ytt: linea bajo los botones casi invisible, boton dorado claro; enlaces sin distinguir del texto; pagina actual del menu) */
+.hero-btns .precio-extra { color: #4a443d; }
+.hero-btns .precio-extra a { color: #6b4f24; text-decoration: underline; text-underline-offset: 3px; }
+.hero-btns > .btn[href$="#inscripcion"], .hero-btns > .btn[href$="#inscripcion"]:visited { background: #86663a; border-color: #86663a; color: #fff; }
+.hero-btns > .btn[href$="#inscripcion"]:hover { background: #6d5229; border-color: #6d5229; }
+.form-nota a, .form-nota a:visited, a[href$="politica-privacidad.html"][target="_blank"], a[href$="privacy-policy-en.html"][target="_blank"], a[href$="privacy-en.html"][target="_blank"] { text-decoration: underline; text-underline-offset: 3px; }
+.xd-nav .xd-nav-links .xd-menu > li > a[aria-current="page"] { color: #6b4f24 !important; }
