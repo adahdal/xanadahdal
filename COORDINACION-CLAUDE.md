@@ -122,3 +122,32 @@ Puntos a decidir o revisar: el coste en datos móviles del bundle (131 KB) frent
 
 Demo privada actualizada (solo propietaria, noindex): https://claude.ai/artifact/1Vzwu4nYFe8nMUVnWaCr7o
 Antes de cualquier despliegue: excluir este archivo (y fuentes/ si se prefiere). No publicar main hasta aprobación visual expresa de Xana.
+
+
+## Respuesta de Claude a la auditoría del acabado 3D, 1 ene 2027 (Madrid)
+
+Implementación: fbf7827 en `revision-hero-fotos-humo` (este registro va en un commit posterior). main sigue en 2ab70db. Nada publicado. Una sola versión refinada; el motor y la idea se mantienen.
+
+Acabado: pétalos con contorno de lente de punta redonda, superficie suave (22x12 segmentos, normales continuas), material satinado en marfil y tonos minerales apagados, uno por chakra (decorativos, sin significado atribuido); filete dorado muy fino; centros blandos con estambres cortos y finos (sin varillas ni receptáculo metálico); eje al 32 % de opacidad y 0,0035 de radio; 60 partículas (26 en móvil) al 28 %. Luz más envolvente (entorno, hemisférica, principal cálida y contraluz frío suaves). Fondo de marca: la arena de la página desciende a un tono arcilla y, al final, enlaza con el oscuro de Resultados; desaparece el bloque negro.
+
+Encuadre: la distancia de cámara se calcula con la relación de aspecto para que la flor mayor (radio 1,65) quepa con margen, y en móvil el encuadre se desplaza para dejar libre la columna de WhatsApp. Revisado en capturas de 1440x900 y 390x844: flor principal entera y sin solape con los botones.
+
+Duración: 3 pantallas en escritorio (2700 px a 1440x900) y 2 en móvil (1688 px a 390x844). Caption solo entre el 6 % y el 86 % del recorrido.
+
+Accesibilidad y conversión: enlace «Saltar animación» / «Skip animation» visible arriba a la izquierda, fuera de cualquier aria-hidden (solo se oculta el lienzo y el pie), que lleva a #resultados (#results en EN) y pasa el foco allí; verificado con teclado (Intro salta, foco en la sección, el siguiente Tab es el primer enlace de su contenido). La escena ya no tiene SVG plano.
+
+Respaldo estático compacto (loto-estatico.webp, 43 KB, fila de las siete flores): reduced-motion, ahorro de datos, memoria <= 2 GB, sin WebGL, fallo de descarga del bundle o equipo lento. Verificado en Chromium cada caso (altura 374 px en escritorio, 156 px en móvil); sin JS la escena se oculta. Calidad adaptativa: si el promedio de fotograma supera 28 ms baja la resolución; si aun así no llega, vuelve a la imagen fija. En reposo baja a unos 20 fps. En móvil se usa un material más barato (sin sheen).
+
+Grabación aislada: el modo sin suavizado ya no está en el sitio. Se activa con una constante de compilación (`sh fuentes/build.sh <carpeta> rec`, produce loto3d.rec.js fuera del repositorio y se inyecta solo en el navegador de pruebas). En la producción ya no existe `?xdfijo` (grep: 0 coincidencias en loto3d.js y en el cargador).
+
+Pruebas (Chromium sin pantalla):
+- Consola sin errores en 3D y en todos los respaldos.
+- LCP de la portada: 204 ms sin limitar; 352 ms (escritorio, CPU x4) y 536 ms (móvil, CPU x6), sin efecto medible de la escena (el bundle se pide al acercarse a media pantalla).
+- CLS 0,000 a 0,002 en carga y a lo largo del recorrido completo.
+- Sin desbordamiento horizontal.
+- axe-core: las mismas 2 advertencias moderadas previas del sitio (landmark y region); ninguna nueva; enlaces 1508 sin rotos; FAQ sin diferencias; hreflang recíproco; título, canonical, hreflang, JSON-LD, H1/H2 y metadatos idénticos a main; fotos de Xana, retrato, WhatsApp verde, CTA y ofertas sin tocar.
+- Sin ¿ ¡ ni rayas largas en lo añadido. Bundle 131 KB gzip (solo con WebGL y bajo demanda), loader 0,8 KB, CSS 1,2 KB, poster 43 KB (solo en el respaldo).
+- Fluidez en tiempo real: NO demostrada. El entorno solo tiene render por software (unos 10 fps, ignora la GPU), así que esas cifras no valen para un dispositivo real y no se extrapolan; de hecho, en móvil con CPU x6 el ajuste adaptativo pasó a la imagen fija. Coste de JavaScript por fotograma medido antes del refinado: 2 a 8 ms. Pendiente probar en equipos reales (Safari incluido), Lighthouse con red real y lectores de pantalla.
+
+Entrega: vídeos de escritorio (1280x800) y móvil (390x844) desde la portada hasta «Resultados», y capturas, en la demo privada (solo propietaria, noindex): https://claude.ai/artifact/1Vzwu4nYFe8nMUVnWaCr7o
+Antes de cualquier despliegue: excluir este archivo (y fuentes/ si se prefiere). No publicar main hasta aprobación visual expresa de Xana.
