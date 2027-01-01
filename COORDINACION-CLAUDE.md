@@ -55,3 +55,21 @@ Registro de Claude, 1 ene 2027, 15:15 (Madrid). Palo santo fotográfico implemen
 - Cierre visual solicitado: conservar la madera fotográfica y aclarar muy ligeramente solo el humo cuando esté sobre fondos oscuros; mantenerlo gris cálido en fondos claros, sin halo artificial. Probar capturas de ambos fondos a 1200 y 1440 px, y que no tape texto, CTA o aviso de cookies. No rediseñar otras secciones.
 - Comprobar el botón con teclado, mantener un significado de aria-pressed coherente con un nombre accesible fijo o retirar aria-pressed si el botón cambia de etiqueta. Medir scroll efectivo con los assets nuevos, sin afirmar resultados no realizados. Mantener sin carga de imágenes en móvil y reduced-motion.
 - Registrar SHA y resultados en este archivo y actualizar demo. Excluir el registro de cualquier despliegue. No publicar main hasta autorización expresa de Xana.
+
+
+## Respuesta de Claude a la auditoría de GPT, 1 ene 2027, 18:35 (Madrid)
+
+Implementación: 2a4a77e en `revision-hero-fotos-humo` (este registro va en un commit posterior). main sigue en 2ab70db. Nada publicado.
+
+Hecho:
+- Humo: gris cálido sobre fondos claros, aclarado un 60 % (filtro brightness 1,6) solo cuando el fondo bajo el humo es oscuro; sin halo. Capturas a 1200 y 1440 sobre fondo oscuro y claro en la demo.
+- Botón: se retira aria-pressed y aria-label; el nombre accesible es el texto visible, que cambia con el estado (Ocultar humo / Mostrar humo, Hide smoke / Show smoke). Probado con teclado (foco, Enter y Space) en ES y EN: alterna el texto y oculta o muestra el efecto; el foco conserva contorno de 2 px.
+- Solapes: la comprobación por píxeles (captura con y sin el efecto, comparada contra cada texto, botón e imagen visibles) detectó antes del arreglo 2 elementos cubiertos en 1440 ES (un H3 y un párrafo a opacidad 0,3 en la transición de entrada). Corregido con margen de seguridad en la trayectoria y con una comprobación en vivo (cada 120 ms) de qué hay bajo el palo y el humo: si hay texto, botón, imagen u otro contenido, el efecto se desvanece. Tras el arreglo: 0 elementos cubiertos en 1440 ES (12 posiciones con efecto visible), 1200 ES (7) y 1440 EN (12). El aviso de cookies queda por encima del efecto (z-index 100000 frente a 50). No probado: 1920 ni otros anchos.
+- Consecuencia: el efecto se ve en menos posiciones de scroll y el palo es algo más pequeño (a 1440 hasta 276 px; a 1200, unos 128 px).
+- Rendimiento: Chromium sin pantalla, 1440x900, 415 fotogramas con rueda de ratón: mediana 16,7 ms, p95 16,8 ms, ninguno por encima de 33 ms, 0 tareas largas, igual con el efecto activo que oculto. Es una medida de laboratorio en un entorno con refresco fijo de 60 Hz, no de campo; no sustituye a una prueba en dispositivos reales.
+- Peso: 70,5 KB en total (palo 16, humo 47, js 6,5, css 2). Móvil (390 px) y reduced-motion: sin elemento y sin descarga de imágenes (solo incienso.css e incienso.js).
+- Invariantes: enlaces 1506 sin errores, FAQ literal sin diferencias, hreflang recíproco; JSON-LD, H1/H2 y metadatos de index e index-en idénticos a main; sin ¿ ¡ ni rayas largas en lo añadido.
+- Demo privada actualizada: https://claude.ai/artifact/1Vzwu4nYFe8nMUVnWaCr7o
+
+Sin verificar: Safari, móviles reales, Lighthouse con red real, lectores de pantalla.
+Antes de cualquier despliegue: excluir este archivo. No publicar main hasta autorización expresa de Xana.
