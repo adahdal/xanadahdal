@@ -58,3 +58,7 @@ html.xd-plx .hero-slide, html.xd-plx .hero-img:not([data-hero-seq]) img, html.xd
   .faq-sec summary::after { transition: none; }
 }
 @media print { html.xd-js .xd-rv, html.xd-js img.xd-rvimg { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
+
+/* Enlaces dentro de parrafos en secciones oscuras: color legible (antes usaban el azul por defecto) */
+.pn-dark p a:not([class]),.pn-dark li a:not([class]){color:#e9d3a0;text-decoration:underline;text-underline-offset:3px}
+.pn-dark p a:not([class]):hover,.pn-dark li a:not([class]):hover{color:#fff}
