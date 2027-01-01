@@ -8,10 +8,14 @@
     opacity: 0; pointer-events: none; contain: layout style;
     will-change: transform, opacity;
   }
+  .xd-inc-fade { position: absolute; inset: 0; opacity: 1; transition: opacity .35s linear; }
+  .xd-inc-fade.is-blocked { opacity: 0; }
   .xd-inc img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
   .xd-inc-stick { width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 66%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 66%, transparent 100%); }
   .xd-inc-smoke-wrap { position: absolute; left: -109.3%; top: -81.9%; width: 155%; aspect-ratio: 370 / 555; transform-origin: 52.5% 100%; animation: xd-inc-idle 15s ease-in-out infinite alternate; }
   .xd-inc-smoke { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 98%; will-change: transform; }
+  .xd-inc--dark .xd-inc-smoke { filter: brightness(1.6); }
+  .xd-inc-smoke { transition: filter .3s linear; }
   @keyframes xd-inc-idle { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
   .xd-inc-btn {
     position: fixed; left: 14px; bottom: 14px; z-index: 60;
