@@ -32,7 +32,7 @@
     var on = wide.matches && !hidden;
     if (!wide.matches) { btn.classList.remove('is-on'); } else { btn.classList.add('is-on'); }
     var vw = window.innerWidth, vh = window.innerHeight, y = window.pageYOffset;
-    var H = Math.min(vh * 0.5, 500), W = H * 191 / 371;
+    var H = Math.min(vh * 0.36, 360), W = H * 138 / 237;
     var half = 480, gutter = Math.max(0, (vw - 960) / 2);
     var start = vh * 0.85;
     var phase = Math.PI * (y - start) / (vh * 1.7);
@@ -45,7 +45,7 @@
     var lean = side * (4 + 9 * sin);
     var fr = Math.round(11 * Math.abs(Math.sin(phase * 0.9)));
     stick.style.backgroundPositionY = (fr / 11 * 100).toFixed(2) + '%';
-    var tx = tipX - 0.751 * W, ty = tipY - 0.123 * H;
+    var tx = tipX - 0.645 * W, ty = tipY - 0.194 * H;
     root.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + lean.toFixed(2) + 'deg) scaleX(' + side + ')';
     root.style.opacity = op.toFixed(3);
     smoke.style.transform = 'translate3d(' + (Math.sin(phase * 1.7 + 1) * 9).toFixed(1) + 'px,0,0) scaleY(' + (1 + 0.06 * Math.sin(phase + 0.5)).toFixed(3) + ')';
