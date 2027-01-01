@@ -1,0 +1,40 @@
+/* Escena de scroll: siete lotos concéntricos (4, 6, 10, 12, 16 y 2 pétalos y una corona de pétalos finos) que se abren
+   de dentro hacia fuera. Decorativa (aria-hidden), sin texto, sin dependencias. Los colores son tonos minerales de la
+   paleta del sitio y no se les atribuye ningún significado. */
+.xd-lotus, html body section.xd-lotus { position: relative; height: calc(100vh + 96vh); background: #1e1c18; padding: 0; margin: 0; }
+@supports (height: 100svh) { .xd-lotus { height: calc(100svh + 96svh); } }
+.xd-lotus::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, #f2ebe0 0, rgba(242,235,224,0) 100%); }
+.xd-lotus-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; padding-top: 124px; box-sizing: border-box; }
+@supports (height: 100svh) { .xd-lotus-stage { height: 100svh; } .xd-lotus-cam { width: min(calc(100svh - 150px), 112vmin, 960px); } }
+.xd-lotus-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity;
+  background: radial-gradient(ellipse 46% 40% at 50% 54%, rgba(212,170,114,.16) 0, rgba(184,148,90,.06) 46%, rgba(30,28,24,0) 72%); }
+.xd-lotus-cam { position: relative; width: min(calc(100vh - 150px), 112vmin, 960px); transform-origin: 50% 50%; }
+.xd-lotus-breath { animation: xd-lotus-breath 16s ease-in-out infinite alternate; }
+.xd-lotus-layers { position: relative; width: 100%; aspect-ratio: 1 / 1; --sw: 1.15; }
+.xd-lotus-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(0); }
+.xd-lotus-layer .lp { stroke: #d4aa72; stroke-opacity: .62; stroke-width: var(--sw); stroke-linejoin: round;
+  --p: clamp(0, calc(var(--e, 0) * 1.7 - var(--d) * .7), 1);
+  --q: calc(var(--p) * var(--p) * (3 - 2 * var(--p)));
+  opacity: var(--q);
+  transform: rotate(calc(var(--a) * 1deg + (1 - var(--q)) * var(--s, -16deg))) translate(0, calc(var(--r) * -1px)) scale(calc(.2 + .8 * var(--q)), var(--q)); }
+.xd-lotus-layer .lr { transform: rotate(calc((1 - var(--e, 0)) * var(--k, 0deg))); }
+.xd-lotus-layer .ld { fill: #d4aa72; opacity: calc(var(--e, 0) * .9); }
+.xd-lotus-layer .lc { fill: none; stroke: #d4aa72; stroke-width: .8; stroke-opacity: calc(var(--e, 0) * .34); }
+@keyframes xd-lotus-breath { from { transform: scale(1) rotate(0deg); } to { transform: scale(1.014) rotate(.7deg); } }
+@media (max-width: 700px) {
+  .xd-lotus { height: calc(100vh + 84vh); }
+  @supports (height: 100svh) { .xd-lotus { height: calc(100svh + 84svh); } }
+  .xd-lotus-layers { --sw: 2.2; }
+  .xd-lotus-stage { padding-top: 84px; }
+  .xd-lotus-cam { width: min(118vmin, 520px); }
+}
+/* Sin movimiento: composición final estática, sin sticky ni animación. */
+@media (prefers-reduced-motion: reduce) {
+  html body section.xd-lotus { height: auto; padding: 72px 0 40px; }
+  .xd-lotus-stage { height: auto; }
+  .xd-lotus-stage { position: relative; padding-top: 0; }
+  .xd-lotus-glow { opacity: 1; }
+  .xd-lotus-breath { animation: none; }
+}
+@media print { .xd-lotus { display: none; } }
