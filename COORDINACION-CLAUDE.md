@@ -73,3 +73,25 @@ Hecho:
 
 Sin verificar: Safari, móviles reales, Lighthouse con red real, lectores de pantalla.
 Antes de cualquier despliegue: excluir este archivo. No publicar main hasta autorización expresa de Xana.
+
+
+## Cambio de dirección creativa: palo santo retirado, escena de lotos, 1 ene 2027 (Madrid)
+
+Implementación: 19611f5 en `revision-hero-fotos-humo` (este registro va en un commit posterior). main sigue en 2ab70db. Nada publicado. Branch no fusionada.
+
+Retirado por completo (decisión de Xana): incienso.css, incienso.js, las dos imágenes del palo y del humo, el botón y todas las referencias en ambas portadas. Verificado con grep: sin restos fuera de este registro histórico.
+
+Escena nueva (decorativa, aria-hidden): siete anillos concéntricos de pétalos que se abren de dentro hacia fuera con el scroll, sobre fondo oscuro cálido que entra con degradado desde la arena de la página. Anillos de 4, 6, 10, 12, 16 y 2 pétalos y una corona de 2 filas de 48 pétalos finos. Trazo dorado fino, rellenos en tonos minerales apagados (bronce, arcilla, ocre, salvia, pizarra, malva grisáceo), sin neón. Movimiento orgánico: cada pétalo se abre con retraso propio y giro leve, cada anillo rota en sentido distinto y hay una respiración lenta. Sin dependencias externas: loto-chakras.css (3,2 KB, 1,3 KB gzip) y loto-chakras.js (5,1 KB, 2,2 KB gzip), un solo SVG generado por JS, sin imágenes.
+
+Iconografía verificada: el número de pétalos tradicional por chakra (4, 6, 10, 12, 16, 2; el séptimo, de mil pétalos según las fuentes, se resuelve como corona de pétalos finos, no literal). Fuentes consultadas: aurawellnesscenter (Dr. Rita Khanna), exoticindiaart sobre el simbolismo del loto en las Yoga Upanishads, beyogi.com y hinduismtoday. Las fuentes discrepan en colores (y alguna da 96 pétalos para Ajna y variantes de 960 a 1008 para el séptimo), por eso no se atribuye ningún significado ni correspondencia de color: los tonos son decorativos. Wikipedia indica que las tradiciones varían entre 4 y 7 chakras.
+
+Accesibilidad: sin elementos enfocables dentro de la escena, aria-hidden, no captura foco ni altera la navegación. Sin JS la escena se oculta (noscript). Con prefers-reduced-motion se muestra la composición final estática, sin sticky ni animación. Oculta al imprimir. axe-core (wcag2a, 2aa, 21aa y buenas prácticas) en ES escritorio y EN móvil: 2 avisos moderados (landmark-one-main y region), ya presentes en el sitio y ajenos a la escena; cero violaciones atribuibles a ella.
+
+Rendimiento (Chromium sin pantalla, 164 fotogramas con rueda): escritorio 1440x900 con CPU x4 y móvil 390x844 dpr2 con CPU x6, mediana 16,7 ms, p95 16,8 ms, ningún fotograma por encima de 33 ms, igual que en una zona sin la escena. Hay tareas largas puntuales (máx. 71 ms en escritorio x4, 106 ms en móvil x6) que no se traducen en fotogramas perdidos. CLS 0,002 escritorio y 0,025 móvil, el mismo valor que fuera de la escena (no lo causa). Cada anillo va en su propia capa para que el navegador solo recomponga.
+
+Invariantes: enlaces 1506 sin errores, FAQ literal sin diferencias, hreflang recíproco; título, canonical, hreflang, 5 JSON-LD, 13 H1/H2 y metadatos de index e index-en idénticos a main; el diff de las portadas contra el commit anterior es solo el cambio de enlaces CSS/JS y el bloque de la escena. Sin ¿ ¡ ni rayas largas en lo añadido. Fotos reales, rostro y retrato inicial, WhatsApp verde, CTA y ofertas sin tocar.
+
+Alternativa considerada: un hilo dorado que se dibuja por el margen de la página y el mandala como fondo fijo detrás del contenido. No se construyeron: el hilo compite con el contenido en móvil y el fondo fijo resta lectura; no se consideran claramente más premium que el mandala a pantalla completa.
+
+Sin verificar: Safari, móviles reales, Lighthouse con red real, lectores de pantalla.
+Antes de cualquier despliegue: excluir este archivo. No publicar main hasta aprobación visual expresa de Xana.
