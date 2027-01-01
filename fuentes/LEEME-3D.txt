@@ -1,0 +1,5 @@
+Escena 3D de lotos (loto3d.js).
+- Codigo propio: fuentes/loto3d.src.js (geometria de petales, luz y camara propias).
+- Libreria: three@0.170.0 (licencia MIT, aviso incluido al final de loto3d.js). Sin GSAP: el scroll se lee con getBoundingClientRect.
+- Compilar: en una carpeta temporal `npm i three@0.170.0 esbuild` y ejecutar fuentes/build.sh <esa carpeta>.
+- Sin texturas ni modelos externos: todo se genera en codigo. Sin Blender: el render es en tiempo real.

@@ -58,6 +58,7 @@
   var ticking = false, last = [], lastP = -1;
   function update() {
     ticking = false;
+    if (sec.classList.contains('xd3')) return; /* la escena 3D toma el control */
     var r = sec.getBoundingClientRect(), vh = window.innerHeight, span = r.height - vh;
     var p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 1;
     if (r.bottom < -50 || r.top > vh + 50) return;
