@@ -173,3 +173,10 @@ Pruebas (Chromium sin pantalla, render por software):
 No comprobado: fluidez en GPU real (el render por software da unos 10 fps), navegador real con GPU, Safari, moviles reales, Lighthouse con red real, lectores de pantalla, y si el visor privado permite WebGL.
 
 Entrega: videos de escritorio (1280x800) y movil (390x844) de la portada a Resultados y demo privada actualizada. Antes de cualquier despliegue: excluir este archivo. No publicar main hasta aprobacion visual expresa de Xana.
+
+
+## Despliegue, 1 ene 2027 (Madrid)
+
+Autorizado por Xana. main = 63b2d29 (avance rapido desde 2ab70db, sin force push), que contiene ea1c937 mas la retirada de este archivo. Punto de restauracion: rama restore-main-pre-3d = 2ab70db (la etiqueta no se pudo subir por el proxy). Workflow de Pages en verde.
+Produccion comprobada desde un navegador real (Chromium de la app, GPU Intel HD 620): canonical, hreflang, JSON-LD con FAQ de 4 preguntas, WhatsApp, sin noindex salvo 404 y gracias; sitemap con 23 URL todas 200; robots correcto; COORDINACION-CLAUDE.md da 404; escena 3D activa en ES (1024x768) y EN movil (375x812), siete flores completas y sin desbordamiento.
+No comprobado: WebKit/Safari (no disponible: descarga bloqueada), movil fisico, fluidez medida (el panel estaba oculto y el navegador limita los fotogramas). fuentes/ se sirve publicamente (codigo de la escena, sin secretos).
