@@ -762,7 +762,7 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   </script>
 <link rel="stylesheet" href="a11y-colors.css?v=1" />
 <link rel="stylesheet" href="diseno-editorial.css?v=7" />
-<link rel="stylesheet" href="loto-escena.css?v=4">
+<link rel="stylesheet" href="loto-escena.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -869,17 +869,11 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- TRAYECTORIA -->
 <section class="trust" aria-label="Trayectoria y valoraciones"><ul><li><strong>Enseñando desde 2011</strong><span>Más de una década en Barcelona</span></li><li><strong>Acreditada por la Generalitat de Catalunya</strong><span>Inscrita en ROPEC desde 2015</span></li><li><strong>Senior Experienced Yoga Teacher</strong><span>Yoga Alliance International</span></li><li><strong>5.0 en Google</strong><span>35 reseñas de alumnos</span></li></ul></section>
 
-<!-- CAMINOS -->
-<section class="paths" id="caminos" aria-labelledby="paths-h">
-  <div class="inner">
-    <h2 class="s-title" id="paths-h">Elige tu <em>camino</em></h2>
-    <p class="paths-sub">Cada servicio tiene su página, con lo que necesitas saber para decidir.</p>
-    <ol class="paths-list"><li><div><h3>Clases en grupo</h3><p>Hatha, Vinyasa, Ashtanga y Dharma Yoga. Consulta horarios, modalidad y tarifas.</p></div><a href="clases.html">Ver clases</a></li><li><div><h3>Clases particulares</h3><p>Presenciales en Barcelona, en tu casa o en un estudio, y online por videollamada. Adaptadas a tu cuerpo y a tu momento.</p></div><a href="clases-particulares-yoga-barcelona.html">Ver clases particulares</a></li><li><div><h3>Yoga prenatal, posparto y mamás y bebés</h3><p>Yoga en Barcelona para acompañar cada etapa, del embarazo a los primeros meses con tu bebé. Consulta horarios y modalidad.</p></div><a href="yoga-prenatal-barcelona.html">Ver yoga prenatal</a></li><li><div><h3>Yoga para empresas</h3><p>Sesiones puntuales y clases semanales para equipos, en la oficina o en línea.</p></div><a href="corporativo.html">Ver yoga para empresas</a></li><li><div><h3>Formaciones</h3><p>Formación de profesores de yoga de 200 horas y formación de yoga prenatal y posparto de 72 horas.</p></div><a href="ytt.html">Ver formaciones</a></li></ol>
-  </div>
-</section>
-
-<!-- ESCENA DE SCROLL: flores de loto en 3D (decorativa; el enlace salta al contenido) -->
-<section class="xd-lotus"><div class="xd-lotus-stage"><a class="xd-lotus-skip" href="#resultados">Saltar animación</a></div></section>
+<!-- CAMINOS Y ESCENA DE LOTOS: una sola experiencia. Los siete enlaces son HTML real; con 3D cada flor revela el suyo y sin 3D es una lista normal. -->
+<div class="xd-camino" id="caminos">
+  <div class="xd-camino-head"><h2 class="s-title" id="paths-h">Elige tu <em>camino</em></h2><p class="paths-sub">Cada servicio tiene su página, con lo que necesitas saber para decidir.</p></div>
+  <section class="xd-lotus" aria-labelledby="paths-h" data-xd-of="de" data-xd-prev="Anterior" data-xd-next="Siguiente" data-xd-ctl="Recorrido por los servicios"><div class="xd-lotus-stage"><a class="xd-lotus-skip" href="#resultados">Saltar esta secuencia</a><ol class="paths-list xd-paths-list"><li class="xd-path"><div class="xd-path-t"><h3>Clases de yoga</h3><p>Hatha, Vinyasa, Ashtanga y Dharma Yoga. Horarios, modalidad y tarifas.</p></div><span class="xd-path-links"><a href="clases.html">Ver clases</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Clases particulares</h3><p>En Barcelona, en tu casa o en un estudio, y online por videollamada.</p></div><span class="xd-path-links"><a href="clases-particulares-yoga-barcelona.html">Ver clases particulares</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Yoga prenatal, posparto y mamás y bebés</h3><p>Para acompañar cada etapa, del embarazo a los primeros meses con tu bebé.</p></div><span class="xd-path-links"><a href="yoga-prenatal-barcelona.html">Ver yoga prenatal</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Formaciones profesionales</h3><p>Formación de profesores de 200 horas y formación prenatal de 72 horas. La de 390 horas está en preparación.</p></div><span class="xd-path-links"><a href="ytt.html">Formación de 200 horas</a><a href="prenatal.html">Formación prenatal de 72 horas</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Yoga online y programas grabados</h3><p>Clases online disponibles. Los programas grabados están en preparación.</p></div><span class="xd-path-links"><a href="yoga-online.html">Ver yoga online</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Yoga para empresas</h3><p>Sesiones puntuales y clases semanales para equipos, en la oficina o en línea.</p></div><span class="xd-path-links"><a href="corporativo.html">Ver yoga para empresas</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Retiros y eventos</h3><p>Retiros propios y como profesora invitada, y colaboraciones en eventos y festivales.</p></div><span class="xd-path-links"><a href="retiros.html">Ver retiros</a><a href="eventos.html">Ver eventos</a></span></li></ol></div></section>
+</div>
 
 <!-- RESULTADOS -->
 <section style="background:var(--dark);padding:96px 48px;" id="resultados">
@@ -1332,6 +1326,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 </script>
 <script src="nav.js?v=2" defer></script>
 <script src="motion.js?v=1" defer></script>
-<script src="loto3d-loader.js?v=11" defer></script>
+<script src="loto3d-loader.js?v=13" defer></script>
 </body>
 </html>

@@ -15,6 +15,46 @@
   }
   if (skip) skip.addEventListener('click', function () { setTimeout(focusTarget, 0); });
 
+
+  /* Siete destinos: cada flor (mismo calculo de avance que la escena) muestra junto a ella su titulo y sus enlaces HTML. */
+  function initPaths() {
+    var items = [].slice.call(s.querySelectorAll('.xd-path')), stage = s.querySelector('.xd-lotus-stage');
+    if (items.length !== 7 || !stage) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, idx = -2, pos = 'start', queued = false;
+    function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+    function span() { return Math.max(1, s.offsetHeight - innerHeight); }
+    function prog() { return Math.min(clamp(-s.getBoundingClientRect().top / span(), 0, 1) / .82, 1); }
+    function yFor(i) { return s.getBoundingClientRect().top + scrollY + ((i + 1) / 8) * .82 * span(); }
+    function go(i) { window.scrollTo({ top: Math.round(yFor(i)), behavior: reduce ? 'auto' : 'smooth' }); }
+    var ctl = document.createElement('div'); ctl.className = 'xd-lotus-steps'; ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', s.getAttribute('data-xd-ctl') || '');
+    var bp = document.createElement('button'), bn = document.createElement('button'), ct = document.createElement('span');
+    bp.type = bn.type = 'button'; bp.textContent = s.getAttribute('data-xd-prev') || '<'; bn.textContent = s.getAttribute('data-xd-next') || '>';
+    ctl.appendChild(bp); ctl.appendChild(ct); ctl.appendChild(bn); stage.appendChild(ctl);
+    var ofw = s.getAttribute('data-xd-of') || '/';
+    function update() {
+      queued = false;
+      if (!s.classList.contains('xd3')) return;
+      var p = prog(), i = (p < .035 || p > .935) ? -1 : clamp(Math.round(p * 8 - 1), 0, 6);
+      pos = i >= 0 ? 'mid' : (p > .935 ? 'end' : 'start');
+      if (i === idx) return; idx = i;
+      items.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
+      ct.textContent = i >= 0 ? (i + 1) + ' ' + ofw + ' 7' : '';
+      bp.disabled = pos === 'start';
+    }
+    function req() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req, { passive: true });
+    bp.addEventListener('click', function () { go(pos === 'end' ? 6 : Math.max(0, idx - 1)); });
+    bn.addEventListener('click', function () {
+      if (pos === 'end' || idx === 6) { var d = skip && document.querySelector(skip.getAttribute('href')); if (d) { d.scrollIntoView(); setTimeout(focusTarget, 0); } return; }
+      go(pos === 'start' ? 0 : idx + 1);
+    });
+    /* un enlace que recibe el foco por teclado lleva el scroll hasta su flor para que se vea */
+    items.forEach(function (li, k) {
+      li.addEventListener('focusin', function () { if (s.classList.contains('xd3') && k !== idx) { jump(Math.round(yFor(k))); update(); } });
+    });
+    update();
+  }
+
   var handle = null, failed = false;
   function jump(y) { /* salto instantaneo aunque la pagina tenga scroll-behavior: smooth */
     var h = document.documentElement, prev = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, y); h.style.scrollBehavior = prev;
@@ -43,6 +83,7 @@
   }
   if (!ok) { failed = true; s.classList.add('xd-static'); return; }
   s.classList.add('xd3');
+  initPaths();
   var done = false;
   function load() {
     if (done) return; done = true;

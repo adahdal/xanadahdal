@@ -761,7 +761,7 @@ a[href*="wa.me"][style*="border-radius:50%"] {
   </script>
 <link rel="stylesheet" href="a11y-colors.css?v=1" />
 <link rel="stylesheet" href="diseno-editorial.css?v=7" />
-<link rel="stylesheet" href="loto-escena.css?v=4">
+<link rel="stylesheet" href="loto-escena.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -868,17 +868,11 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 <!-- TRAYECTORIA -->
 <section class="trust" aria-label="Experience and reviews"><ul><li><strong>Teaching since 2011</strong><span>Over a decade in Barcelona</span></li><li><strong>Accredited by the Generalitat de Catalunya</strong><span>Registered in ROPEC since 2015</span></li><li><strong>Senior Experienced Yoga Teacher</strong><span>Yoga Alliance International</span></li><li><strong>5.0 on Google</strong><span>35 student reviews</span></li></ul></section>
 
-<!-- CAMINOS -->
-<section class="paths" id="caminos" aria-labelledby="paths-h">
-  <div class="inner">
-    <h2 class="s-title" id="paths-h">Find your <em>path</em></h2>
-    <p class="paths-sub">Each service has its own page, with what you need to know before you decide.</p>
-    <ol class="paths-list"><li><div><h3>Group classes</h3><p>Hatha, Vinyasa, Ashtanga and Dharma Yoga. Ask about times, format and rates.</p></div><a href="classes-en.html">See classes</a></li><li><div><h3>Private classes</h3><p>In person in Barcelona, at your home or in a studio, and online by video call. Adapted to your body and your moment.</p></div><a href="private-yoga-classes-barcelona.html">See private classes</a></li><li><div><h3>Prenatal, postpartum and mums and babies yoga</h3><p>Yoga in Barcelona to support each stage, from pregnancy to the first months with your baby. Ask about times and format.</p></div><a href="prenatal-yoga-barcelona.html">See prenatal yoga</a></li><li><div><h3>Corporate yoga</h3><p>One-off sessions and weekly classes for teams, at the office or online.</p></div><a href="corporate-en.html">See corporate yoga</a></li><li><div><h3>Trainings</h3><p>200-hour yoga teacher training and a 72-hour prenatal and postpartum yoga training.</p></div><a href="ytt-en.html">See trainings</a></li></ol>
-  </div>
-</section>
-
-<!-- ESCENA DE SCROLL: flores de loto en 3D (decorativa; el enlace salta al contenido) -->
-<section class="xd-lotus"><div class="xd-lotus-stage"><a class="xd-lotus-skip" href="#results">Skip animation</a></div></section>
+<!-- CAMINOS Y ESCENA DE LOTOS: una sola experiencia. Los siete enlaces son HTML real; con 3D cada flor revela el suyo y sin 3D es una lista normal. -->
+<div class="xd-camino" id="caminos">
+  <div class="xd-camino-head"><h2 class="s-title" id="paths-h">Find your <em>path</em></h2><p class="paths-sub">Every service has its own page, with what you need to know to decide.</p></div>
+  <section class="xd-lotus" aria-labelledby="paths-h" data-xd-of="of" data-xd-prev="Previous" data-xd-next="Next" data-xd-ctl="Tour of the services"><div class="xd-lotus-stage"><a class="xd-lotus-skip" href="#results">Skip this sequence</a><ol class="paths-list xd-paths-list"><li class="xd-path"><div class="xd-path-t"><h3>Yoga classes</h3><p>Hatha, Vinyasa, Ashtanga and Dharma Yoga. Times, format and rates.</p></div><span class="xd-path-links"><a href="classes-en.html">See classes</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Private classes</h3><p>In Barcelona, at your home or in a studio, and online by video call.</p></div><span class="xd-path-links"><a href="private-yoga-classes-barcelona.html">See private classes</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Prenatal, postpartum and mums and babies yoga</h3><p>To support each stage, from pregnancy to the first months with your baby.</p></div><span class="xd-path-links"><a href="prenatal-yoga-barcelona.html">See prenatal yoga</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Professional trainings</h3><p>200-hour yoga teacher training and a 72-hour prenatal training. The 390-hour one is in preparation.</p></div><span class="xd-path-links"><a href="ytt-en.html">200-hour training</a><a href="prenatal-en.html">72-hour prenatal training</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Online yoga and recorded programmes</h3><p>Online classes are available. Recorded programmes are in preparation.</p></div><span class="xd-path-links"><a href="online-yoga.html">See online yoga</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Corporate yoga</h3><p>One-off sessions and weekly classes for teams, at the office or online.</p></div><span class="xd-path-links"><a href="corporate-en.html">See corporate yoga</a></span></li><li class="xd-path"><div class="xd-path-t"><h3>Retreats and events</h3><p>Her own retreats and as a guest teacher, and collaborations at events and festivals.</p></div><span class="xd-path-links"><a href="retreats-en.html">See retreats</a><a href="events-en.html">See events</a></span></li></ol></div></section>
+</div>
 
 <!-- RESULTADOS -->
 <section style="background:var(--dark);padding:96px 48px;" id="results">
@@ -1329,6 +1323,6 @@ a[href*="wa.me"][style*="border-radius:50%"] {
 </script>
 <script src="nav.js?v=2" defer></script>
 <script src="motion.js?v=1" defer></script>
-<script src="loto3d-loader.js?v=11" defer></script>
+<script src="loto3d-loader.js?v=13" defer></script>
 </body>
 </html>
