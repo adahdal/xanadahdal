@@ -238,3 +238,17 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - GA4: dimensiones personalizadas de evento segment y source_page; marcar generate_lead como evento clave (si no esta).
 - Tras publicar: enviar yoga-online.html y online-yoga.html a GSC y Bing (no se han enviado).
 - Antes de desplegar: excluir COORDINACION-CLAUDE.md y COORDINACION-ARQUITECTURA-COMERCIAL.md. No se activan cobros ni se crean cuentas de pago.
+
+## Ronda 2027-01-02 (portada: caminos y lotos en una experiencia; sistema de movimiento)
+### Siete flores con destinos (commit 9377f7a)
+- "Elige tu camino" y la escena de lotos son ahora un solo bloque (div.xd-camino > cabecera + section.xd-lotus). La lista de siete destinos es HTML real (ol.xd-paths-list) dentro del escenario; con 3D cada flor (mismo calculo de avance que la escena) revela junto a ella titulo, frase y enlaces; sin 3D (reduced-motion, ahorro de datos, sin WebGL, sin JS, fallo a mitad) es una lista editorial normal con la imagen fija. loto3d.js, fuentes/ y loto-estatico.webp no se han tocado. Se oculta el rotulo con nombres de las flores para no atribuir correspondencias a los servicios.
+- Destinos ES/EN: clases; clases particulares; prenatal/posparto/mamas y bebes; formaciones profesionales (ytt + prenatal 72 h; la de 390 h se cita como en preparacion, sin enlace propio); yoga online y programas grabados (hub); yoga para empresas; retiros y eventos (dos enlaces).
+- Scroll: desktop 100vh+300vh, movil 100vh+260vh (antes 200 y 100), sin bloquear el scroll. Botones Anterior/Siguiente con teclado; un enlace que recibe foco lleva el scroll a su flor. Enlace "Saltar esta secuencia" conservado.
+### Motion (xd-motion.css/js, todas las paginas con nav.css; no en 404, gracias, stubs ni ioga-empreses)
+- Tokens: --xd-d1/.16s, --xd-d2/.42s, --xd-d3/.9s, --xd-ease. Solo transform, opacity, clip-path y color.
+- Transiciones entre paginas: @view-transition navigation:auto (mejora progresiva, fundido de 140-220 ms, nav y botones flotantes con nombre propio); sin SPA, sin JS.
+- Parallax: unos pocos px en fotos de cabecera (.hero-slide, .hero-img, .hero-imagen, .pn-hero-img); no mueve textos. No con ahorro de datos ni reduced-motion.
+- Revelado: solo titulares e imagenes por debajo de la primera pantalla, clase anadida por JS (sin JS o con reduced-motion todo visible); imagenes con recorte suave.
+- Puntero fino: reaccion minima en fotos reveladas; enlaces con subrayado que se desplaza; botones con elevacion de 1 px y pulsacion. FAQ: el + gira y la respuesta entra con fundido.
+- Video propio: no hay videos en el sitio (solo fotos); no se ha anadido ninguno.
+- Pendiente conocido (ya existia en a8b4842): axe serio en ytt (color-contrast x3, link-in-text-block), prenatal (link-in-text-block), corporativo/retiros/eventos (color-contrast x1).
