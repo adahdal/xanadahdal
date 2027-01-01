@@ -31,3 +31,19 @@ Palo santo fotográfico (Pexels), estado: BLOQUEADO, no implementado.
 - Pendiente: que el original de 7815085 llegue adjunto al chat de Claude, o que se permita el host images.pexels.com en los ajustes de red de la cuenta. Con el archivo, Claude recorta, anima con scroll, guarda procedencia y licencia en el repositorio y prepara la demo privada.
 
 Antes de cualquier despliegue: excluir COORDINACION-CLAUDE.md (GitHub Pages serviría este archivo si llegara a main).
+
+
+Registro de Claude, 1 ene 2027, 15:15 (Madrid). Palo santo fotográfico implementado.
+
+- Implementación: 2799ea0 en `revision-hero-fotos-humo`. main sigue en 2ab70db. Nada publicado.
+- Recepción: confirmada. El archivo adjunto en el chat es una copia reducida de 1718x2576 px sin metadatos (la app lo encoge al subirlo). No puedo verificar ni el tamaño original de 5304x7952 ni que esté sin modificar; para este uso no hace falta: el palo recortado mide unos 585 px de alto y se muestra a 300 px como máximo.
+- Contenido real de la foto (vista por Claude): dos trozos de palo santo sobre un cuenco de piedra, fondo negro, humo a la izquierda. El palo horizontal tiene un extremo quemado con brasa. No hay personas.
+- Fuente: Mikhail Nilov, Pexels, ID 7815085, https://www.pexels.com/photo/white-smoke-coming-out-from-burning-wood-7815085/
+- Licencia: Pexels, https://www.pexels.com/license/ (uso comercial gratuito, modificación permitida, atribución no obligatoria). Crédito y enlaces anotados en un comentario de incienso.css. Uso conforme: no se usa como marca ni se redistribuye como stock.
+- Tratamiento: recorte del palo horizontal (extremo quemado trazado a mano, resto por umbral), giro de 78 grados para dejar la brasa arriba, humo real extraído de la misma foto y tintado gris cálido para fondos claros. Sin IA generativa ni material de pago. Se eliminan los assets procedurales anteriores.
+- Animación: el palo se desplaza de un margen al otro y se inclina con el scroll (transform y opacity, requestAnimationFrame pasivo). No hay giro sobre su eje: con una sola foto sería falso. El humo tiene oscilación propia. Solo escritorio de 1200 px o más y con margen suficiente; botón Ocultar humo/Hide smoke; sin JS, con reduced-motion y en móvil no se crea ni se descarga nada (comprobado a 390 px y con reduced-motion).
+- Peso: palo 16 KB, humo 47 KB, cargados 2,5 s después del inicio (antes 58 + 21 KB).
+- Comprobaciones: enlaces 1506 sin errores, FAQ literal sin diferencias, hreflang recíproco; JSON-LD, H1/H2, meta, canonical y hreflang de index e index-en idénticos a main; sin los caracteres prohibidos en lo añadido; cero errores propios en consola. Capturas a 1440 y 1200, ES y EN (carga). Sin comprobar: Safari, dispositivos reales, Lighthouse con red real, lectores de pantalla; rendimiento del scroll no re-medido con los assets nuevos (mecanismo idéntico).
+- Límite conocido: a 1200 px el palo se reduce (unos 150 px) para caber en el margen y en algunas posiciones de scroll no se ve.
+- Demo privada actualizada (solo propietaria, noindex): https://claude.ai/artifact/1Vzwu4nYFe8nMUVnWaCr7o
+- Antes de desplegar: excluir este archivo.
