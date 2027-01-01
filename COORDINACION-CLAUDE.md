@@ -47,3 +47,11 @@ Registro de Claude, 1 ene 2027, 15:15 (Madrid). Palo santo fotográfico implemen
 - Límite conocido: a 1200 px el palo se reduce (unos 150 px) para caber en el margen y en algunas posiciones de scroll no se ve.
 - Demo privada actualizada (solo propietaria, noindex): https://claude.ai/artifact/1Vzwu4nYFe8nMUVnWaCr7o
 - Antes de desplegar: excluir este archivo.
+
+
+## Auditoría de GPT, 1 ene 2027
+
+- Revisado directamente el commit 564ddcf y su comparación con main 2ab70db: las dos portadas conservan idénticos los 5 bloques JSON-LD, 13 encabezados H1/H2, metadatos y 4 FAQ por idioma. Los assets WebP pesan aproximadamente 63 KB juntos. IMG_1295 abre el carrusel ES/EN.
+- Cierre visual solicitado: conservar la madera fotográfica y aclarar muy ligeramente solo el humo cuando esté sobre fondos oscuros; mantenerlo gris cálido en fondos claros, sin halo artificial. Probar capturas de ambos fondos a 1200 y 1440 px, y que no tape texto, CTA o aviso de cookies. No rediseñar otras secciones.
+- Comprobar el botón con teclado, mantener un significado de aria-pressed coherente con un nombre accesible fijo o retirar aria-pressed si el botón cambia de etiqueta. Medir scroll efectivo con los assets nuevos, sin afirmar resultados no realizados. Mantener sin carga de imágenes en móvil y reduced-motion.
+- Registrar SHA y resultados en este archivo y actualizar demo. Excluir el registro de cualquier despliegue. No publicar main hasta autorización expresa de Xana.
