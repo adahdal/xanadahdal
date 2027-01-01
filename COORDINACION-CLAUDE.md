@@ -151,3 +151,25 @@ Pruebas (Chromium sin pantalla):
 
 Entrega: vídeos de escritorio (1280x800) y móvil (390x844) desde la portada hasta «Resultados», y capturas, en la demo privada (solo propietaria, noindex): https://claude.ai/artifact/1Vzwu4nYFe8nMUVnWaCr7o
 Antes de cualquier despliegue: excluir este archivo (y fuentes/ si se prefiere). No publicar main hasta aprobación visual expresa de Xana.
+
+
+## Respuesta de Claude a la auditoria de fbf7827, 1 ene 2027 (Madrid)
+
+Codigo: ea1c937 en `revision-hero-fotos-humo` (este registro va en un commit posterior). main sigue en 2ab70db. Nada publicado. Sin cambios de contenido, SEO, fotos ni WhatsApp.
+
+Ajustes:
+- Enlace Saltar animacion: su top sigue la altura real de la barra fija (variable --xd-nav-h medida en el navegador, con resize y ResizeObserver) mas 14 px. Medido a 10 %, 50 % y 90 % del recorrido en 1920x1080, 1440x900, 1280x800 (cabecera de 156 px), 1024x768, 820x1180, 768x1024, 430x932, 390x844, 360x640 y 320x568: separacion de 14 a 15 px, dentro del viewport.
+- Contraste: tonos minerales algo mas profundos, luz principal y de borde mas fuertes, bases de petalo mas oscuras, sombra suave bajo cada flor, fondo de escena mas claro en el centro y mas oscuro en el borde. Sin metalico ni negro. Comprobado en fotogramas de Muladhara, Svadhisthana y Manipura.
+- Plano final: el oscuro inferior baja a 18vh (16vh en movil) y el recorrido reserva el 18 % final con las siete flores completas antes de fundir.
+- Respaldo dinamico a mitad de recorrido (perdida real de contexto WebGL forzada): el contenido posterior conserva su posicion (salto de 1 px), el foco pasa al destino si estaba en la escena, un solo retiro del canvas, sin avisos ni errores. Probado en escritorio a mitad de escena, con foco en el enlace, ya pasada la escena y en movil.
+- Teardown idempotente: materiales, texturas, PMREM, entorno, instancias, renderer y listeners se liberan una sola vez; forceContextLoss solo si el contexto no estaba ya perdido; fail() protegido con bandera.
+- Poster de respaldo regenerado (41 KB), fila de las siete flores.
+
+Pruebas (Chromium sin pantalla, render por software):
+- Consola sin errores en 3D y en todos los respaldos. LCP 156 ms sin limitar, 384 ms (escritorio, CPU x4), 496 ms (movil, CPU x6). CLS 0,000 a 0,002.
+- Salto por teclado: foco en Resultados y siguiente Tab en el primer CTA. Enlace fuera de aria-hidden.
+- axe: las mismas 2 advertencias moderadas previas; enlaces 1508 sin rotos; FAQ, hreflang, title, canonical, JSON-LD, H1/H2 y meta identicos a main; sin los caracteres prohibidos; sin `xdfijo` en produccion. Bundle 131 KB gzip, loader 1,4 KB, CSS 1,3 KB.
+
+No comprobado: fluidez en GPU real (el render por software da unos 10 fps), navegador real con GPU, Safari, moviles reales, Lighthouse con red real, lectores de pantalla, y si el visor privado permite WebGL.
+
+Entrega: videos de escritorio (1280x800) y movil (390x844) de la portada a Resultados y demo privada actualizada. Antes de cualquier despliegue: excluir este archivo. No publicar main hasta aprobacion visual expresa de Xana.
