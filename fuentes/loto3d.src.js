@@ -2,28 +2,28 @@
    Compilar: ver fuentes/LEEME-3D.txt */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, ACESFilmicToneMapping, SRGBColorSpace, PMREMGenerator,
-  BufferGeometry, Float32BufferAttribute, InstancedMesh, MeshPhysicalMaterial, MeshStandardMaterial, DoubleSide,
-  DirectionalLight, PointLight, Vector3, Quaternion, Matrix4, Object3D, CatmullRomCurve3, CylinderGeometry, SphereGeometry,
+  BufferGeometry, Float32BufferAttribute, InstancedMesh, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DoubleSide,
+  DirectionalLight, PointLight, HemisphereLight, Vector3, Quaternion, Matrix4, Object3D, CatmullRomCurve3, CylinderGeometry, SphereGeometry,
   Mesh, Sprite, SpriteMaterial, CanvasTexture, AdditiveBlending, Points, PointsMaterial, Group, MathUtils
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-var TAU = Math.PI * 2, FIX = location.search.indexOf('xdfijo') > -1; /* solo para grabar video */
+var TAU = Math.PI * 2, FIX = typeof __XD_REC__ !== 'undefined' && __XD_REC__; /* solo en la compilacion de grabacion, fuera del sitio */
 function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
 function ss(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
 /* superficie del petal: u a lo largo (0 base, 1 punta), v a lo ancho (-1..1) */
 function surf(u, v, L, W, bend, cup) {
-  var w = W * Math.pow(Math.sin(Math.PI * Math.pow(u, .8)), .85);
+  var w = W * Math.pow(Math.sin(Math.PI * Math.pow(u, .85)), .55) * (.4 + .6 * ss(0, .32, u)); /* contorno de lente con punta redondeada */
   var x = v * w;
-  return [x, u * L, -bend * L * u * u + cup * x * x / W];
+  return [x, u * L, -bend * L * Math.pow(u, 1.7) + .07 * L * Math.pow(u, 5) + cup * x * x / W];
 }
 function petalGeo(L, W, bend, cup) {
-  var U = 12, V = 6, pos = [], col = [], idx = [];
+  var U = 22, V = 12, pos = [], col = [], idx = [];
   for (var i = 0; i <= U; i++) for (var j = 0; j <= V; j++) {
     var u = i / U, v = j / V * 2 - 1, p = surf(u, v, L, W, bend, cup);
     pos.push(p[0], p[1], p[2]);
-    var k = (.5 + .5 * ss(0, .55, u)) * (1 - .14 * v * v);
+    var k = (.66 + .34 * ss(0, .5, u)) * (1 - .1 * v * v);
     col.push(k, k, k);
   }
   for (i = 0; i < U; i++) for (j = 0; j < V; j++) {
@@ -38,11 +38,11 @@ function petalGeo(L, W, bend, cup) {
 }
 /* filete metalico fino siguiendo el contorno del petal */
 function rimGeo(L, W, bend, cup) {
-  var N = 28, pos = [], idx = [], s, i, base = 0;
+  var N = 40, pos = [], idx = [], s, i, base = 0;
   for (s = -1; s <= 1; s += 2) {
     base = pos.length / 3;
     for (i = 0; i <= N; i++) {
-      var u = .02 + .98 * i / N, o = surf(u, s, L, W, bend, cup), n = surf(u, s * .93, L, W, bend, cup);
+      var u = .02 + .98 * i / N, o = surf(u, s, L, W, bend, cup), n = surf(u, s * .975, L, W, bend, cup);
       pos.push(o[0], o[1], o[2] + .004, n[0], n[1], n[2] + .004);
     }
     for (i = 0; i < N; i++) { var a = base + i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
@@ -54,14 +54,14 @@ function rimGeo(L, W, bend, cup) {
 
 /* siete flores. n = petalos segun las fuentes citadas; color decorativo, sin significado atribuido */
 var FL = [
-  { n: 4,  rows: [{ n: 4,  r0: .16, L: .95, W: .44, open: 1.08, bend: .42, cup: .55, off: Math.PI / 4 }], col: 0x8b6a4a },
-  { n: 6,  rows: [{ n: 6,  r0: .2,  L: 1.05, W: .4, open: 1.12, bend: .4, cup: .55, off: .26 }], col: 0xa67c62 },
-  { n: 10, rows: [{ n: 10, r0: .24, L: 1.14, W: .33, open: 1.14, bend: .38, cup: .5, off: .15 }], col: 0xb8945a },
-  { n: 12, rows: [{ n: 12, r0: .26, L: 1.22, W: .31, open: 1.16, bend: .36, cup: .5, off: .1 }], col: 0x7a9478 },
-  { n: 16, rows: [{ n: 16, r0: .3,  L: 1.3, W: .28, open: 1.18, bend: .34, cup: .5, off: 0 }], col: 0x6f8b96 },
-  { n: 2,  rows: [{ n: 2,  r0: .12, L: 1.55, W: .66, open: 1.32, bend: .3, cup: .45, off: Math.PI / 2 }], col: 0x7f7899 },
+  { n: 4,  rows: [{ n: 4,  r0: .16, L: .95, W: .44, open: 1.08, bend: .3, cup: .42, off: Math.PI / 4 }], col: 0xd2a592 },
+  { n: 6,  rows: [{ n: 6,  r0: .2,  L: 1.05, W: .4, open: 1.12, bend: .3, cup: .42, off: .26 }], col: 0xdcb88e },
+  { n: 10, rows: [{ n: 10, r0: .24, L: 1.14, W: .33, open: 1.14, bend: .28, cup: .4, off: .15 }], col: 0xd9c270 },
+  { n: 12, rows: [{ n: 12, r0: .26, L: 1.22, W: .31, open: 1.16, bend: .28, cup: .4, off: .1 }], col: 0xa9c29b },
+  { n: 16, rows: [{ n: 16, r0: .3,  L: 1.3, W: .28, open: 1.18, bend: .26, cup: .4, off: 0 }], col: 0x9fbccb },
+  { n: 2,  rows: [{ n: 2,  r0: .12, L: 1.55, W: .66, open: 1.32, bend: .3, cup: .45, off: Math.PI / 2 }], col: 0xb9add3 },
   { n: 0,  rows: [{ n: 36, r0: .34, L: 1.05, W: .17, open: .78, bend: .3, cup: .4, off: 0 },
-                  { n: 24, r0: .24, L: .85,  W: .15, open: .42, bend: .25, cup: .4, off: .13 }], col: 0xd4aa72 }
+                  { n: 24, r0: .24, L: .85,  W: .15, open: .42, bend: .25, cup: .4, off: .13 }], col: 0xe9dab8 }
 ];
 var NAMES = ['Muladhara', 'Svadhisthana', 'Manipura', 'Anahata', 'Vishuddha', 'Ajna', 'Sahasrara'];
 var ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
@@ -69,7 +69,7 @@ var ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 function glowTex() {
   var c = document.createElement('canvas'); c.width = c.height = 64;
   var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, 'rgba(255,225,170,1)'); g.addColorStop(.35, 'rgba(230,180,110,.35)'); g.addColorStop(1, 'rgba(200,150,80,0)');
+  g.addColorStop(0, 'rgba(255,236,200,.9)'); g.addColorStop(.4, 'rgba(240,205,150,.3)'); g.addColorStop(1, 'rgba(230,190,130,0)');
   x.fillStyle = g; x.fillRect(0, 0, 64, 64);
   return new CanvasTexture(c);
 }
@@ -78,31 +78,31 @@ export function start(sec, onFail) {
   var stage = sec.querySelector('.xd-lotus-stage');
   var mobile = matchMedia('(max-width: 700px)').matches;
   var es = (document.documentElement.lang || 'es').slice(0, 2) !== 'en';
-  var canvas = document.createElement('canvas'); canvas.className = 'xd-lotus-gl';
+  var canvas = document.createElement('canvas'); canvas.className = 'xd-lotus-gl'; canvas.setAttribute('aria-hidden', 'true');
   stage.insertBefore(canvas, stage.firstChild);
   var renderer;
-  try { renderer = new WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' }); }
+  try { renderer = new WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { canvas.remove(); onFail(); return; }
-  renderer.setClearColor(0x1e1c18, 1);
-  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   renderer.outputColorSpace = SRGBColorSpace;
   var maxDpr = mobile ? 1.5 : 2;
   var scene = new Scene();
-  scene.fog = new Fog(0x1e1c18, 9, 26);
   var pm = new PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .32;
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .75;
   var camera = new PerspectiveCamera(36, 1, .1, 60);
 
-  var key = new DirectionalLight(0xffd6a0, 1.25); key.position.set(-4, 6, 5); scene.add(key);
-  var rim = new DirectionalLight(0x86a6b8, .9); rim.position.set(5, 3, -6); scene.add(rim);
-  var warm = new PointLight(0xffc98a, 3, 8, 1.8); scene.add(warm);
+  var key = new DirectionalLight(0xffe2b8, 1.5); key.position.set(-4, 6, 5); scene.add(key);
+  var rim = new DirectionalLight(0xbcd0dc, .8); rim.position.set(5, 3, -6); scene.add(rim);
+  var warm = new PointLight(0xffd9a8, 1.6, 8, 1.8); scene.add(warm); scene.add(new HemisphereLight(0xfff3e0, 0xb59b80, .9));
 
-  var petalMat = new MeshPhysicalMaterial({ vertexColors: true, roughness: .55, metalness: .08, side: DoubleSide,
-    sheen: .4, sheenRoughness: .5, sheenColor: new Color(0xd4aa72), clearcoat: .3, clearcoatRoughness: .45 });
-  var rimMat = new MeshStandardMaterial({ color: 0xd4aa72, metalness: .95, roughness: .32, side: DoubleSide });
-  var bronze = new MeshStandardMaterial({ color: 0x6e5236, metalness: .8, roughness: .45 });
-  var gold = new MeshStandardMaterial({ color: 0xd4aa72, metalness: .95, roughness: .3 });
-  var bindu = new MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffb860, emissiveIntensity: 0, roughness: .4 });
+  var petalMat = mobile
+    ? new MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: 0, side: DoubleSide, emissive: new Color(0x2b2118), emissiveIntensity: .32 })
+    : new MeshPhysicalMaterial({ vertexColors: true, roughness: .5, metalness: 0, side: DoubleSide,
+        sheen: .7, sheenRoughness: .6, sheenColor: new Color(0xfff1d8), emissive: new Color(0x2b2118), emissiveIntensity: .32 });
+  var rimMat = new MeshStandardMaterial({ color: 0xcfae7a, metalness: .55, roughness: .5, side: DoubleSide });
+  var pod = new MeshStandardMaterial({ color: 0xd6c48e, roughness: .7, metalness: 0 });
+  var gold = new MeshStandardMaterial({ color: 0xe2cc98, roughness: .65, metalness: .15 });
   var gtex = glowTex();
   var geos = [];
 
@@ -117,26 +117,26 @@ export function start(sec, onFail) {
       pm_.frustumCulled = rm.frustumCulled = false; g.add(pm_); g.add(rm);
       return { r: r, mesh: pm_, m: rm };
     });
-    var rec = new Mesh(new CylinderGeometry(.1, .15, .07, 28), bronze); geos.push(rec.geometry); rec.position.y = .02; g.add(rec);
-    var bd = new Mesh(new SphereGeometry(.065, 20, 14), bindu.clone()); geos.push(bd.geometry); bd.position.y = .1; g.add(bd);
-    var sp = new Sprite(new SpriteMaterial({ map: gtex, blending: AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
-    sp.position.y = .16; g.add(sp);
+    var rec = new Mesh(new SphereGeometry(.11, 24, 16), pod); geos.push(rec.geometry); rec.scale.set(1, .5, 1); rec.position.y = .03; g.add(rec);
+    var bd = { material: { emissiveIntensity: 0 } };
+    var sp = new Sprite(new SpriteMaterial({ map: gtex, transparent: true, depthWrite: false, opacity: 0 }));
+    sp.position.y = .14; g.add(sp);
     /* estambres: filamentos dorados finos, aparecen con la apertura */
-    var ns = Math.min(24, 8 + (f.n || 16)), sg = new CylinderGeometry(.004, .012, 1, 5); geos.push(sg);
+    var ns = Math.min(18, 6 + (f.n || 12)), sg = new CylinderGeometry(.002, .007, 1, 5); geos.push(sg);
     var st = new InstancedMesh(sg, gold, ns); st.frustumCulled = false; g.add(st);
     return { g: g, rows: rows, rec: rec, bd: bd, sp: sp, st: st, ns: ns, e: 0, dir: i % 2 ? -1 : 1 };
   });
-  var axisGeo = new CylinderGeometry(.006, .006, 1, 6); geos.push(axisGeo);
-  var axis = new Mesh(axisGeo, gold); scene.add(axis);
+  var axisGeo = new CylinderGeometry(.0035, .0035, 1, 6); geos.push(axisGeo);
+  var axis = new Mesh(axisGeo, new MeshBasicMaterial({ color: 0xcfae7a, transparent: true, opacity: .32 })); scene.add(axis);
 
-  var dustN = mobile ? 110 : 240, dp = new Float32Array(dustN * 3);
+  var dustN = mobile ? 26 : 60, dp = new Float32Array(dustN * 3);
   for (var d = 0; d < dustN; d++) {
     var a = Math.random() * TAU, rr = 1.2 + Math.random() * 4.5;
     dp[d * 3] = Math.cos(a) * rr; dp[d * 3 + 1] = -2 + Math.random() * 11; dp[d * 3 + 2] = Math.sin(a) * rr;
   }
   var dg = new BufferGeometry(); dg.setAttribute('position', new Float32BufferAttribute(dp, 3)); geos.push(dg);
-  var dust = new Points(dg, new PointsMaterial({ map: gtex, color: 0xe8c48a, size: .13, transparent: true, opacity: .55,
-    blending: AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+  var dust = new Points(dg, new PointsMaterial({ map: gtex, color: 0xd9b67a, size: .07, transparent: true, opacity: .28,
+    depthWrite: false, sizeAttenuation: true }));
   scene.add(dust);
 
   /* recorrido de camara en unidades de indice de flor (y se multiplica por la separacion) */
@@ -166,8 +166,8 @@ export function start(sec, onFail) {
     var r = stage.getBoundingClientRect(); W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height));
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr)); renderer.setSize(W, H, false);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    var asp = W / H; camera.aspect = asp; f = asp < 1 ? 1 + (1 - asp) * 1.25 : 1;
-    camera.setViewOffset(W, H, 0, -.05 * H, W, H); /* baja la composicion bajo la navegacion */
+    var asp = W / H; camera.aspect = asp; f = Math.max(1, (6 / asp) / R); /* distancia minima para que la flor mayor (radio 1,65) quepa con margen para WhatsApp */
+    camera.setViewOffset(W, H, W < 700 ? .06 * W : 0, -.02 * H, W, H); /* baja bajo la navegacion y, en movil, deja libre la columna de WhatsApp */ /* baja la composicion bajo la navegacion */
     camera.updateProjectionMatrix(); buildPath();
   }
   resize();
@@ -194,14 +194,16 @@ export function start(sec, onFail) {
       row.mesh.instanceMatrix.needsUpdate = true;
     });
     for (var j = 0; j < fl.ns; j++) {
-      var a = j / fl.ns * TAU * 2.4 + gyaw, rad = .04 + (j % 3) * .035, h = (.16 + (j % 4) * .06) * fl.e;
+      var a = j / fl.ns * TAU * 2.4 + gyaw, rad = .04 + (j % 3) * .035, h = (.1 + (j % 4) * .035) * fl.e;
       q.setFromAxisAngle(YA, a); v.set(rad, .08 + h / 2, 0).applyQuaternion(q);
-      q2.setFromAxisAngle(ZA, -.35 * fl.e * (1 + (j % 3) * .3)); q.multiply(q2);
+      q2.setFromAxisAngle(ZA, -.5 * fl.e * (1 + (j % 3) * .3)); q.multiply(q2);
       sc.set(1, Math.max(.001, h), 1); mat.compose(v, q, sc); fl.st.setMatrixAt(j, mat);
     }
     fl.st.instanceMatrix.needsUpdate = true;
   }
 
+  if (FIX) window.__xd = { flowers: flowers, axis: axis, dust: dust }; /* solo grabacion */
+  var acc = 0, nacc = 0, bad = 0, idle = 0;
   var target = 0, cur = 0, visible = false, raf = 0, last = 0, t0 = performance.now(), lost = false;
   function prog() {
     var r = sec.getBoundingClientRect(), vh = window.innerHeight;
@@ -209,8 +211,21 @@ export function start(sec, onFail) {
   }
   function frame(now) {
     raf = 0; if (!visible || lost) return;
-    var dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
+    var raw = (now - last) || 16; last = now;
+    var dt = Math.min(.1, raw / 1000);
+    /* calidad adaptativa: si el dispositivo no llega a unos 35 fps, baja la resolucion; si aun asi va mal, vuelve a la imagen fija */
+    if (!FIX && raw < 400) {
+      acc += raw; nacc++;
+      if (nacc >= 40) {
+        var avg = acc / nacc; acc = 0; nacc = 0;
+        if (avg > 28) {
+          if (maxDpr > .75) { maxDpr = Math.max(.7, maxDpr * .75); resize(); }
+          else if (++bad >= 3) { teardown(); onFail(); return; }
+        } else bad = 0;
+      }
+    }
     target = prog(); cur += (target - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - cur) < 1e-4) cur = target; if (FIX) cur = target;
+    if (cur === target) { idle++; if (idle > 120 && (idle % 3)) { raf = requestAnimationFrame(frame); return; } } else idle = 0; /* en reposo baja a ~20 fps para ahorrar bateria */
     var t = (now - t0) / 1000, p = cur;
     for (var i = 0; i < 7; i++) {
       var c = (i + 1) / 8; flowers[i].e = ss(c - .095, c + .03, p);
@@ -219,14 +234,14 @@ export function start(sec, onFail) {
     for (i = 0; i < 7; i++) {
       var fl = flowers[i]; fl.g.position.y = i * S;
       layout(fl, i, t, fl.dir * (p * 1.4 + t * .05) + i * .5);
-      fl.bd.material.emissiveIntensity = .2 + 1.6 * fl.e; fl.sp.material.opacity = .08 + .5 * fl.e; var gs = 1.2 + 1.6 * fl.e; fl.sp.scale.set(gs, gs, 1);
+      fl.sp.material.opacity = .05 + .3 * fl.e; var gs = 1.0 + 1.6 * fl.e; fl.sp.scale.set(gs, gs, 1);
     }
     axis.position.y = 3 * S; axis.scale.y = 6 * S + 4;
     var cp = camCurve.getPoint(p), tp = tgtCurve.getPoint(p);
     camera.position.set(cp.x, cp.y * S, cp.z); camera.lookAt(tp.x, tp.y * S, tp.z);
     var act = clamp(p * 8 - 1, 0, 6); warm.position.set(0, act * S + 1.1, 0); warm.intensity = 2.2 + 1.6 * (1 - ss(.85, 1, p));
     dust.rotation.y = t * .02 + p * .6; dust.position.y = Math.sin(t * .15) * .2;
-    caption(p < .05 || p > .93 ? -1 : clamp(Math.round(p * 8 - 1), 0, 6));
+    caption(p < .06 || p > .86 ? -1 : clamp(Math.round(p * 8 - 1), 0, 6));
     renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   }

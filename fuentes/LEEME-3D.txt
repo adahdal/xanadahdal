@@ -1,5 +1,6 @@
 Escena 3D de lotos (loto3d.js).
-- Codigo propio: fuentes/loto3d.src.js (geometria de petales, luz y camara propias).
-- Libreria: three@0.170.0 (licencia MIT, aviso incluido al final de loto3d.js). Sin GSAP: el scroll se lee con getBoundingClientRect.
-- Compilar: en una carpeta temporal `npm i three@0.170.0 esbuild` y ejecutar fuentes/build.sh <esa carpeta>.
-- Sin texturas ni modelos externos: todo se genera en codigo. Sin Blender: el render es en tiempo real.
+- Codigo propio: fuentes/loto3d.src.js (geometria de petales, luz y camara propias). Three.js 0.170.0 (MIT, aviso incluido al final de loto3d.js). Sin GSAP.
+- Compilar: en una carpeta temporal `npm i three@0.170.0 esbuild` y `sh fuentes/build.sh <esa carpeta>`.
+- Grabacion de video: `sh fuentes/build.sh <carpeta> rec` genera loto3d.rec.js en esa carpeta (NO se sube al sitio; activa un modo sin suavizado y expone los objetos para capturar).
+- loto-estatico.webp: respaldo fijo (reduced-motion, ahorro de datos, sin WebGL, equipos lentos). Se genera con el build de grabacion.
+- Calidad adaptativa: si el dispositivo baja de ~35 fps reduce la resolucion; si sigue mal, vuelve a la imagen fija.
