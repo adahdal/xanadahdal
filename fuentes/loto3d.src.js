@@ -23,7 +23,7 @@ function petalGeo(L, W, bend, cup) {
   for (var i = 0; i <= U; i++) for (var j = 0; j <= V; j++) {
     var u = i / U, v = j / V * 2 - 1, p = surf(u, v, L, W, bend, cup);
     pos.push(p[0], p[1], p[2]);
-    var k = (.66 + .34 * ss(0, .5, u)) * (1 - .1 * v * v);
+    var k = (.52 + .48 * ss(0, .6, u)) * (1 - .1 * v * v);
     col.push(k, k, k);
   }
   for (i = 0; i < U; i++) for (j = 0; j < V; j++) {
@@ -54,18 +54,25 @@ function rimGeo(L, W, bend, cup) {
 
 /* siete flores. n = petalos segun las fuentes citadas; color decorativo, sin significado atribuido */
 var FL = [
-  { n: 4,  rows: [{ n: 4,  r0: .16, L: .95, W: .44, open: 1.08, bend: .3, cup: .42, off: Math.PI / 4 }], col: 0xd2a592 },
-  { n: 6,  rows: [{ n: 6,  r0: .2,  L: 1.05, W: .4, open: 1.12, bend: .3, cup: .42, off: .26 }], col: 0xdcb88e },
-  { n: 10, rows: [{ n: 10, r0: .24, L: 1.14, W: .33, open: 1.14, bend: .28, cup: .4, off: .15 }], col: 0xd9c270 },
-  { n: 12, rows: [{ n: 12, r0: .26, L: 1.22, W: .31, open: 1.16, bend: .28, cup: .4, off: .1 }], col: 0xa9c29b },
-  { n: 16, rows: [{ n: 16, r0: .3,  L: 1.3, W: .28, open: 1.18, bend: .26, cup: .4, off: 0 }], col: 0x9fbccb },
-  { n: 2,  rows: [{ n: 2,  r0: .12, L: 1.55, W: .66, open: 1.32, bend: .3, cup: .45, off: Math.PI / 2 }], col: 0xb9add3 },
+  { n: 4,  rows: [{ n: 4,  r0: .16, L: .95, W: .44, open: 1.08, bend: .3, cup: .42, off: Math.PI / 4 }], col: 0xc4806a },
+  { n: 6,  rows: [{ n: 6,  r0: .2,  L: 1.05, W: .4, open: 1.12, bend: .3, cup: .42, off: .26 }], col: 0xd49a66 },
+  { n: 10, rows: [{ n: 10, r0: .24, L: 1.14, W: .33, open: 1.14, bend: .28, cup: .4, off: .15 }], col: 0xc9a83f },
+  { n: 12, rows: [{ n: 12, r0: .26, L: 1.22, W: .31, open: 1.16, bend: .28, cup: .4, off: .1 }], col: 0x86aa74 },
+  { n: 16, rows: [{ n: 16, r0: .3,  L: 1.3, W: .28, open: 1.18, bend: .26, cup: .4, off: 0 }], col: 0x78a2b8 },
+  { n: 2,  rows: [{ n: 2,  r0: .12, L: 1.55, W: .66, open: 1.32, bend: .3, cup: .45, off: Math.PI / 2 }], col: 0x9a88c4 },
   { n: 0,  rows: [{ n: 36, r0: .34, L: 1.05, W: .17, open: .78, bend: .3, cup: .4, off: 0 },
-                  { n: 24, r0: .24, L: .85,  W: .15, open: .42, bend: .25, cup: .4, off: .13 }], col: 0xe9dab8 }
+                  { n: 24, r0: .24, L: .85,  W: .15, open: .42, bend: .25, cup: .4, off: .13 }], col: 0xdcc48e }
 ];
 var NAMES = ['Muladhara', 'Svadhisthana', 'Manipura', 'Anahata', 'Vishuddha', 'Ajna', 'Sahasrara'];
 var ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
+function shadowTex() {
+  var c = document.createElement('canvas'); c.width = c.height = 64;
+  var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(70,48,28,.55)'); g.addColorStop(.55, 'rgba(90,64,38,.22)'); g.addColorStop(1, 'rgba(90,64,38,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return new CanvasTexture(c);
+}
 function glowTex() {
   var c = document.createElement('canvas'); c.width = c.height = 64;
   var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -84,26 +91,26 @@ export function start(sec, onFail) {
   try { renderer = new WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { canvas.remove(); onFail(); return; }
   renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .88;
   renderer.outputColorSpace = SRGBColorSpace;
   var maxDpr = mobile ? 1.5 : 2;
   var scene = new Scene();
   var pm = new PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .75;
+  var room = new RoomEnvironment(); scene.environment = pm.fromScene(room, .04).texture; room.dispose(); scene.environmentIntensity = .5;
   var camera = new PerspectiveCamera(36, 1, .1, 60);
 
-  var key = new DirectionalLight(0xffe2b8, 1.5); key.position.set(-4, 6, 5); scene.add(key);
-  var rim = new DirectionalLight(0xbcd0dc, .8); rim.position.set(5, 3, -6); scene.add(rim);
-  var warm = new PointLight(0xffd9a8, 1.6, 8, 1.8); scene.add(warm); scene.add(new HemisphereLight(0xfff3e0, 0xb59b80, .9));
+  var key = new DirectionalLight(0xffe2b8, 2.1); key.position.set(-4, 6, 5); scene.add(key);
+  var rim = new DirectionalLight(0xbcd0dc, 1.15); rim.position.set(5, 3, -6); scene.add(rim);
+  var warm = new PointLight(0xffd9a8, 1.6, 8, 1.8); scene.add(warm); scene.add(new HemisphereLight(0xfff3e0, 0x6b5a48, .6));
 
   var petalMat = mobile
-    ? new MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: 0, side: DoubleSide, emissive: new Color(0x2b2118), emissiveIntensity: .32 })
+    ? new MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: 0, side: DoubleSide, emissive: new Color(0x2b2118), emissiveIntensity: .22 })
     : new MeshPhysicalMaterial({ vertexColors: true, roughness: .5, metalness: 0, side: DoubleSide,
-        sheen: .7, sheenRoughness: .6, sheenColor: new Color(0xfff1d8), emissive: new Color(0x2b2118), emissiveIntensity: .32 });
+        sheen: .7, sheenRoughness: .6, sheenColor: new Color(0xfff1d8), emissive: new Color(0x2b2118), emissiveIntensity: .22 });
   var rimMat = new MeshStandardMaterial({ color: 0xcfae7a, metalness: .55, roughness: .5, side: DoubleSide });
   var pod = new MeshStandardMaterial({ color: 0xd6c48e, roughness: .7, metalness: 0 });
   var gold = new MeshStandardMaterial({ color: 0xe2cc98, roughness: .65, metalness: .15 });
-  var gtex = glowTex();
+  var gtex = glowTex(), shTex = shadowTex();
   var geos = [];
 
   var flowers = FL.map(function (f, i) {
@@ -119,12 +126,13 @@ export function start(sec, onFail) {
     });
     var rec = new Mesh(new SphereGeometry(.11, 24, 16), pod); geos.push(rec.geometry); rec.scale.set(1, .5, 1); rec.position.y = .03; g.add(rec);
     var bd = { material: { emissiveIntensity: 0 } };
+    var sh = new Sprite(new SpriteMaterial({ map: shTex, transparent: true, depthWrite: false, opacity: 0 })); sh.position.y = .05; sh.renderOrder = -1; g.add(sh);
     var sp = new Sprite(new SpriteMaterial({ map: gtex, transparent: true, depthWrite: false, opacity: 0 }));
     sp.position.y = .14; g.add(sp);
     /* estambres: filamentos dorados finos, aparecen con la apertura */
     var ns = Math.min(18, 6 + (f.n || 12)), sg = new CylinderGeometry(.002, .007, 1, 5); geos.push(sg);
     var st = new InstancedMesh(sg, gold, ns); st.frustumCulled = false; g.add(st);
-    return { g: g, rows: rows, rec: rec, bd: bd, sp: sp, st: st, ns: ns, e: 0, dir: i % 2 ? -1 : 1 };
+    return { g: g, rows: rows, rec: rec, bd: bd, sp: sp, sh: sh, st: st, ns: ns, e: 0, dir: i % 2 ? -1 : 1 };
   });
   var axisGeo = new CylinderGeometry(.0035, .0035, 1, 6); geos.push(axisGeo);
   var axis = new Mesh(axisGeo, new MeshBasicMaterial({ color: 0xcfae7a, transparent: true, opacity: .32 })); scene.add(axis);
@@ -147,7 +155,7 @@ export function start(sec, onFail) {
       var an = .5 + i * .85, rad = R * f * (i === 5 ? .95 : 1);
       ck.push(new Vector3(Math.sin(an) * rad, i + 1.5, Math.cos(an) * rad)); tk.push(new Vector3(0, i + .2, 0));
     }
-    ck.push(new Vector3(5.5 * Math.sqrt(f), 3.4, 11.5 * f)); tk.push(new Vector3(0, 2.85, 0));
+    ck.push(new Vector3(5.5, 3.6, 19)); tk.push(new Vector3(0, 3.6, 0));
     camCurve = new CatmullRomCurve3(ck, false, 'catmullrom', .5); tgtCurve = new CatmullRomCurve3(tk, false, 'catmullrom', .5);
   }
   var camCurve, tgtCurve;
@@ -203,14 +211,14 @@ export function start(sec, onFail) {
   }
 
   if (FIX) window.__xd = { flowers: flowers, axis: axis, dust: dust }; /* solo grabacion */
-  var acc = 0, nacc = 0, bad = 0, idle = 0;
+  var acc = 0, nacc = 0, bad = 0, idle = 0, dead = false;
   var target = 0, cur = 0, visible = false, raf = 0, last = 0, t0 = performance.now(), lost = false;
   function prog() {
     var r = sec.getBoundingClientRect(), vh = window.innerHeight;
     return clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
   }
   function frame(now) {
-    raf = 0; if (!visible || lost) return;
+    raf = 0; if (!visible || lost || dead) return;
     var raw = (now - last) || 16; last = now;
     var dt = Math.min(.1, raw / 1000);
     /* calidad adaptativa: si el dispositivo no llega a unos 35 fps, baja la resolucion; si aun asi va mal, vuelve a la imagen fija */
@@ -226,22 +234,22 @@ export function start(sec, onFail) {
     }
     target = prog(); cur += (target - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - cur) < 1e-4) cur = target; if (FIX) cur = target;
     if (cur === target) { idle++; if (idle > 120 && (idle % 3)) { raf = requestAnimationFrame(frame); return; } } else idle = 0; /* en reposo baja a ~20 fps para ahorrar bateria */
-    var t = (now - t0) / 1000, p = cur;
+    var t = (now - t0) / 1000, p = Math.min(cur / .82, 1); /* el ultimo 18 % del scroll mantiene el plano completo de las siete flores */
     for (var i = 0; i < 7; i++) {
       var c = (i + 1) / 8; flowers[i].e = ss(c - .095, c + .03, p);
     }
-    var S = 2.2 - .95 * ss(.86, .99, p);
+    var S = 2.2 - 1.05 * ss(.84, .985, p);
     for (i = 0; i < 7; i++) {
       var fl = flowers[i]; fl.g.position.y = i * S;
       layout(fl, i, t, fl.dir * (p * 1.4 + t * .05) + i * .5);
-      fl.sp.material.opacity = .05 + .3 * fl.e; var gs = 1.0 + 1.6 * fl.e; fl.sp.scale.set(gs, gs, 1);
+      fl.sp.material.opacity = .05 + .3 * fl.e; var gs = 1.0 + 1.6 * fl.e; fl.sh.material.opacity = .42 * fl.e; var hs = 2.6 + 1.6 * fl.e; fl.sh.scale.set(hs, hs * .8, 1); fl.sp.scale.set(gs, gs, 1);
     }
     axis.position.y = 3 * S; axis.scale.y = 6 * S + 4;
     var cp = camCurve.getPoint(p), tp = tgtCurve.getPoint(p);
     camera.position.set(cp.x, cp.y * S, cp.z); camera.lookAt(tp.x, tp.y * S, tp.z);
     var act = clamp(p * 8 - 1, 0, 6); warm.position.set(0, act * S + 1.1, 0); warm.intensity = 2.2 + 1.6 * (1 - ss(.85, 1, p));
     dust.rotation.y = t * .02 + p * .6; dust.position.y = Math.sin(t * .15) * .2;
-    caption(p < .06 || p > .86 ? -1 : clamp(Math.round(p * 8 - 1), 0, 6));
+    caption(p < .06 || p > .84 ? -1 : clamp(Math.round(p * 8 - 1), 0, 6));
     renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   }
@@ -250,10 +258,23 @@ export function start(sec, onFail) {
     if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
   }, { rootMargin: '10% 0px' });
   io.observe(sec);
-  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; cancelAnimationFrame(raf); teardown(); onFail(); });
+  function onLost(e) { e.preventDefault(); lost = true; teardown(); onFail(); }
+  canvas.addEventListener('webglcontextlost', onLost);
+  /* libera todo una sola vez; se puede llamar varias veces (fotograma lento, contexto perdido, cargador) */
   function teardown() {
-    io.disconnect(); ro.disconnect(); canvas.remove(); cap.remove();
-    geos.forEach(function (g) { g.dispose(); }); renderer.dispose();
+    if (dead) return; dead = true;
+    cancelAnimationFrame(raf); raf = 0;
+    canvas.removeEventListener('webglcontextlost', onLost);
+    io.disconnect(); ro.disconnect(); cap.remove();
+    geos.forEach(function (g) { g.dispose(); });
+    [petalMat, rimMat, pod, gold, axis.material, dust.material].forEach(function (m) { m.dispose(); });
+    flowers.forEach(function (fl) {
+      fl.sp.material.dispose(); fl.sh.material.dispose(); fl.st.dispose();
+      fl.rows.forEach(function (r) { r.mesh.dispose(); r.m.dispose(); });
+    });
+    gtex.dispose(); shTex.dispose();
+    if (scene.environment) scene.environment.dispose(); scene.environment = null; pm.dispose();
+    renderer.dispose(); if (!lost) renderer.forceContextLoss(); canvas.remove();
   }
   sec.classList.add('xd3-on');
   return { teardown: teardown };

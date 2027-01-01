@@ -4,31 +4,33 @@ html body section.xd-lotus.xd3, html body section.xd-lotus.xd-static { display: 
 html body section.xd-lotus.xd3 { height: calc(100vh + 200vh); overflow: visible; }
 @supports (height: 100svh) { html body section.xd-lotus.xd3 { height: calc(100svh + 200svh); } }
 .xd-lotus-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; box-sizing: border-box;
-  background: radial-gradient(ellipse 70% 60% at 50% 48%, #e7dac5 0%, #d6c5aa 62%, #c8b596 100%); }
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, #ece0cb 0%, #d5c3a3 60%, #bfa583 100%); }
 @supports (height: 100svh) { .xd-lotus-stage { height: 100svh; } }
 /* transiciones con el fondo de marca: arena arriba, oscuro de "Resultados" abajo */
 .xd-lotus.xd3::before, .xd-lotus.xd3::after { content: ''; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
 .xd-lotus.xd3::before { top: 0; height: 38vh; background: linear-gradient(to bottom, #f2ebe0 0%, rgba(242,235,224,.85) 30%, rgba(242,235,224,0) 100%); }
-.xd-lotus.xd3::after { bottom: 0; height: 42vh; background: linear-gradient(to top, #1e1c18 0%, rgba(30,28,24,.85) 28%, rgba(30,28,24,0) 100%); }
+.xd-lotus.xd3::after { bottom: 0; height: 18vh; background: linear-gradient(to top, #1e1c18 0%, rgba(30,28,24,.8) 40%, rgba(30,28,24,0) 100%); }
 .xd-lotus-gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 .xd-lotus-cap { position: absolute; left: 48px; bottom: 44px; z-index: 3; color: #5b4630; opacity: 0; transition: opacity .5s ease;
   font: 600 .78rem/1.4 'Nunito Sans', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; pointer-events: none; }
 .xd-lotus-cap span:first-child { color: #946f35; }
-.xd-lotus-skip { position: absolute; z-index: 4; top: 138px; left: 48px; padding: .55rem 1rem; border: 1px solid rgba(74,58,42,.45); border-radius: 999px;
+.xd-lotus-skip { position: absolute; z-index: 4; top: calc(var(--xd-nav-h, 126px) + 14px); left: 48px; padding: .55rem 1rem; border: 1px solid rgba(74,58,42,.45); border-radius: 999px;
   background: rgba(242,235,224,.9); color: #4a3a2a; text-decoration: none; font: 600 .74rem/1 'Nunito Sans', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .xd-lotus-skip:hover { background: #f2ebe0; }
 .xd-lotus-skip:focus-visible { outline: 3px solid #6b4f24; outline-offset: 3px; }
 /* respaldo estatico compacto */
 html body section.xd-lotus.xd-static { height: auto; }
-.xd-lotus.xd-static .xd-lotus-stage { position: relative; height: clamp(200px, 26vw, 420px); background: radial-gradient(ellipse 70% 60% at 50% 48%, #e7dac5 0%, #d6c5aa 62%, #c8b596 100%), #d6c5aa; }
+.xd-lotus.xd-static .xd-lotus-stage { position: relative; height: clamp(200px, 26vw, 420px); background: radial-gradient(ellipse 70% 60% at 50% 48%, #ece0cb 0%, #d5c3a3 60%, #bfa583 100%), #cdb999; }
 .xd-lotus.xd-static .xd-lotus-stage::before { content: ''; position: absolute; inset: 0; background: url(loto-estatico.webp) center / contain no-repeat; }
 .xd-lotus.xd-static .xd-lotus-skip, .xd-lotus.xd-static .xd-lotus-cap { display: none; }
 @media (max-width: 700px) {
   html body section.xd-lotus.xd3 { height: calc(100vh + 100vh); }
   @supports (height: 100svh) { html body section.xd-lotus.xd3 { height: calc(100svh + 100svh); } }
   .xd-lotus-cap { left: 20px; bottom: 30px; font-size: .66rem; letter-spacing: .12em; }
-  .xd-lotus-skip { top: 98px; left: 20px; }
+  .xd-lotus-skip { left: 20px; }
   .xd-lotus.xd-static .xd-lotus-stage { height: max(150px, 40vw); }
-  .xd-lotus.xd3::before { height: 30vh; } .xd-lotus.xd3::after { height: 34vh; }
+  .xd-lotus.xd3::before { height: 30vh; } .xd-lotus.xd3::after { height: 16vh; }
 }
+@media (prefers-reduced-motion: no-preference) { .xd-lotus.xd-static .xd-lotus-stage { animation: xd-lotus-in .5s ease; } }
+@keyframes xd-lotus-in { from { opacity: 0; } to { opacity: 1; } }
 @media print { .xd-lotus { display: none !important; } }
