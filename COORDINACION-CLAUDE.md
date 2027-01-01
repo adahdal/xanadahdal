@@ -89,7 +89,7 @@ Accesibilidad: sin elementos enfocables dentro de la escena, aria-hidden, no cap
 
 Rendimiento (Chromium sin pantalla, 164 fotogramas con rueda): escritorio 1440x900 con CPU x4 y móvil 390x844 dpr2 con CPU x6, mediana 16,7 ms, p95 16,8 ms, ningún fotograma por encima de 33 ms, igual que en una zona sin la escena. Hay tareas largas puntuales (máx. 71 ms en escritorio x4, 106 ms en móvil x6) que no se traducen en fotogramas perdidos. CLS 0,002 escritorio y 0,025 móvil, el mismo valor que fuera de la escena (no lo causa). Cada anillo va en su propia capa para que el navegador solo recomponga.
 
-Invariantes: enlaces 1506 sin errores, FAQ literal sin diferencias, hreflang recíproco; título, canonical, hreflang, 5 JSON-LD, 13 H1/H2 y metadatos de index e index-en idénticos a main; el diff de las portadas contra el commit anterior es solo el cambio de enlaces CSS/JS y el bloque de la escena. Sin ¿ ¡ ni rayas largas en lo añadido. Fotos reales, rostro y retrato inicial, WhatsApp verde, CTA y ofertas sin tocar.
+Invariantes: enlaces 1506 sin errores, FAQ literal sin diferencias, hreflang recíproco; título, canonical, hreflang, 5 JSON-LD, 13 H1/H2 y metadatos de index e index-en idénticos a main; el diff de las portadas contra el commit anterior es solo el cambio de enlaces CSS/JS y el bloque de la escena. Sin signos de apertura invertidos ni rayas largas en lo añadido. Fotos reales, rostro y retrato inicial, WhatsApp verde, CTA y ofertas sin tocar.
 
 Alternativa considerada: un hilo dorado que se dibuja por el margen de la página y el mandala como fondo fijo detrás del contenido. No se construyeron: el hilo compite con el contenido en móvil y el fondo fijo resta lectura; no se consideran claramente más premium que el mandala a pantalla completa.
 
