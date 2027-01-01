@@ -8,7 +8,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-var TAU = Math.PI * 2;
+var TAU = Math.PI * 2, FIX = location.search.indexOf('xdfijo') > -1; /* solo para grabar video */
 function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
 function ss(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
@@ -210,7 +210,7 @@ export function start(sec, onFail) {
   function frame(now) {
     raf = 0; if (!visible || lost) return;
     var dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
-    target = prog(); cur += (target - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - cur) < 1e-4) cur = target;
+    target = prog(); cur += (target - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - cur) < 1e-4) cur = target; if (FIX) cur = target;
     var t = (now - t0) / 1000, p = cur;
     for (var i = 0; i < 7; i++) {
       var c = (i + 1) / 8; flowers[i].e = ss(c - .095, c + .03, p);

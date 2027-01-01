@@ -18,7 +18,7 @@
   }
   function load() {
     if (done) return; done = true;
-    import('./loto3d.js?v=2').then(function (m) { handle = m.start(s, fail); }).catch(fail);
+    import('./loto3d.js?v=3').then(function (m) { handle = m.start(s, fail); }).catch(fail);
   }
   if (!('IntersectionObserver' in window)) { load(); return; }
   var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '50% 0px' });
