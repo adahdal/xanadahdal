@@ -213,3 +213,28 @@ Ver COORDINACION-ARQUITECTURA-COMERCIAL.md (fases, criterios y decisiones de Xan
 - Brevo: atributo o listas por segmento y URL de gracias por segmento si se quiere; GA4: dimensiones personalizadas segment y source_page. Mientras tanto, todo llega a la lista actual con el prefijo en Mensaje.
 - Tras publicar: enviar yoga-online.html y online-yoga.html a GSC y Bing.
 - Antes de desplegar: excluir todos los COORDINACION-*.md.
+
+## Ronda 2027-01-01 (modelo hibrido, sobre 01242c0)
+Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parecer hecha por IA.
+
+### Cambios
+- Formacion prenatal ES/EN (prenatal.html, prenatal-en.html, programa-prenatal*.html, index*.html): eliminado el horario fijo de fin de semana 9-18 (HTML visible, FAQ, JSON-LD). Queda 72 h, presencial en Barcelona y online internacional, "fechas y horario de la proxima edicion por confirmar". Version grabada (a ritmo propio) e hibrida (encuentros practicos o en directo) descritas como en preparacion, no disponibles, sin fecha ni compra, reconocimiento no confirmado. Pregunta FAQ y respuesta JSON-LD alineadas.
+- Hub yoga-online.html / online-yoga.html reescrito sin tarjetas ni etiquetas de estado: "Lo que puedes hacer ahora" (clases particulares online, formacion prenatal) y "Lo que estoy preparando" (grabada/hibrida, 200 h, 390 h, programas grabados) como lista editorial con enlaces a las paginas existentes. Sin precios, fechas ni promesas de lanzamiento. 390 h: en preparacion; estructura, formato, requisitos y reconocimiento ROPEC por confirmar; no se afirma habilitacion ni se inventa temario. 200 h: 200 horas lectivas, practicas y estudio aparte, la dirige Xana, nueva edicion y formato por confirmar.
+- Segmentos estables del formulario: ytt_200h, formacion_390h, prenatal_72h, prenatal_grabada_hibrida, programas_grabados (antes prenatal_grabada).
+- ytt.html y ytt-en.html (menu Clases de yoga, escritorio y movil): "Yoga prenatal y mamas y bebes" apuntaba a la propia pagina de YTT; ahora va a yoga-prenatal-barcelona.html / prenatal-yoga-barcelona.html. Mismo arreglo en las otras paginas donde el enlace apuntaba a la propia pagina o a otra equivocada (prenatal, programa-prenatal, ES y EN). clases.html queda como estaba (su enlace es un ancla interna de la propia pagina de clases y es coherente).
+- consent.js (?v=4): un envio que la pagina bloquea (campos invalidos o interes sin elegir) ya no registra intento ni marca pendiente; generate_lead solo se emite en gracias-prenatal.html con marca pendiente de menos de 10 min, navegacion tipo navigate, y referrer de esta misma web o sibforms.com (referrer vacio solo dentro de 2 min del envio).
+- llms.txt actualizado (390 h, modalidades). sitemap sin cambios respecto a la ronda anterior.
+
+### Pruebas (Playwright, Brevo interceptado, datos ficticios)
+- Envio vacio, sin interes, email invalido: 0 peticiones a Brevo, 0 eventos, sin marca pendiente; aviso accesible y foco en el selector.
+- Exito simulado: 1 generate_lead con form_name, training=segmento, language, method, segment, source_page; INTERES_SEL no llega a Brevo; MENSAJE lleva el prefijo.
+- PII: nombre, apellidos, email, telefono y mensaje ficticios buscados (en claro y codificados) en dataLayer, gtag y peticiones a GA/Meta: no aparecen.
+- Recarga de gracias: 0 leads nuevos. Acceso directo: 0. Marca de hace 5 min: 0. Referrer externo: 0. Respuesta de error simulada de Brevo: no se llega a gracias, 0 leads.
+- Residual conocido: si Brevo fallase y la persona escribiera a mano la URL de gracias en menos de 2 min (sin referrer), contaria. No se puede cerrar sin leer la respuesta de Brevo. La fuente de verdad son los contactos de Brevo.
+- No verificado: el referrer real tras la redireccion de Brevo (necesita un envio real de prueba de Xana o GPT con datos de prueba y consentimiento), Safari/WebKit, movil fisico.
+
+### Por configurar fuera del codigo
+- Brevo: atributo (por ejemplo SEGMENTO) o listas/formularios por segmento; hoy el segmento llega como prefijo "[Interes: ...]" en MENSAJE. URL de exito por segmento opcional. Comprobar que la URL de exito sigue siendo gracias-prenatal.html.
+- GA4: dimensiones personalizadas de evento segment y source_page; marcar generate_lead como evento clave (si no esta).
+- Tras publicar: enviar yoga-online.html y online-yoga.html a GSC y Bing (no se han enviado).
+- Antes de desplegar: excluir COORDINACION-CLAUDE.md y COORDINACION-ARQUITECTURA-COMERCIAL.md. No se activan cobros ni se crean cuentas de pago.

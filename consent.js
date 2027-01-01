@@ -387,6 +387,9 @@
     var segEl = f.querySelector ? f.querySelector('[data-xd-segment]') : null;
     var segment = segEl && /^[a-z0-9_]{1,40}$/.test(segEl.value || '') ? segEl.value : '';
     var source = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+    /* Un envio que la propia pagina va a bloquear (campos invalidos, interes sin elegir) no es un intento: no se anota nada. */
+    if (segEl && !segment) { return; }
+    try { if (f.checkValidity && !f.checkValidity()) { return; } } catch (err) { /* nada */ }
     try { window.sessionStorage.setItem('xd_last_lang', lang); } catch (err) { /* nada */ }
     if (state && state.analytics) {
       try { window.sessionStorage.setItem(LEAD_KEY, JSON.stringify({ form: form, lang: lang, ts: Date.now(), segment: segment, source: source })); } catch (err) { /* nada */ }
@@ -406,6 +409,14 @@
     try { p = JSON.parse(raw); } catch (err) { p = null; }
     try { window.sessionStorage.removeItem(LEAD_KEY); } catch (err) { /* nada */ }
     if (!p || p.form !== form || typeof p.ts !== 'number' || Date.now() - p.ts > 10 * 60 * 1000) { return; }
+    /* Origen de la visita: solo si viene de Brevo o de esta misma web. Un referrer vacio (politica del navegador) solo se acepta
+       justo despues del envio, para que abrir la URL de gracias a mano mas tarde no cuente como solicitud. */
+    var ref = document.referrer || '';
+    if (ref) {
+      var rh = '';
+      try { rh = new URL(ref).hostname; } catch (err) { rh = ''; }
+      if (!(rh === location.hostname || /(^|\.)sibforms\.com$/.test(rh))) { return; }
+    } else if (Date.now() - p.ts > 2 * 60 * 1000) { return; }
     /* Solo una navegacion real a la pagina de gracias; recargas y botones atras/adelante no cuentan. */
     try {
       var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];

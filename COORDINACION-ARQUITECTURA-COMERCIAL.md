@@ -45,3 +45,8 @@ Integracion con el sitio: enlaces desde yoga-online.html a la pagina de compra; 
 
 ## Decisiones que son de Xana
 Que programa grabado va primero, si habra niveles con clases privadas, politica de acceso (permanente o limitado), precios y terminos (no se inventan aqui), idioma del primer programa, y cuando se abre la preventa. Un lanzamiento futuro sobre diastasis y recuperacion posparto queda fuera de lo publico hasta que ella decida, y antes de publicarlo conviene definir avisos de salud, contraindicaciones y derivacion, con criterio profesional.
+
+## Actualizacion 2027-01-01
+- Modelo hibrido aprobado por Xana como direccion. Sigue sin elegirse plataforma ni precio; nada de esto esta a la venta.
+- Segmentos estables de captacion: ytt_200h, formacion_390h, prenatal_72h, prenatal_grabada_hibrida, programas_grabados. La formacion de 390 h esta en preparacion: estructura, formato, requisitos y reconocimiento ROPEC por confirmar (sin afirmar habilitacion).
+- Version grabada (a ritmo propio) e hibrida (encuentros practicos o en directo) de la formacion prenatal: modalidades en preparacion, sin acreditacion confirmada.
