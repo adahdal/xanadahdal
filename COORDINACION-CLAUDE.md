@@ -252,3 +252,10 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - Puntero fino: reaccion minima en fotos reveladas; enlaces con subrayado que se desplaza; botones con elevacion de 1 px y pulsacion. FAQ: el + gira y la respuesta entra con fundido.
 - Video propio: no hay videos en el sitio (solo fotos); no se ha anadido ninguno.
 - Pendiente conocido (ya existia en a8b4842): axe serio en ytt (color-contrast x3, link-in-text-block), prenatal (link-in-text-block), corporativo/retiros/eventos (color-contrast x1).
+
+### Ronda de auditoria GPT (2027-01-02, commit dbd770e)
+- Respaldo sin 3D con identidad: cada uno de los siete li.xd-path lleva img.xd-path-img (loto-flor-1..7.webp, capturas de la propia escena 3D, sin IA nueva). Oculta (display none, no se descarga por lazy) con 3D activo. Quitado el banner loto-estatico del respaldo.
+- Umbral de rendimiento del 3D: fuentes/loto3d.src.js, fallo solo con avg > 45 ms (unos 22 fps) sostenido 4 ventanas; entre 22 y 36 fps sigue en 3D con menos resolucion. loto3d.js reconstruido (v=12).
+- Diagnostico: data-xd-why en .xd-lotus, console.info y, con ?xd-debug=1, una etiqueta en pantalla con el motivo.
+- Motion: franja oscuro-arena 13vh en oklab, extremos de la escena mas suaves, revelado de fotos desde marco interior (clip 6 %, escala 1.07), profundidad en fotos editoriales que llenan su contenedor (translate/scale individuales), parallax hero 30/16 px y escala 1.12, html/body overflow-x clip, red de seguridad del observador (2.5 s).
+- Contraste: ytt .precio-extra y boton inscripcion, enlaces subrayados (form-nota, privacidad), pagina actual del menu (desktop). axe graves/criticos 0 en 14 paginas.
