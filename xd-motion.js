@@ -42,7 +42,7 @@
       var upd = function () {
         q = false; var y = scrollY; if (y > vh * 1.3) return;
         var p = Math.max(-1, Math.min(1, y / (vh * .9)));
-        h.style.setProperty('--xd-py', (p * amp).toFixed(1) + 'px');
+        h.style.setProperty('--xd-py', (p * amp).toFixed(1) + 'px'); h.style.setProperty('--xd-pz', Math.max(0, p).toFixed(3));
       };
       addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
       addEventListener('resize', function () { vh = innerHeight; }, { passive: true });

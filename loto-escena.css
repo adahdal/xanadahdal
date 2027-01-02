@@ -95,3 +95,15 @@ html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path:nth-child(eve
   html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path, html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "t" "l"; gap: 12px; padding: 20px 0 22px; }
   html body .xd-camino .xd-lotus:not(.xd3) .xd-path-t { align-self: start; }
 }
+
+/* Respaldo compacto en pantallas estrechas: cada flor, su titulo y su enlace forman una unidad sin ocupar toda la pantalla */
+@media (max-width: 700px) and (min-width: 481px) {
+  html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path, html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path:nth-child(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "img t" "img l"; gap: 4px 22px; padding: 16px 0; align-items: center; }
+  html body .xd-camino .xd-lotus:not(.xd3) .xd-path-t { align-self: end; }
+  html body .xd-camino .xd-lotus:not(.xd3) .xd-path-links { align-self: start; padding-right: 56px; }
+}
+@media (max-width: 480px) {
+  html body .xd-camino .xd-lotus:not(.xd3) .xd-path-img { aspect-ratio: 2.3 / 1; object-position: 50% 55%; }
+  html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path, html body .xd-camino .xd-lotus:not(.xd3) .xd-paths-list li.xd-path:nth-child(even) { gap: 8px; padding: 14px 0 16px; }
+  html body .xd-camino .xd-lotus:not(.xd3) .xd-path-t, html body .xd-camino .xd-lotus:not(.xd3) .xd-path-links, .xd-camino-head p { padding-right: 52px; }
+}

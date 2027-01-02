@@ -49,7 +49,7 @@ html.xd-js img.xd-rvimg.xd-in { clip-path: inset(0 0 0 0); }
 
 /* 3. Parallax muy discreto en las fotos de cabecera: la foto se mueve unos pocos pixeles dentro de su marco, el texto no */
 html.xd-plx .hero-imagen, html.xd-plx .pn-hero-img { overflow: hidden; }
-html.xd-plx .hero-slide, html.xd-plx .hero-img:not([data-hero-seq]) img, html.xd-plx .hero-imagen img, html.xd-plx .pn-hero-img img { transform: translate3d(0, var(--xd-py, 0px), 0) scale(1.12); will-change: transform; }
+html.xd-plx .hero-slide, html.xd-plx .hero-img:not([data-hero-seq]) img, html.xd-plx .hero-imagen img, html.xd-plx .pn-hero-img img { transform: scale(calc(1 + var(--xd-pz, 0) * .09)); transform-origin: 50% 0; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
@@ -76,3 +76,9 @@ html, body { overflow-x: clip; }
 .hero-btns > .btn[href$="#inscripcion"]:hover { background: #6d5229; border-color: #6d5229; }
 .form-nota a, .form-nota a:visited, a[href$="politica-privacidad.html"][target="_blank"], a[href$="privacy-policy-en.html"][target="_blank"], a[href$="privacy-en.html"][target="_blank"] { text-decoration: underline; text-underline-offset: 3px; }
 .xd-nav .xd-nav-links .xd-menu > li > a[aria-current="page"] { color: #6b4f24 !important; }
+
+/* Movil: logo algo mayor (la marca se leia pequena) y texto de la cabecera sin quedar bajo los botones flotantes */
+@media (max-width: 700px) {
+  html:root body .xd-nav .nav-logo, html:root body .xd-nav .nav-logo img { width: 176px !important; max-width: 176px !important; min-width: 0 !important; }
+  .hero-text .hero-desc { padding-right: 54px; }
+}
