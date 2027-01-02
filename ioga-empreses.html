@@ -632,7 +632,7 @@ section[id] { scroll-margin-top: 100px; }
     </button>
   </div>
 </nav>
-<div class="xd-mobile-menu" id="xd-mobile-menu" aria-hidden="true">
+<div class="xd-mobile-menu" id="xd-mobile-menu" aria-hidden="true" inert>
   <div class="xd-mobile-menu-inner">
     <a href="index.html#formaciones">FORMACIONS</a><a href="clases.html">CLASSES</a><a href="retiros.html">RETIRS</a><a href="ioga-empreses.html">PER A EMPRESES</a><a href="eventos.html">ESDEVENIMENTS</a><a href="index.html#contacto">CONTACTE</a>
     <div class="xd-mobile-langs">
@@ -809,6 +809,7 @@ section[id] { scroll-margin-top: 100px; }
         button.classList.toggle('is-open', isOpen);
         button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        if (isOpen) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
         document.body.style.overflow = isOpen ? 'hidden' : '';
       });
     });
@@ -820,7 +821,7 @@ section[id] { scroll-margin-top: 100px; }
           button.classList.remove('is-open');
           button.setAttribute('aria-expanded', 'false');
         });
-        menu.setAttribute('aria-hidden', 'true');
+        menu.setAttribute('aria-hidden', 'true'); menu.setAttribute('inert', '');
         document.body.style.overflow = '';
       });
     });
