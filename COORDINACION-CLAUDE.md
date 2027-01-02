@@ -279,3 +279,10 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - Search Console: sitemap reenviado; yoga-online.html aceptada, online-yoga.html en tramite. Bing Webmaster: 25 URL enviadas y confirmadas. No duplicar envios; solicitud no es indexacion (revisar a 7 y 14 dias).
 - Brevo y GA4: pendientes de verificacion con acceso. Safari/iPhone real: no probado.
 - Siguiente paso: plan operativo de lanzamiento en COORDINACION-ARQUITECTURA-COMERCIAL.md (seccion "Plan operativo de lanzamiento"). Sin cambios en el sitio, cobros ni campañas.
+
+## Brevo (2027-01-02 15:50, con la sesion de Xana en el navegador integrado)
+- Creado el atributo de contacto INTERES_SEL (Text). Anadido ese campo, opcional, al formulario Brevo "Copy of Copy of formacion pre natal" (el que usan yoga-online.html, online-yoga.html y prenatal; verificado abriendo su URL alojada). Campos previos intactos: EMAIL, FIRSTNAME, LASTNAME, SMS, PERFIL, MENSAJE, OPT_IN. El formulario alojado ya lista INTERES_SEL.
+- Todos los envios de ese formulario van a la lista "leads prenatal 2026" (#3). No se toco lista, pagina de gracias ni ajustes.
+- Hallazgo: la lista de interes de yoga-online.html cae en la lista "leads prenatal 2026"; los segmentos por interes (ytt_200h, formacion_390h, prenatal_72h, prenatal_grabada_hibrida, programas_grabados) se crean como Segments sobre INTERES_SEL, no como listas.
+- Pendiente: prueba real de envio con datos marcados (requiere sv de Xana) y borrado del contacto; crear Segments tras la prueba; GA4.
+- Nota: el navegador pidio una verificacion anti-bots de Cloudflare; la paso Xana.
