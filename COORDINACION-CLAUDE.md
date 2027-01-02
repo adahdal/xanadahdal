@@ -266,3 +266,10 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - ioga-empreses.html: menu movil cerrado con inert (aria-hidden-focus). Commit 652ff75. axe 0 violaciones graves en las 31 paginas.
 - "Horas de formacion computables para ROPEC": solo en la formacion prenatal de 72 h (paginas prenatal, programa-prenatal, portada, hub, FAQ). Base: indicacion expresa y repetida de Xana (2026-10-28), no hay documento de ROPEC en el repositorio. Las versiones grabada e hibrida y las ediciones de 200 h y 390 h dicen "por definir". Pendiente opcional: archivar el documento que lo respalde.
 - Candidato limpio: rama release-candidate-fase-oferta (sin COORDINACION). Rollback: rama restore-main-63b2d29 (igual que main). No publicado: falta autorizacion expresa de Xana para esta version.
+
+## Publicacion final (2027-01-02)
+- Autorizada expresamente por Xana (via GPT). Commit publicado en main: 5c84cc4 (ff desde 63b2d29, sin force push). Candidato limpio: release-candidate-fase-oferta. Rollback: rama restore-main-63b2d29.
+- Ajustes finales: retrato del hero sin recorte (zoom solo al hacer scroll, origen arriba), respaldo compacto en movil (imagen apaisada, 2 columnas entre 481 y 700 px), logo movil 176 px, ROPEC del prenatal 72h con "segun los criterios aplicables / subject to the applicable criteria" y sin reconocimiento automatico.
+- QA: enlaces 1722 sin rotos, FAQ=JSON-LD, hreflang reciprocos, axe 0 serious/critical en 5 paginas clave, sin desbordes a 320/390/640/1440, destinos y fallos de 3D OK.
+- Produccion verificada en el navegador integrado (Chrome real): ES/EN sirven v=11, COORDINACION-* dan 404, sitemap/robots 200, home con "3D activa", 7 destinos, 9 enlaces sin rotos, un solo WhatsApp.
+- Pendiente: GSC/Bing (sin acceso desde aqui), Brevo (INTERES_SEL, prueba real) y GA4 (dimensiones segment, source_page, evento generate_lead) sin acceso; no verificado en Safari/iPhone real.
