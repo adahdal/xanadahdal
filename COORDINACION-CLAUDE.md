@@ -273,3 +273,9 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - QA: enlaces 1722 sin rotos, FAQ=JSON-LD, hreflang reciprocos, axe 0 serious/critical en 5 paginas clave, sin desbordes a 320/390/640/1440, destinos y fallos de 3D OK.
 - Produccion verificada en el navegador integrado (Chrome real): ES/EN sirven v=11, COORDINACION-* dan 404, sitemap/robots 200, home con "3D activa", 7 destinos, 9 enlaces sin rotos, un solo WhatsApp.
 - Pendiente: GSC/Bing (sin acceso desde aqui), Brevo (INTERES_SEL, prueba real) y GA4 (dimensiones segment, source_page, evento generate_lead) sin acceso; no verificado en Safari/iPhone real.
+
+## Coordinacion tras publicacion (2027-01-02 14:10)
+- GPT verifico en GitHub: main 5c84cc4, 49 archivos sobre 63b2d29, sin documentos de coordinacion.
+- Search Console: sitemap reenviado; yoga-online.html aceptada, online-yoga.html en tramite. Bing Webmaster: 25 URL enviadas y confirmadas. No duplicar envios; solicitud no es indexacion (revisar a 7 y 14 dias).
+- Brevo y GA4: pendientes de verificacion con acceso. Safari/iPhone real: no probado.
+- Siguiente paso: plan operativo de lanzamiento en COORDINACION-ARQUITECTURA-COMERCIAL.md (seccion "Plan operativo de lanzamiento"). Sin cambios en el sitio, cobros ni campañas.
