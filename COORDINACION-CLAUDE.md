@@ -259,3 +259,10 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - Diagnostico: data-xd-why en .xd-lotus, console.info y, con ?xd-debug=1, una etiqueta en pantalla con el motivo.
 - Motion: franja oscuro-arena 13vh en oklab, extremos de la escena mas suaves, revelado de fotos desde marco interior (clip 6 %, escala 1.07), profundidad en fotos editoriales que llenan su contenedor (translate/scale individuales), parallax hero 30/16 px y escala 1.12, html/body overflow-x clip, red de seguridad del observador (2.5 s).
 - Contraste: ytt .precio-extra y boton inscripcion, enlaces subrayados (form-nota, privacidad), pagina actual del menu (desktop). axe graves/criticos 0 en 14 paginas.
+
+### Cierre de fase (2027-01-02, auditoria GPT)
+- Demo abierta por GPT con ?xd-debug=1: "respaldo: WebGL no disponible", siete destinos y nueve enlaces presentes. Diagnostico correcto; no es prueba de GPU real ni iPhone. Decision: la publicacion no depende de ese hardware; umbral de FPS sin tocar.
+- Benji no imparte la formacion de 200 h (decision definitiva de Xana). La web no lo nombra.
+- ioga-empreses.html: menu movil cerrado con inert (aria-hidden-focus). Commit 652ff75. axe 0 violaciones graves en las 31 paginas.
+- "Horas de formacion computables para ROPEC": solo en la formacion prenatal de 72 h (paginas prenatal, programa-prenatal, portada, hub, FAQ). Base: indicacion expresa y repetida de Xana (2026-10-28), no hay documento de ROPEC en el repositorio. Las versiones grabada e hibrida y las ediciones de 200 h y 390 h dicen "por definir". Pendiente opcional: archivar el documento que lo respalde.
+- Candidato limpio: rama release-candidate-fase-oferta (sin COORDINACION). Rollback: rama restore-main-63b2d29 (igual que main). No publicado: falta autorizacion expresa de Xana para esta version.
