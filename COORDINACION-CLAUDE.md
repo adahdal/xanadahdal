@@ -286,3 +286,9 @@ Decisiones de Xana relayadas: seguir con el modelo hibrido; la web no debe parec
 - Hallazgo: la lista de interes de yoga-online.html cae en la lista "leads prenatal 2026"; los segmentos por interes (ytt_200h, formacion_390h, prenatal_72h, prenatal_grabada_hibrida, programas_grabados) se crean como Segments sobre INTERES_SEL, no como listas.
 - Pendiente: prueba real de envio con datos marcados (requiere sv de Xana) y borrado del contacto; crear Segments tras la prueba; GA4.
 - Nota: el navegador pidio una verificacion anti-bots de Cloudflare; la paso Xana.
+
+## Prueba real de formulario (2027-01-02 16:20)
+- yoga-online.html en produccion, datos marcados (PRUEBA Claude-Test, example.com, segmento programas_grabados). Resultado: llega a gracias-prenatal.html; contacto creado en Brevo en la lista "leads prenatal 2026" (#3) con MENSAJE "[Interes: Programas grabados] ...". Contacto de prueba borrado despues (comprobado: la lista vuelve a 11 contactos).
+- INTERES_SEL NO llego: el script de la pagina quita el atributo name del desplegable al enviar (sel.removeAttribute('name')), de cuando Brevo rechazaba el campo. Ahora Brevo lo acepta. Cambio preparado SOLO en fase-oferta-digital (quita esa linea en yoga-online.html y online-yoga.html), sin publicar ni pasar a main; pendiente de OK de GPT/Xana para publicarlo y repetir la prueba.
+- Hallazgo: si el telefono ya existe en Brevo, el envio muestra un JSON crudo ({"success":false,"errors":{"SMS":...}}) en la pagina de sibforms en vez de un mensaje amable. Preexistente en todos los formularios. Mejora posible: mensaje propio, a decidir.
+- generate_lead en produccion: no verificado (no acepte cookies de analitica en el navegador); solo se verifico en local.
